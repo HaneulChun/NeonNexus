@@ -1,0 +1,126 @@
+using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.AI;
+
+public class EnemyMovement : MonoBehaviour
+{
+    [SerializeField]
+    private float speed = 7.0f;
+    [SerializeField]
+    private float stopTimeBefore = 1.0f;
+    [SerializeField]
+    private float stopTimeAfter = 1.0f;
+    [SerializeField]
+    private float rotateSpeed = 75.0f;
+    [SerializeField]
+    private List<Transform> locations;
+    [SerializeField]
+    private NavMeshAgent agent;
+
+    private int _locationIndex = 0;
+    private float _timer = 0f;
+    private bool _move = true;
+    private bool _rotating = true;
+    private bool _spoted = false;
+
+    void Start()
+    {
+        agent.speed = speed;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // check if enemy reaches the location
+        if (other.transform == locations[_locationIndex])
+        {
+            // check if the next location is added and its not empty
+            if (_locationIndex + 1 < locations.Count && locations[_locationIndex + 1] != null)
+            {
+                // if the tag is not finish enemy wont stop
+                if (other.tag != "Finish")
+                {
+                    _timer = stopTimeBefore;
+                }
+                _locationIndex++;
+                _move = false;
+            }
+            // next location is back to the first location
+            else
+            {
+                _locationIndex = 0;
+                _move = false;
+            }
+        }
+    }
+
+    private void Update()
+    {
+        // player is not spoted
+        if (_spoted == false)
+        {
+            agent.isStopped = false;
+
+            // enemy _move stop after hitting the location
+            if (_move == false)
+            {
+                _timer += Time.deltaTime;
+
+                // stop after reaching the location (n seconds)
+                if (_timer >= stopTimeBefore && _rotating == true)
+                {
+                    LookAt(rotateSpeed);
+                }
+                // stop after rotating towards the next location (n seconds)
+                else if (_timer >= stopTimeAfter && _rotating == false)
+                {
+                    _timer = 0f;
+                    _move = true;
+                    _rotating = true;
+                }
+            }
+            // enemy goes to the location 
+            else if (_move == true && _spoted == false)
+            {
+                agent.SetDestination(locations[_locationIndex].transform.position);
+            }
+        }
+        // player is spoted stop enemy
+        else if ( _spoted == true )
+        {
+            agent.velocity = Vector3.zero;
+        }
+    }
+
+    private void LookAt(float rotationSpeed)
+    {
+        Vector3 position = locations[_locationIndex].transform.position;
+
+        // calculate what direction the enemy will look at
+        Vector3 direction = position - transform.position;
+
+        // dont look up or down
+        direction.y = 0;
+
+        // Calculate the target rotation
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        // Smoothly rotate toward the target rotation using Lerp
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+
+        if (Quaternion.Angle(transform.rotation, targetRotation) < 0.1f)
+        {
+            _timer = 0f;
+            _rotating = false;
+        }
+    }
+
+    public void Spoted()
+    {
+        _spoted = true;
+    }
+
+    public void UnSpoted()
+    {
+        _spoted = false;
+    }
+}
