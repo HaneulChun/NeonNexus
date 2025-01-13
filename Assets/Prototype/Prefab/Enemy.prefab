@@ -107,7 +107,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -142,7 +142,11 @@ MonoBehaviour:
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
-  locations: []
+  locations:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   agent: {fileID: 2991994237324714988}
 --- !u!54 &4351978416054985015
 Rigidbody:
@@ -203,7 +207,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3686390720721960446}
   - component: {fileID: 4899630340230915213}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: VisionCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -219,7 +223,7 @@ Transform:
   m_GameObject: {fileID: 4335714269862861754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.282, z: 0.521}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -239,15 +243,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TimeStopedAfterSpoted: 1
   DeathTimer: 0.2
-  VisionConeMaterial: {fileID: 2100000, guid: 1b4b15e84fe038e4a917e88d4233f29f, type: 2}
-  VisionRange: 7
-  VisionAngle: 45
+  VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
+  VisionRange: 4.5
+  VisionAngle: 40
   Cover:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   Player:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 256
   enemyMovement: {fileID: 8578743340107033280}
   enemySpoted: {fileID: 7728703518668049682}
 --- !u!1 &5110796987214134510
