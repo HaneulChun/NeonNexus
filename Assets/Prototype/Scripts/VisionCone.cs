@@ -36,7 +36,7 @@ public class VisionCone : MonoBehaviour
         transform.AddComponent<MeshRenderer>().material = VisionConeMaterial;
         MeshFilter = transform.AddComponent<MeshFilter>();
         VisionConeMesh = new Mesh();
-        VisionAngle *= Mathf.Deg2Rad;
+        VisionAngle = VisionAngle * Mathf.Deg2Rad;
     }
 
 
