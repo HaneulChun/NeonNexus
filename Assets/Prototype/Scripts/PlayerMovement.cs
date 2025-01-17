@@ -1,11 +1,14 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using static UnityEngine.UI.Image;
 
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float _speed = 20.2f;
+    [SerializeField] private float _stunHitBoxTimer = 0.2f;
     [SerializeField] private GameObject _stun;
 
     private Rigidbody _rb;
@@ -38,8 +41,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnStun()
     {
-        Debug.Log("HI");
-        _stun.transform.position = transform.position;
-        Instantiate(_stun, transform.position, Quaternion.identity);
+        Vector3 hi = new Vector3(transform.position.x, transform.position.y, transform.position.z + 0.6f);
+        GameObject clone = (GameObject)Instantiate(_stun, hi, Quaternion.identity);
+        Destroy(clone, _stunHitBoxTimer);
     }
 }
