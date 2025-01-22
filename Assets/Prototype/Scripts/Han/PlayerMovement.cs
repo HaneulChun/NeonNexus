@@ -1,19 +1,24 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class PlayerMovement : MonoBehaviour
+[RequireComponent(typeof(PlayerInput))]
+public class PlayerMovement2 : MonoBehaviour
 {
-    [SerializeField]
-    private float _speed = 20.2f;
+    [SerializeField] private float _speed = 20.2f;
+
+    [SerializeField] private PlayerLookAt PlayerLookAt;
 
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
 
+
     public void Start()
     {
         _rb = GetComponent<Rigidbody>();
     }
+
     private void Update()
     {
         speedX = Input.GetAxisRaw("Horizontal") * _speed;
@@ -21,6 +26,11 @@ public class PlayerMovement : MonoBehaviour
 
         // Move player
         _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
+    }
+
+    public void OnStun()
+    {
+        PlayerLookAt.OnStunf();
     }
 
     private void OnTriggerEnter(Collider other)

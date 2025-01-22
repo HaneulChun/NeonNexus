@@ -23,6 +23,9 @@ public class EnemyMovement : MonoBehaviour
     private bool _rotating = true;
     private bool _spoted = false;
 
+    private bool _stuned = false;
+    private float _stunedTime;
+
     void Start()
     {
         agent.speed = speed;
@@ -55,6 +58,17 @@ public class EnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        if (_stuned == true)
+        {
+            agent.velocity = Vector3.zero;
+            _stunedTime -= Time.deltaTime;
+            if (_stunedTime <= 0f)
+            {
+                _stuned = false;
+            }
+            return;
+        }
+
         // player is not spoted
         if (_spoted == false)
         {
@@ -122,5 +136,11 @@ public class EnemyMovement : MonoBehaviour
     public void UnSpoted()
     {
         _spoted = false;
+    }
+
+    public void Stun(float timer)
+    {
+        _stuned = true;
+        _stunedTime = timer;
     }
 }
