@@ -6,6 +6,7 @@ TagManager:
   tags:
   - FinishLIne
   - Enemy
+  - ElevatorBox
   layers:
   - Default
   - TransparentFX
