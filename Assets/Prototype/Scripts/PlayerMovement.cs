@@ -5,17 +5,18 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField]
-    private float _speed = 20.2f;
+    [SerializeField] private float _speed = 20.2f;
 
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
 
+
     public void Start()
     {
         _rb = GetComponent<Rigidbody>();
     }
+
     private void Update()
     {
         speedX = Input.GetAxisRaw("Horizontal") * _speed;
