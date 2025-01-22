@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float _speed = 20.2f;
 
+    [SerializeField] private PlayerLookAt PlayerLookAt;
+
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
@@ -24,6 +26,11 @@ public class PlayerMovement : MonoBehaviour
 
         // Move player
         _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
+    }
+
+    public void OnStun()
+    {
+        PlayerLookAt.OnStunf();
     }
 
     private void OnTriggerEnter(Collider other)

@@ -59,17 +59,7 @@ public class PlayerLookAt : MonoBehaviour
         transform.forward = direction;
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        // go to the next level
-        if (other.CompareTag("FinishLIne"))
-        {
-            int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-            SceneManager.LoadScene(currentSceneIndex + 1);
-        }
-    }
-
-    private void OnStun()
+    public void OnStunf()
     {
         if (_stunUsed == false)
         {
