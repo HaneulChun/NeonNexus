@@ -14,5 +14,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Prototype/Scenes/EndScene.unity
     guid: 7c7909eb1ca78254a9f668794f6de726
+  - enabled: 1
+    path: Assets/Prototype/Scenes/Level1_Art.unity
+    guid: 5536c30a7e478d24c8810197784e1786
+  - enabled: 1
+    path: Assets/Prototype/Scenes/Level1_LD.unity
+    guid: 0fa7375b5afeead4e9bbd86e0a770882
+  - enabled: 1
+    path: Assets/Prototype/Scenes/Level1_PG_J.unity
+    guid: b0a27fa6a6ec0b14fae6ef3c6cdc86ce
+  - enabled: 1
+    path: Assets/Prototype/Scenes/Level1_PG_H.unity
+    guid: 72c68f6bd6e72c9439fd2c89c1596b2b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
