@@ -16,6 +16,6 @@ public class EnemySpoted : MonoBehaviour
     public void RespawnPlayer()
     {
         GameObject player = GameObject.FindWithTag("Player");
-        player.transform.position = PlayerRespawn.transform.position;
+        player.transform.parent.position = PlayerRespawn.transform.position;
     }
 }
