@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.AI;
+using Unity.AI.Navigation;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -15,7 +16,17 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField]
     private List<Transform> locations;
     [SerializeField]
+    private NavMeshSurface surfaceGround;
+    [SerializeField]
+    private NavMeshSurface surfaceAir;
+    [SerializeField]
     private NavMeshAgent agent;
+    [SerializeField]
+    private bool Airbot = false;
+
+
+    private NavMeshData navMeshData1;
+    private NavMeshData navMeshData2;
 
     private int _locationIndex = 0;
     private float _timer = 0f;
@@ -29,6 +40,33 @@ public class EnemyMovement : MonoBehaviour
     void Start()
     {
         agent.speed = speed;
+
+        if (Airbot)
+        {
+            surfaceAir.BuildNavMesh();
+            navMeshData1 = surfaceAir.navMeshData;
+
+            SetAgentNavMesh(navMeshData1);
+        }
+        else
+        {
+            surfaceGround.BuildNavMesh();
+            navMeshData2 = surfaceGround.navMeshData;
+
+            SetAgentNavMesh(navMeshData2);
+        }
+    }
+
+    void SetAgentNavMesh(NavMeshData navMeshData)
+    {
+        // Remove all existing NavMeshData
+        NavMesh.RemoveAllNavMeshData();
+
+        // Add the specified NavMeshData to the system
+        NavMesh.AddNavMeshData(navMeshData);
+
+        // Recalculate the agent's path to ensure it follows the new NavMesh
+        agent.SetDestination(agent.transform.position);  // You can also use a new target here
     }
 
     private void OnTriggerEnter(Collider other)
