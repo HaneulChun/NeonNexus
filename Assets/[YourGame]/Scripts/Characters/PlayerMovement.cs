@@ -6,7 +6,6 @@ using UnityEngine.SceneManagement;
 public class PlayerMovement2 : MonoBehaviour
 {
     [SerializeField] private float _speed = 20.2f;
-
     [SerializeField] private PlayerLookAt PlayerLookAt;
 
     private Rigidbody _rb;
