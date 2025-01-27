@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class ElevatorBoxStatus : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI boxStatusText; // Use TextMeshProUGUI for the text showing box status
-    private int remainingBoxes = 3; // Set this dynamically as needed
+    [SerializeField] private TextMeshProUGUI boxStatusText; 
+    private int remainingBoxes = 3; // 
     private bool firstBoxRepaired = false;
 
     void Start()
@@ -17,7 +17,7 @@ public class ElevatorBoxStatus : MonoBehaviour
         if (!firstBoxRepaired)
         {
             firstBoxRepaired = true;
-            boxStatusText.gameObject.SetActive(true); // Show text when the first box is repaired
+            boxStatusText.gameObject.SetActive(true); 
         }
 
         remainingBoxes--;

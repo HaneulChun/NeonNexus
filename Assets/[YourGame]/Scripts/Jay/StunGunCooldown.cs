@@ -29,7 +29,6 @@ public class StunGunCooldown : MonoBehaviour
         // Update the cooldown text to show the remaining time
         cooldownText.text = Mathf.Ceil(currentCooldownTime).ToString();
 
-        // Optionally, you can add some behavior to re-enable the stun gun when cooldown is finished
     }
 
     // Call this method to start the cooldown process

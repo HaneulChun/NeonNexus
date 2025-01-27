@@ -4,7 +4,7 @@ using UnityEngine;
 public class DeathCounter : MonoBehaviour
 {
     [SerializeField] 
-    private TextMeshProUGUI deathText; // Use TextMeshProUGUI for the death count text
+    private TextMeshProUGUI deathText; 
     private int deathCount = 0;
 
     void Start()
