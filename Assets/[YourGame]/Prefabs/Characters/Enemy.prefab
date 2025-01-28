@@ -32,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 2689467523362469757}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.06, y: -1.5253017, z: -1.08}
+  m_LocalPosition: {x: 14.06, y: 0, z: -1.08}
   m_LocalScale: {x: 1.5, y: 1, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -143,14 +143,9 @@ MonoBehaviour:
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
-  locations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  surfaceGround: {fileID: 0}
-  surfaceAir: {fileID: 0}
+  locations: []
+  navMeshSurface: {fileID: 0}
   agent: {fileID: 2991994237324714988}
-  Airbot: 0
 --- !u!54 &4351978416054985015
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -226,7 +221,7 @@ Transform:
   m_GameObject: {fileID: 4335714269862861754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.282, z: 0.521}
+  m_LocalPosition: {x: 0.029, y: 0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -315,7 +310,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 456b69872b949964daadf112365a5291,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.43
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 456b69872b949964daadf112365a5291,
         type: 3}

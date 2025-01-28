@@ -59,7 +59,7 @@ Transform:
   m_GameObject: {fileID: 2163069282585468541}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.89, y: -2.68, z: 1.46}
+  m_LocalPosition: {x: 13.05, y: 0, z: 3.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -90,7 +90,7 @@ Transform:
   m_GameObject: {fileID: 7223562413525694066}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.73, y: -1.71, z: -0.7}
+  m_LocalPosition: {x: 5.91, y: 0, z: -1.57}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -129,7 +129,7 @@ Transform:
   m_GameObject: {fileID: 8055000026523310382}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.36, y: -1.31, z: -1.08}
+  m_LocalPosition: {x: 14.36, y: 0, z: -1.08}
   m_LocalScale: {x: 1.5, y: 1, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -243,7 +243,7 @@ MonoBehaviour:
   locations:
   - {fileID: 7728806312269823115}
   - {fileID: 5608193107910911806}
-  navMeshsurface: {fileID: 0}
+  navMeshSurface: {fileID: 0}
   agent: {fileID: 7142217829429169599}
 --- !u!54 &8574474228093996900
 Rigidbody:
