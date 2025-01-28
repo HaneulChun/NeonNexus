@@ -5,6 +5,22 @@ using Unity.AI.Navigation;
 
 public class EnemyMovement : MonoBehaviour
 {
+    [SerializeField]
+    private float speed = 7.0f;
+    [SerializeField]
+    private float stopTimeBefore = 1.0f;
+    [SerializeField]
+    private float stopTimeAfter = 1.0f;
+    [SerializeField]
+    private float rotateSpeed = 75.0f;
+    [SerializeField]
+    private List<Transform> locations;
+    [SerializeField]
+    private NavMeshSurface surfaceGround;
+    [SerializeField]
+    private NavMeshSurface surfaceAir;
+    [SerializeField]
+    private NavMeshAgent agent;
     [SerializeField] private float speed = 7.0f;
     [SerializeField] private float speedBoost = 10.0f;
     [SerializeField] private float stopTimeBefore = 1.0f;
@@ -13,9 +29,12 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField]
+    private bool Airbot = false;
 
 
-    private NavMeshData navMeshData;
+    private NavMeshData navMeshData1;
+    private NavMeshData navMeshData2;
 
     private int _locationIndex = 0;
     private float _timer = 0f;
@@ -30,16 +49,32 @@ public class EnemyMovement : MonoBehaviour
     {
         agent.speed = speed;
 
-        navMeshSurface.BuildNavMesh();
-        navMeshData = navMeshSurface.navMeshData;
-        SetAgentNavMesh(navMeshData);
+        if (Airbot)
+        {
+            surfaceAir.BuildNavMesh();
+            navMeshData1 = surfaceAir.navMeshData;
 
+            SetAgentNavMesh(navMeshData1);
+        }
+        else
+        {
+            surfaceGround.BuildNavMesh();
+            navMeshData2 = surfaceGround.navMeshData;
+
+            SetAgentNavMesh(navMeshData2);
+        }
     }
 
-    private void SetAgentNavMesh(NavMeshData navMeshData)
+    void SetAgentNavMesh(NavMeshData navMeshData)
     {
+        // Remove all existing NavMeshData
         NavMesh.RemoveAllNavMeshData();
+
+        // Add the specified NavMeshData to the system
         NavMesh.AddNavMeshData(navMeshData);
+
+        // Recalculate the agent's path to ensure it follows the new NavMesh
+        agent.SetDestination(agent.transform.position);  // You can also use a new target here
     }
 
     private void OnTriggerEnter(Collider other)
