@@ -109,10 +109,10 @@ GameObject:
   - component: {fileID: 9087110051397979389}
   - component: {fileID: 6236398973175737493}
   - component: {fileID: 2439311938100028225}
-  - component: {fileID: 4437772088950178963}
   - component: {fileID: 8574474228093996900}
   - component: {fileID: 7142217829429169599}
   - component: {fileID: 6290196248263707157}
+  - component: {fileID: 6892742195153012654}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Enemy
@@ -224,27 +224,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerRespawn: {fileID: 0}
---- !u!114 &4437772088950178963
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8055000026523310382}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0164ae643144ed74e96f5d6563943285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 0
-  stopTimeBefore: 1
-  stopTimeAfter: 1
-  rotateSpeed: 0
-  locations:
-  - {fileID: 7728806312269823115}
-  - {fileID: 5608193107910911806}
-  navMeshSurface: {fileID: 0}
-  agent: {fileID: 7142217829429169599}
 --- !u!54 &8574474228093996900
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -310,6 +289,26 @@ MonoBehaviour:
   locations:
   - {fileID: 7728806312269823115}
   - {fileID: 5608193107910911806}
+--- !u!114 &6892742195153012654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8055000026523310382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0164ae643144ed74e96f5d6563943285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 0
+  stopTimeBefore: 1
+  stopTimeAfter: 1
+  rotateSpeed: 75
+  locations:
+  - {fileID: 0}
+  navMeshSurface: {fileID: 0}
+  agent: {fileID: 7142217829429169599}
 --- !u!1 &8552474808054691305
 GameObject:
   m_ObjectHideFlags: 0
@@ -336,7 +335,7 @@ Transform:
   m_GameObject: {fileID: 8552474808054691305}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.282, z: 0.521}
+  m_LocalPosition: {x: 0.138, y: 0, z: 0.445}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -365,7 +364,7 @@ MonoBehaviour:
   Player:
     serializedVersion: 2
     m_Bits: 256
-  enemyMovement: {fileID: 4437772088950178963}
+  enemyMovement: {fileID: 6892742195153012654}
   enemySpoted: {fileID: 2439311938100028225}
 --- !u!1 &8957428037409770687
 GameObject:
