@@ -4,15 +4,19 @@ public class Stun : MonoBehaviour
 {
     public float stun = 1f;
 
-    public EnemyMovement enemyMovement;
+    private EnemyMovement enemyMovement;
+    private VisionCone visionCone;
+
 
     private void OnTriggerEnter(Collider other)
     {
         EnemyMovement enemyMovement = other.GetComponent<EnemyMovement>();
+        VisionCone visionCome = other.GetComponentInChildren<VisionCone>();
 
         if (other.gameObject.tag == "Enemy")
         {
             enemyMovement.Stun(stun);
+            visionCome.Stun(stun);
         }
     }
 }

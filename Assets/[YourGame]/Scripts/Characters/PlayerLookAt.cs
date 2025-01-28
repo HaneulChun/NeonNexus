@@ -59,7 +59,7 @@ public class PlayerLookAt : MonoBehaviour
         transform.forward = direction;
     }
 
-    public void OnStunf()
+    public void OnStun()
     {
         if (_stunUsed == false)
         {

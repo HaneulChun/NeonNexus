@@ -32,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 2689467523362469757}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.06, y: -1.5253017, z: -1.08}
+  m_LocalPosition: {x: 14.06, y: 0, z: -1.08}
   m_LocalScale: {x: 1.5, y: 1, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -108,11 +108,11 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.5, y: 1, z: 0.7}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7728703518668049682
 MonoBehaviour:
@@ -140,6 +140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
+  speedBoost: 10
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
@@ -147,10 +148,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  surfaceGround: {fileID: 0}
-  surfaceAir: {fileID: 0}
+  navMeshSurface: {fileID: 0}
   agent: {fileID: 2991994237324714988}
-  Airbot: 0
 --- !u!54 &4351978416054985015
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -159,7 +158,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2689467523362469757}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 1e+9
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -226,7 +225,7 @@ Transform:
   m_GameObject: {fileID: 4335714269862861754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.282, z: 0.521}
+  m_LocalPosition: {x: 0.029, y: 0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -315,7 +314,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 456b69872b949964daadf112365a5291,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.43
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 456b69872b949964daadf112365a5291,
         type: 3}
