@@ -11,7 +11,7 @@ public class PlayerMovement2 : MonoBehaviour
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
-
+    private bool _stunPickup = false;
 
     public void Start()
     {
@@ -29,7 +29,8 @@ public class PlayerMovement2 : MonoBehaviour
 
     public void OnStun()
     {
-        PlayerLookAt.OnStunf();
+        if (_stunPickup == false) return;
+        PlayerLookAt.OnStun();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -39,6 +40,11 @@ public class PlayerMovement2 : MonoBehaviour
         {
             int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
             SceneManager.LoadScene(currentSceneIndex + 1);
+        }
+
+        if (other.CompareTag("StunPickup"))
+        {
+            _stunPickup = true;
         }
     }
 }
