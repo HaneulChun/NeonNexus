@@ -31,6 +31,9 @@ public class VisionCone : MonoBehaviour
     private float _unSpotedTime = 0f;
     private bool _spoted = false;
 
+    private bool _stuned = false;
+    private float _stunedTime = 0.0f;
+
     void Start()
     {
         transform.AddComponent<MeshRenderer>().material = VisionConeMaterial;
@@ -42,6 +45,17 @@ public class VisionCone : MonoBehaviour
 
     void Update()
     {
+        if (_stuned) 
+        {
+            _stunedTime -= Time.deltaTime;
+            if (_stunedTime < 0f)
+            {
+                _stuned = false;
+            }
+            return;
+        }
+
+
         DrawVisionCone();
 
         // check if player is spoted
@@ -82,7 +96,6 @@ public class VisionCone : MonoBehaviour
                 _spotedTime = 0;
             }
         }
-        //Debug.Log(_spotedTime);
     }
 
     void DrawVisionCone()
@@ -130,5 +143,12 @@ public class VisionCone : MonoBehaviour
         VisionConeMesh.vertices = Vertices;
         VisionConeMesh.triangles = triangles;
         MeshFilter.mesh = VisionConeMesh;
+    }
+
+    public void Stun(float timer)
+    {
+        _stuned = true;
+        _stunedTime = timer;
+        VisionConeMesh.Clear();
     }
 }
