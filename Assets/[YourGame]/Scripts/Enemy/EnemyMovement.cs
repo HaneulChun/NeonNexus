@@ -5,20 +5,14 @@ using Unity.AI.Navigation;
 
 public class EnemyMovement : MonoBehaviour
 {
-    [SerializeField]
-    private float speed = 7.0f;
-    [SerializeField]
-    private float stopTimeBefore = 1.0f;
-    [SerializeField]
-    private float stopTimeAfter = 1.0f;
-    [SerializeField]
-    private float rotateSpeed = 75.0f;
-    [SerializeField]
-    private List<Transform> locations;
-    [SerializeField]
-    private NavMeshSurface navMeshSurface;
-    [SerializeField]
-    private NavMeshAgent agent;
+    [SerializeField] private float speed = 7.0f;
+    [SerializeField] private float speedBoost = 10.0f;
+    [SerializeField] private float stopTimeBefore = 1.0f;
+    [SerializeField] private float stopTimeAfter = 1.0f;
+    [SerializeField] private float rotateSpeed = 75.0f;
+    [SerializeField] private List<Transform> locations;
+    [SerializeField] private NavMeshSurface navMeshSurface;
+    [SerializeField] private NavMeshAgent agent;
 
 
     private NavMeshData navMeshData;
@@ -57,12 +51,12 @@ public class EnemyMovement : MonoBehaviour
             if (_locationIndex + 1 < locations.Count && locations[_locationIndex + 1] != null)
             {
                 // if the tag is not finish enemy wont stop
-                if (other.tag != "Finish")
+                if (other.CompareTag("Finish"))
                 {
+                    _locationIndex++;
+                    _move = false;
                     _timer = stopTimeBefore;
                 }
-                _locationIndex++;
-                _move = false;
             }
             // next location is back to the first location
             else
@@ -70,6 +64,15 @@ public class EnemyMovement : MonoBehaviour
                 _locationIndex = 0;
                 _move = false;
             }
+        }
+
+        if (other.CompareTag("EnemySpeedBoost"))
+        {
+            agent.speed = speedBoost;
+        }
+        if (other.CompareTag("EnemyNormalSpeed"))
+        {
+            agent.speed = speed;
         }
     }
 
@@ -85,40 +88,37 @@ public class EnemyMovement : MonoBehaviour
             }
             return;
         }
-
-        // player is not spoted
-        if (_spoted == false)
-        {
-            agent.isStopped = false;
-
-            // enemy _move stop after hitting the location
-            if (_move == false)
-            {
-                _timer += Time.deltaTime;
-
-                // stop after reaching the location (n seconds)
-                if (_timer >= stopTimeBefore && _rotating == true)
-                {
-                    LookAt(rotateSpeed);
-                }
-                // stop after rotating towards the next location (n seconds)
-                else if (_timer >= stopTimeAfter && _rotating == false)
-                {
-                    _timer = 0f;
-                    _move = true;
-                    _rotating = true;
-                }
-            }
-            // enemy goes to the location 
-            else if (_move == true && _spoted == false)
-            {
-                agent.SetDestination(locations[_locationIndex].transform.position);
-            }
-        }
         // player is spoted stop enemy
-        else if ( _spoted == true )
+        if (_spoted == true)
         {
             agent.velocity = Vector3.zero;
+            return;
+        }
+
+        agent.isStopped = false;
+
+        // enemy _move stop after hitting the location
+        if (_move == false)
+        {
+            _timer += Time.deltaTime;
+
+            // stop after reaching the location (n seconds)
+            if (_timer >= stopTimeBefore && _rotating == true)
+            {
+                LookAt(rotateSpeed);
+            }
+            // stop after rotating towards the next location (n seconds)
+            else if (_timer >= stopTimeAfter && _rotating == false)
+            {
+                _timer = 0f;
+                _move = true;
+                _rotating = true;
+            }
+        }
+        // enemy goes to the location 
+        else if (_move == true && _spoted == false)
+        {
+            agent.SetDestination(locations[_locationIndex].transform.position);
         }
     }
 

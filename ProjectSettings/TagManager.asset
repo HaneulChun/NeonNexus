@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - ElevatorBox
   - StunPickup
+  - EnemySpeedBoost
+  - EnemyNormalSpeed
   layers:
   - Default
   - TransparentFX
