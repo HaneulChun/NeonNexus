@@ -17,7 +17,7 @@ public class VisionCone : MonoBehaviour
     private LayerMask Cover;
     [SerializeField]
     private LayerMask Player;
-
+    
     [SerializeField]
     private EnemyMovement enemyMovement;
     [SerializeField]
@@ -30,6 +30,9 @@ public class VisionCone : MonoBehaviour
     private float _spotedTime = 0f;
     private float _unSpotedTime = 0f;
     private bool _spoted = false;
+    
+    //Debug code~
+    private bool _visionActive = true;
 
     private bool _stuned = false;
     private float _stunedTime = 0.0f;
@@ -42,9 +45,19 @@ public class VisionCone : MonoBehaviour
         VisionAngle = VisionAngle * Mathf.Deg2Rad;
     }
 
+    public void SwapInvisibility()
+    {
+        _visionActive = !_visionActive;
+    }
 
     void Update()
     {
+        if (_visionActive == false)
+        {}else
+        { 
+            DrawVisionCone();
+        }
+        
         if (_stuned) 
         {
             _stunedTime -= Time.deltaTime;
