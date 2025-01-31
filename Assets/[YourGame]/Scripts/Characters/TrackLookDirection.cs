@@ -21,7 +21,6 @@ public class TrackLookDirection : MonoBehaviour
         if (velocity.magnitude > 0.1f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(velocity);
-            // Smoothly rotate towards the direction of movement
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * _rotationSpeed);
         }
 

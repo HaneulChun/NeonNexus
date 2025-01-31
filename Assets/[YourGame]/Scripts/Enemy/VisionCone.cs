@@ -3,25 +3,16 @@ using UnityEngine;
 
 public class VisionCone : MonoBehaviour
 {
-    [SerializeField]
-    private float TimeStopedAfterSpoted = 1.0f;
-    [SerializeField]
-    private float DeathTimer = 3;
-    [SerializeField]
-    private Material VisionConeMaterial;
-    [SerializeField]
-    private float VisionRange;
-    [SerializeField]
-    private float VisionAngle;
-    [SerializeField]
-    private LayerMask Cover;
-    [SerializeField]
-    private LayerMask Player;
-    
-    [SerializeField]
-    private EnemyMovement enemyMovement;
-    [SerializeField]
-    private EnemySpoted enemySpoted;
+    [SerializeField] private float TimeStopedAfterSpoted = 1.0f;
+    [SerializeField] private float DeathTimer = 3;
+    [SerializeField] private Material VisionConeMaterial;
+    [SerializeField] private float VisionRange;
+    [SerializeField] private float VisionAngle;
+    [SerializeField] private LayerMask Cover;
+    [SerializeField] private LayerMask Player;
+
+    [SerializeField] private EnemyMovement enemyMovement;
+    [SerializeField] private EnemySpoted enemySpoted;
 
     private int VisionConeResolution = 120;
     Mesh VisionConeMesh;
@@ -30,9 +21,6 @@ public class VisionCone : MonoBehaviour
     private float _spotedTime = 0f;
     private float _unSpotedTime = 0f;
     private bool _spoted = false;
-    
-    //Debug code~
-    private bool _visionActive = true;
 
     private bool _stuned = false;
     private float _stunedTime = 0.0f;
@@ -45,19 +33,9 @@ public class VisionCone : MonoBehaviour
         VisionAngle = VisionAngle * Mathf.Deg2Rad;
     }
 
-    public void SwapInvisibility()
-    {
-        _visionActive = !_visionActive;
-    }
 
     void Update()
     {
-        if (_visionActive == false)
-        {}else
-        { 
-            DrawVisionCone();
-        }
-        
         if (_stuned) 
         {
             _stunedTime -= Time.deltaTime;
@@ -84,6 +62,7 @@ public class VisionCone : MonoBehaviour
                 enemyMovement.UnSpoted(); // enemy can move
             }
         }
+
         // player is not spoted
         else if (_spoted == false) 
         { 
