@@ -3,46 +3,27 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement2 : MonoBehaviour
 {
     [SerializeField] private float _speed = 20.2f;
     [SerializeField] private PlayerLookAt PlayerLookAt;
 
-    [SerializeField] private int _superSpeedAmount = 2;
-    
-    private bool _superSpeed = false; 
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
     private bool _stunPickup = false;
-    
 
     public void Start()
     {
         _rb = GetComponent<Rigidbody>();
     }
 
-    /// <summary>
-    /// Called in inspector by "
-    /// </summary>
-    public void SwapSuperSpeed()
-    {
-        _superSpeed = !_superSpeed;
-    }
-    
     private void Update()
     {
-        if (_superSpeed)
-        {
-            speedX = Input.GetAxisRaw("Horizontal") * _speed * _superSpeedAmount;
-            speedY = Input.GetAxisRaw("Vertical") * _speed * _superSpeedAmount;
-        }
-        else
-        {
-            speedX = Input.GetAxisRaw("Horizontal") * _speed;
-            speedY = Input.GetAxisRaw("Vertical") * _speed;
-        }
+        speedX = Input.GetAxisRaw("Horizontal") * _speed;
+        speedY = Input.GetAxisRaw("Vertical") * _speed;
 
+        // Move player
         _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
     }
 
