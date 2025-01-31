@@ -64,6 +64,7 @@ public class PlayerMovement : MonoBehaviour
         if (other.CompareTag("StunPickup"))
         {
             _stunPickup = true;
+            Destroy(other.gameObject);
         }
     }
 }

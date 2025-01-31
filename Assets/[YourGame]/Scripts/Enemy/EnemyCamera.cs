@@ -4,10 +4,8 @@ using UnityEngine.AI;
 
 public class EnemyCamera : MonoBehaviour
 {
-    [SerializeField]
-    private float rotateSpeed = 75.0f;
-    [SerializeField]
-    private List<Transform> locations;
+    [SerializeField] private float rotateSpeed = 75.0f;
+    [SerializeField] private List<Transform> locations;
 
     private int _locationIndex = 0;
 
