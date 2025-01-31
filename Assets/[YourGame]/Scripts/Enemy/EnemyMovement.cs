@@ -21,17 +21,12 @@ public class EnemyMovement : MonoBehaviour
     private NavMeshSurface surfaceAir;
     [SerializeField]
     private NavMeshAgent agent;
-    [SerializeField] private float speed = 7.0f;
-    [SerializeField] private float speedBoost = 10.0f;
-    [SerializeField] private float stopTimeBefore = 1.0f;
-    [SerializeField] private float stopTimeAfter = 1.0f;
-    [SerializeField] private float rotateSpeed = 75.0f;
-    [SerializeField] private List<Transform> locations;
-    [SerializeField] private NavMeshSurface navMeshSurface;
-    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] 
+    private float speedBoost = 10.0f;
+    [SerializeField] 
+    private NavMeshSurface navMeshSurface;
     [SerializeField]
     private bool Airbot = false;
-
 
     private NavMeshData navMeshData1;
     private NavMeshData navMeshData2;
