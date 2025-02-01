@@ -11,7 +11,11 @@ public class PlayerMovement2 : MonoBehaviour
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
+    private bool _canMove = true;
+
     private bool _stunPickup = false;
+    private bool _canHide = false;
+    private bool _hiden = false;
 
     public void Start()
     {
@@ -20,17 +24,50 @@ public class PlayerMovement2 : MonoBehaviour
 
     private void Update()
     {
-        speedX = Input.GetAxisRaw("Horizontal") * _speed;
-        speedY = Input.GetAxisRaw("Vertical") * _speed;
+        if (_canMove)
+        {
+            speedX = Input.GetAxisRaw("Horizontal") * _speed;
+            speedY = Input.GetAxisRaw("Vertical") * _speed;
 
-        // Move player
-        _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
+            // Move player
+            _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
+        }
+        else
+        {
+            _rb.linearVelocity = Vector3.zero;
+        }
     }
 
     public void OnStun()
     {
         if (_stunPickup == false) return;
         PlayerLookAt.OnStun();
+    }
+
+    public void OnSprint()
+    {
+        if (_canHide && _hiden == true)
+        {
+            GetComponent<CapsuleCollider>().enabled = true;
+            Renderer[] renderers = GetComponentsInChildren<Renderer>();
+            foreach (Renderer renderer in renderers)
+            {
+                renderer.enabled = true;
+            }
+            _canMove = true;
+            _hiden = false;
+        }
+        else if (_canHide == true)
+        {
+            GetComponent<CapsuleCollider>().enabled = false;
+            Renderer[] renderers = GetComponentsInChildren<Renderer>();
+            foreach (Renderer renderer in renderers)
+            {
+                renderer.enabled = false;
+            }
+            _canMove = false;
+            _hiden = true;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -46,6 +83,21 @@ public class PlayerMovement2 : MonoBehaviour
         {
             _stunPickup = true;
             Destroy(other.gameObject);
+        }
+
+        if(other.CompareTag("Closet"))
+        {
+            _canHide = true;
+            Debug.Log("IN");
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Closet"))
+        {
+            _canHide = false;
+            Debug.Log("Out");
         }
     }
 }

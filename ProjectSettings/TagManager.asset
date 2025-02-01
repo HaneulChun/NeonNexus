@@ -10,6 +10,7 @@ TagManager:
   - StunPickup
   - EnemySpeedBoost
   - EnemyNormalSpeed
+  - Closet
   layers:
   - Default
   - TransparentFX
