@@ -3,11 +3,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerMovement2 : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float _speed = 20.2f;
     [SerializeField] private PlayerLookAt PlayerLookAt;
-
+    [SerializeField] private int _superSpeedAmount = 2;
+    
+    private bool _superSpeed = false;
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
@@ -18,12 +20,27 @@ public class PlayerMovement2 : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
     }
 
+   /// <summary>
+    /// Called in inspector by "
+    /// </summary>
+    public void SwapSuperSpeed()
+    {
+        _superSpeed = !_superSpeed;
+    }
+
     private void Update()
     {
-        speedX = Input.GetAxisRaw("Horizontal") * _speed;
-        speedY = Input.GetAxisRaw("Vertical") * _speed;
-
-        // Move player
+        if (_superSpeed)
+        {
+            speedX = Input.GetAxisRaw("Horizontal") * _speed * _superSpeedAmount;
+            speedY = Input.GetAxisRaw("Vertical") * _speed * _superSpeedAmount;
+        }
+        else
+        {
+            speedX = Input.GetAxisRaw("Horizontal") * _speed;
+            speedY = Input.GetAxisRaw("Vertical") * _speed;
+        }
+        //Move Player
         _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
     }
 
