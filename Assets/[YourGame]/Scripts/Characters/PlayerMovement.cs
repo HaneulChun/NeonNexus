@@ -3,71 +3,51 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerMovement2 : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float _speed = 20.2f;
     [SerializeField] private PlayerLookAt PlayerLookAt;
-
+    [SerializeField] private int _superSpeedAmount = 2;
+    
+    private bool _superSpeed = false;
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
-    private bool _canMove = true;
-
     private bool _stunPickup = false;
-    private bool _canHide = false;
-    private bool _hiden = false;
 
     public void Start()
     {
         _rb = GetComponent<Rigidbody>();
     }
 
+   /// <summary>
+    /// Called in inspector by "
+    /// </summary>
+    public void SwapSuperSpeed()
+    {
+        _superSpeed = !_superSpeed;
+    }
+
     private void Update()
     {
-        if (_canMove)
+        if (_superSpeed)
         {
-            speedX = Input.GetAxisRaw("Horizontal") * _speed;
-            speedY = Input.GetAxisRaw("Vertical") * _speed;
-
-            // Move player
-            _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
+            speedX = Input.GetAxisRaw("Horizontal") * _speed * _superSpeedAmount;
+            speedY = Input.GetAxisRaw("Vertical") * _speed * _superSpeedAmount;
         }
         else
         {
-            _rb.linearVelocity = Vector3.zero;
+            speedX = Input.GetAxisRaw("Horizontal") * _speed;
+            speedY = Input.GetAxisRaw("Vertical") * _speed;
         }
+        //Move Player
+        _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
     }
 
     public void OnStun()
     {
         if (_stunPickup == false) return;
         PlayerLookAt.OnStun();
-    }
-
-    public void OnSprint()
-    {
-        if (_canHide && _hiden == true)
-        {
-            GetComponent<CapsuleCollider>().enabled = true;
-            Renderer[] renderers = GetComponentsInChildren<Renderer>();
-            foreach (Renderer renderer in renderers)
-            {
-                renderer.enabled = true;
-            }
-            _canMove = true;
-            _hiden = false;
-        }
-        else if (_canHide == true)
-        {
-            GetComponent<CapsuleCollider>().enabled = false;
-            Renderer[] renderers = GetComponentsInChildren<Renderer>();
-            foreach (Renderer renderer in renderers)
-            {
-                renderer.enabled = false;
-            }
-            _canMove = false;
-            _hiden = true;
-        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -83,21 +63,6 @@ public class PlayerMovement2 : MonoBehaviour
         {
             _stunPickup = true;
             Destroy(other.gameObject);
-        }
-
-        if(other.CompareTag("Closet"))
-        {
-            _canHide = true;
-            Debug.Log("IN");
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Closet"))
-        {
-            _canHide = false;
-            Debug.Log("Out");
         }
     }
 }
