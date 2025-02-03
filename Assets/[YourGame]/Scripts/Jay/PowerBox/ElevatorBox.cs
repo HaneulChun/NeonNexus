@@ -12,6 +12,7 @@ public class ElevatorBox : MonoBehaviour
     private bool isActivated = false;
     private float lastUpdateTime = 100f;
 
+    private Transform icon; // Icon's transform
     private Transform player;  // Player's transform
     private RectTransform sliderRectTransform; // The RectTransform of the slider
 
@@ -47,6 +48,7 @@ public class ElevatorBox : MonoBehaviour
         float timeSinceUpdate = Mathf.Abs(Time.time - lastUpdateTime);
         float barAlpha = timeSinceUpdate / showDuration;
         barAlpha = 1f - Mathf.Clamp01(barAlpha);
+        //iconAlpha = 1f - Mathf.Clamp01(iconAlpha);
         canvasGroup.alpha = barAlpha;
 
         float fill = interactionTimer / interactionTime;
