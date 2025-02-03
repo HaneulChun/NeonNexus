@@ -11,6 +11,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float stopTimeAfter = 1.0f;
     [SerializeField] private float rotateSpeed = 75.0f;
     [SerializeField] private Transform playerLocation;
+    [SerializeField] private float followPlayerTimer = 0.3f;
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private NavMeshAgent agent;
@@ -30,7 +31,8 @@ public class EnemyMovement : MonoBehaviour
     private VisionCone visionCone;
     private CapsuleCollider _capsuleCollider;
 
-    private Vector3 _playerLocation; 
+    private Vector3 _playerLocation;
+    private float _currentFollowPlayerTimer;
 
     void Start()
     {
@@ -43,6 +45,8 @@ public class EnemyMovement : MonoBehaviour
         visionCone = GetComponentInChildren<VisionCone>();
         _capsuleCollider = GetComponent<CapsuleCollider>();
         _capsuleCollider.enabled = false;
+
+        _currentFollowPlayerTimer = followPlayerTimer;
     }
 
     private void SetAgentNavMesh(NavMeshData navMeshData)
@@ -126,7 +130,13 @@ public class EnemyMovement : MonoBehaviour
         {
             if (_capsuleCollider.enabled == true)
             {
-                _playerLocation = playerLocation.transform.position;
+                _currentFollowPlayerTimer -= Time.deltaTime;
+                if (_currentFollowPlayerTimer <= 0f)
+                {
+                    Debug.Log("tset");
+                    _playerLocation = playerLocation.transform.position;
+                    _currentFollowPlayerTimer = followPlayerTimer;
+                }
                 MoveTo(_playerLocation);
                 return;
             }

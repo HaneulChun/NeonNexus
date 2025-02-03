@@ -59,6 +59,7 @@ public class VisionCone : MonoBehaviour
             return;
         }
 
+        Debug.Log(currentFill);
         DrawVisionCone();
 
         // Check if player is spotted
