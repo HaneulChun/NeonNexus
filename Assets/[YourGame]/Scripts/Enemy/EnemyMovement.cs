@@ -26,6 +26,8 @@ public class EnemyMovement : MonoBehaviour
     private bool _stuned = false;
     private float _stunedTime;
 
+    private Vector3 _playerLocation;    
+
     void Start()
     {
         agent.speed = speed;
@@ -105,7 +107,7 @@ public class EnemyMovement : MonoBehaviour
             // stop after reaching the location (n seconds)
             if (_timer >= stopTimeBefore && _rotating == true)
             {
-                LookAt(rotateSpeed);
+                LookAt(rotateSpeed, locations[_locationIndex].transform.position);
             }
             // stop after rotating towards the next location (n seconds)
             else if (_timer >= stopTimeAfter && _rotating == false)
@@ -118,13 +120,13 @@ public class EnemyMovement : MonoBehaviour
         // enemy goes to the location 
         else if (_move == true && _spoted == false)
         {
-            agent.SetDestination(locations[_locationIndex].transform.position);
+            MoveTo(locations[_locationIndex].transform.position);
         }
     }
 
-    private void LookAt(float rotationSpeed)
+    private void LookAt(float rotationSpeed, Vector3 lookDirection)
     {
-        Vector3 position = locations[_locationIndex].transform.position;
+        Vector3 position = lookDirection;
 
         // calculate what direction the enemy will look at
         Vector3 direction = position - transform.position;
@@ -143,6 +145,11 @@ public class EnemyMovement : MonoBehaviour
             _timer = 0f;
             _rotating = false;
         }
+    }
+
+    private void MoveTo(Vector3 destanation)
+    {
+        agent.SetDestination(destanation);
     }
 
     public void Spoted()
