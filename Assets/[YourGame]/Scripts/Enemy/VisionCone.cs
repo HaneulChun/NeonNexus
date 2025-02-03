@@ -59,8 +59,6 @@ public class VisionCone : MonoBehaviour
             return;
         }
 
-        //Debug.Log("radius" + _inRadius);
-        Debug.Log(currentFill);
         DrawVisionCone();
 
         // Check if player is spotted
@@ -90,7 +88,7 @@ public class VisionCone : MonoBehaviour
                 }
             }
 
-            if (currentFill >= 0.5f && currentFill <= 1f)
+            if (currentFill >= 0.5f && currentFill < 1f)
             {
                 enemyMovement.FollowPlayer();
             }
@@ -99,6 +97,8 @@ public class VisionCone : MonoBehaviour
             if (currentFill >= 1f)
             {
                 enemyMovement.UnSpoted(); // Enemy can move
+                enemyMovement.UnFollowPlayer();
+                _inRadius = false;
                 currentFill = 0;  // Reset the slider after respawn
                 enemySpoted.RespawnPlayer();
                 visionSlider.value = currentFill;
@@ -109,7 +109,7 @@ public class VisionCone : MonoBehaviour
         else if (_spoted == false && _inRadius == false)
         {
             enemyMovement.UnSpoted(); // Enemy can move
-
+            enemyMovement.UnFollowPlayer();
             // Gradually drain the fill if the player is not in vision
             currentFill -= drainSpeed * Time.deltaTime;
             currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]

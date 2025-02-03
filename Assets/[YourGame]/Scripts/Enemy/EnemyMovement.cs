@@ -10,7 +10,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float stopTimeBefore = 1.0f;
     [SerializeField] private float stopTimeAfter = 1.0f;
     [SerializeField] private float rotateSpeed = 75.0f;
-    [SerializeField] private Transform _playerLocation;
+    [SerializeField] private Transform playerLocation;
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private NavMeshAgent agent;
@@ -29,6 +29,8 @@ public class EnemyMovement : MonoBehaviour
 
     private VisionCone visionCone;
     private CapsuleCollider _capsuleCollider;
+
+    private Vector3 _playerLocation; 
 
     void Start()
     {
@@ -124,6 +126,7 @@ public class EnemyMovement : MonoBehaviour
         {
             if (_capsuleCollider.enabled == true)
             {
+                _playerLocation = playerLocation.transform.position;
                 MoveTo(_playerLocation);
                 return;
             }
@@ -200,6 +203,11 @@ public class EnemyMovement : MonoBehaviour
     public void FollowPlayer()
     {
         _capsuleCollider.enabled = true;
+    }
+
+    public void UnFollowPlayer()
+    {
+        _capsuleCollider.enabled = false;
     }
 
     public void Stun(float timer)
