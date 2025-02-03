@@ -26,6 +26,7 @@ public class VisionCone : MonoBehaviour
     MeshFilter MeshFilter;
 
     private bool _spoted = false;
+    private bool _inRadius = false;
 
     private bool _stuned = false;
     private float _stunedTime = 0.0f;
@@ -58,7 +59,8 @@ public class VisionCone : MonoBehaviour
             return;
         }
 
-        //Debug.Log(currentFill);
+        //Debug.Log("radius" + _inRadius);
+        Debug.Log(currentFill);
         DrawVisionCone();
 
         // Check if player is spotted
@@ -88,6 +90,11 @@ public class VisionCone : MonoBehaviour
                 }
             }
 
+            if (currentFill >= 0.5f && currentFill <= 1f)
+            {
+                enemyMovement.FollowPlayer();
+            }
+
             // Trigger respawn only when the slider is full
             if (currentFill >= 1f)
             {
@@ -99,7 +106,7 @@ public class VisionCone : MonoBehaviour
         }
 
         // Player is not spotted
-        else if (_spoted == false)
+        else if (_spoted == false && _inRadius == false)
         {
             enemyMovement.UnSpoted(); // Enemy can move
 
@@ -113,6 +120,17 @@ public class VisionCone : MonoBehaviour
         }
     }
 
+    public void InRadius()
+    {
+        _inRadius = true;
+        Debug.Log("In Radius");
+    }
+
+    public void OutRadius()
+    {
+        _inRadius = false;
+        Debug.Log("out Radius");
+    }
 
     void DrawVisionCone()
     {

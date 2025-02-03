@@ -10,6 +10,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float stopTimeBefore = 1.0f;
     [SerializeField] private float stopTimeAfter = 1.0f;
     [SerializeField] private float rotateSpeed = 75.0f;
+    [SerializeField] private Transform _playerLocation;
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private NavMeshAgent agent;
@@ -26,7 +27,8 @@ public class EnemyMovement : MonoBehaviour
     private bool _stuned = false;
     private float _stunedTime;
 
-    private Vector3 _playerLocation;
+    private VisionCone visionCone;
+    private CapsuleCollider _capsuleCollider;
 
     void Start()
     {
@@ -36,6 +38,9 @@ public class EnemyMovement : MonoBehaviour
         navMeshData = navMeshSurface.navMeshData;
         SetAgentNavMesh(navMeshData);
 
+        visionCone = GetComponentInChildren<VisionCone>();
+        _capsuleCollider = GetComponent<CapsuleCollider>();
+        _capsuleCollider.enabled = false;
     }
 
     private void SetAgentNavMesh(NavMeshData navMeshData)
@@ -46,6 +51,17 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (_capsuleCollider.enabled == true)
+        {
+            if (other.CompareTag("Player"))
+            {
+                _playerLocation = other.transform.position;
+                visionCone.InRadius();
+            }
+
+            return;
+        }
+
         // check if enemy reaches the location
         if (other.transform == locations[_locationIndex])
         {
@@ -78,9 +94,21 @@ public class EnemyMovement : MonoBehaviour
         }
     }
 
+    private void OnTriggerExit(Collider other)
+    {
+        if (_capsuleCollider.enabled == true)
+        {
+            if (other.CompareTag("Player"))
+            {
+                _capsuleCollider.enabled = false;
+                visionCone.OutRadius();
+
+            }
+        }
+    }
+
     private void Update()
     {
-        //Debug.Log("_Spoted" + _spoted);
         if (_stuned == true)
         {
             agent.velocity = Vector3.zero;
@@ -94,6 +122,12 @@ public class EnemyMovement : MonoBehaviour
         // player is spoted stop enemy
         if (_spoted == true)
         {
+            if (_capsuleCollider.enabled == true)
+            {
+                MoveTo(_playerLocation);
+                return;
+            }
+
             agent.velocity = Vector3.zero;
             return;
         }
@@ -161,6 +195,11 @@ public class EnemyMovement : MonoBehaviour
     public void UnSpoted()
     {
         _spoted = false;
+    }
+
+    public void FollowPlayer()
+    {
+        _capsuleCollider.enabled = true;
     }
 
     public void Stun(float timer)
