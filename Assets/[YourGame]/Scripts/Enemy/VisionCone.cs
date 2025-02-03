@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class VisionCone : MonoBehaviour
 {
-    [SerializeField] private float TimeStopedAfterSpoted = 1.0f;
     [SerializeField] private Material VisionConeMaterial;
     [SerializeField] private float VisionRange;
     [SerializeField] private float VisionAngle;
@@ -26,8 +25,6 @@ public class VisionCone : MonoBehaviour
     Mesh VisionConeMesh;
     MeshFilter MeshFilter;
 
-    private float _spotedTime = 0f;
-    private float _unSpotedTime = 0f;
     private bool _spoted = false;
 
     private bool _stuned = false;
@@ -61,12 +58,12 @@ public class VisionCone : MonoBehaviour
             return;
         }
 
+        //Debug.Log(currentFill);
         DrawVisionCone();
 
         // Check if player is spotted
         if (_spoted == true)
         {
-            _spotedTime += Time.deltaTime;
             enemyMovement.Spoted(); // Stop enemy movement
 
             // Update the slider when the player is spotted
@@ -79,7 +76,7 @@ public class VisionCone : MonoBehaviour
             {
                 if (currentFill >= currentFill_Red)
                 {
-                    fillImage.color = Color.red;  
+                    fillImage.color = Color.red;
                 }
                 else if (currentFill >= currentFill_Yellow)
                 {
@@ -87,17 +84,16 @@ public class VisionCone : MonoBehaviour
                 }
                 else
                 {
-                    fillImage.color = Color.white;  
+                    fillImage.color = Color.white;
                 }
             }
 
             // Trigger respawn only when the slider is full
             if (currentFill >= 1f)
             {
-                enemySpoted.RespawnPlayer();
-                _spotedTime = 0;
                 enemyMovement.UnSpoted(); // Enemy can move
                 currentFill = 0;  // Reset the slider after respawn
+                enemySpoted.RespawnPlayer();
                 visionSlider.value = currentFill;
             }
         }
@@ -105,12 +101,15 @@ public class VisionCone : MonoBehaviour
         // Player is not spotted
         else if (_spoted == false)
         {
-            visionSlider.value = currentFill;
+            enemyMovement.UnSpoted(); // Enemy can move
 
             // Gradually drain the fill if the player is not in vision
             currentFill -= drainSpeed * Time.deltaTime;
             currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]
+
+            visionSlider.value = currentFill;
             if (visionSlider != null) visionSlider.value = currentFill;
+
         }
     }
 
@@ -167,7 +166,6 @@ public class VisionCone : MonoBehaviour
         VisionConeMesh.triangles = triangles;
         MeshFilter.mesh = VisionConeMesh;
     }
-
 
     public void Stun(float timer)
     {

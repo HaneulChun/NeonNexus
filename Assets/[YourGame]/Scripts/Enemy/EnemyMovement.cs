@@ -26,7 +26,7 @@ public class EnemyMovement : MonoBehaviour
     private bool _stuned = false;
     private float _stunedTime;
 
-    private Vector3 _playerLocation;    
+    private Vector3 _playerLocation;
 
     void Start()
     {
@@ -80,6 +80,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        //Debug.Log("_Spoted" + _spoted);
         if (_stuned == true)
         {
             agent.velocity = Vector3.zero;
