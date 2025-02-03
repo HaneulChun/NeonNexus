@@ -16,11 +16,11 @@ public class VisionCone : MonoBehaviour
 
     [SerializeField] private Slider visionSlider;  // Reference to the slider
     private float currentFill = 0f;  // Current fill value for the slider
-    private float fillSpeed = 0.5f;  // Speed at which the slider fills
+    [SerializeField] float fillSpeed = 0.5f;  // Speed at which the slider fills
     private float drainSpeed = 0.1f;  // Speed at which the slider drains
 
     [SerializeField] private float currentFill_Red = 0.5f;
-    [SerializeField] private float currentFill_Yellow = 0.75f;
+    [SerializeField] private float currentFill_Yellow = 0.25f;
 
     private int VisionConeResolution = 120;
     Mesh VisionConeMesh;
