@@ -293,7 +293,8 @@ MonoBehaviour:
   stopTimeAfter: 1
   rotateSpeed: 75
   locations:
-  - {fileID: 0}
+  - {fileID: 7728806312269823115}
+  - {fileID: 5608193107910911806}
   navMeshSurface: {fileID: 0}
   agent: {fileID: 7142217829429169599}
 --- !u!1 &8552474808054691305
@@ -340,7 +341,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f7398e9affceb4e9bc9414624daf17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TimeStopedAfterSpoted: 1
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 40
