@@ -66,7 +66,7 @@ public class PauseManager : MonoBehaviour
         if (isMainMenuConfirmed)
         {
             Time.timeScale = 1f;  // Ensure the game is unpaused before switching scenes
-            SceneManager.LoadScene("MainMenu");  // Replace "MainMenu" with your main menu scene name
+            SceneManager.LoadScene(0);  // Replace "MainMenu" with your main menu scene name
         }
     }
 

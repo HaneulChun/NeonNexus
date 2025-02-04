@@ -112,6 +112,7 @@ GameObject:
   - component: {fileID: 7142217829429169599}
   - component: {fileID: 6290196248263707157}
   - component: {fileID: 6892742195153012654}
+  - component: {fileID: 6796098166022671918}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Enemy
@@ -292,11 +293,26 @@ MonoBehaviour:
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
+  playerLocation: {fileID: 0}
+  followPlayerTimer: 0.3
   locations:
   - {fileID: 7728806312269823115}
-  - {fileID: 5608193107910911806}
+  - {fileID: 0}
   navMeshSurface: {fileID: 0}
   agent: {fileID: 7142217829429169599}
+--- !u!114 &6796098166022671918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8055000026523310382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fca9a3ceda037944aad5be76493ccd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerRespawn: {fileID: 0}
 --- !u!1 &8552474808054691305
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,7 +367,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   enemyMovement: {fileID: 6892742195153012654}
-  enemySpoted: {fileID: 0}
+  enemySpoted: {fileID: 6796098166022671918}
   visionSlider: {fileID: 0}
   fillSpeed: 0.5
   currentFill_Red: 0.5
