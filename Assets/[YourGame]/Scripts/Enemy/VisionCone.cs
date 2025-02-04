@@ -9,6 +9,8 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private float VisionAngle;
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
+    [SerializeField]
+    private DetectionManager detectionManager;
 
     [SerializeField] private EnemyMovement enemyMovement;
     [SerializeField] private EnemySpoted enemySpoted;
@@ -20,6 +22,7 @@ public class VisionCone : MonoBehaviour
 
     [SerializeField] private float currentFill_Red = 0.5f;
     [SerializeField] private float currentFill_Yellow = 0.25f;
+    private float distanceFactor = 0.0f;
 
     private int VisionConeResolution = 120;
     Mesh VisionConeMesh;
@@ -45,6 +48,10 @@ public class VisionCone : MonoBehaviour
         {
             fillImage = visionSlider.fillRect.GetComponent<Image>();
         }
+
+        detectionManager = FindObjectOfType<DetectionManager>();
+        enemyMovement.UnSpoted(); // Enemy can move
+        enemyMovement.UnFollowPlayer();
     }
 
     void Update()
@@ -71,23 +78,6 @@ public class VisionCone : MonoBehaviour
             currentFill = Mathf.Clamp01(currentFill);
             if (visionSlider != null) visionSlider.value = currentFill;
 
-            // Change color based on the fill
-            if (fillImage != null)
-            {
-                if (currentFill >= currentFill_Red)
-                {
-                    fillImage.color = Color.red;
-                }
-                else if (currentFill >= currentFill_Yellow)
-                {
-                    fillImage.color = Color.yellow;
-                }
-                else
-                {
-                    fillImage.color = Color.white;
-                }
-            }
-
             if (currentFill >= 0.5f && currentFill < 1f)
             {
                 enemyMovement.FollowPlayer();
@@ -105,18 +95,24 @@ public class VisionCone : MonoBehaviour
             }
         }
 
-        // Player is not spotted
-        else if (_spoted == false && _inRadius == false)
+        
+            
+        if (_spoted == true)
         {
-            enemyMovement.UnSpoted(); // Enemy can move
-            enemyMovement.UnFollowPlayer();
-            // Gradually drain the fill if the player is not in vision
-            currentFill -= drainSpeed * Time.deltaTime;
-            currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]
-            if (visionSlider != null) visionSlider.value = currentFill;
+            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*10);
+            enemyMovement.Spoted(); // Stop enemy movement
 
+            // Trigger respawn only when the slider is full
+            if (detectionManager.sliderAmount >= 1f)
+            {
+                enemySpoted.RespawnPlayer();
+                detectionManager.sliderAmount = 0;
+                enemyMovement.UnSpoted(); // Enemy can move
+            }
         }
     }
+    
+    // Check if player is spotted
 
     public void InRadius()
     {
