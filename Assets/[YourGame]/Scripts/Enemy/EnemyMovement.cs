@@ -43,6 +43,12 @@ public class EnemyMovement : MonoBehaviour
         SetAgentNavMesh(navMeshData);
 
         visionCone = GetComponentInChildren<VisionCone>();
+
+        if (_capsuleCollider == null)
+        {
+            _capsuleCollider = gameObject.AddComponent<CapsuleCollider>();
+        }
+
         _capsuleCollider = GetComponent<CapsuleCollider>();
         _capsuleCollider.enabled = false;
 
