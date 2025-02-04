@@ -136,7 +136,6 @@ public class EnemyMovement : MonoBehaviour
         {
             if (_capsuleCollider.enabled == true)
             {
-                Debug.Log("tset");
                 _currentFollowPlayerTimer -= Time.deltaTime;
                 if (_currentFollowPlayerTimer <= 0f)
                 {
