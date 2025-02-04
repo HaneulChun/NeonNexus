@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8578743340107033280}
   - component: {fileID: 4351978416054985015}
   - component: {fileID: 2991994237324714988}
+  - component: {fileID: 15673182405160508}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Enemy
@@ -32,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 2689467523362469757}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 14.06, y: 0, z: -1.08}
   m_LocalScale: {x: 1.5, y: 1, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -144,10 +145,9 @@ MonoBehaviour:
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
-  locations:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  playerLocation: {fileID: 0}
+  followPlayerTimer: 2
+  locations: []
   navMeshSurface: {fileID: 0}
   agent: {fileID: 2991994237324714988}
 --- !u!54 &4351978416054985015
@@ -199,6 +199,29 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!136 &15673182405160508
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2689467523362469757}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 9.16
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4335714269862861754
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,7 +248,7 @@ Transform:
   m_GameObject: {fileID: 4335714269862861754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.029, y: 0.36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -243,7 +266,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f7398e9affceb4e9bc9414624daf17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TimeStopedAfterSpoted: 1
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 40
@@ -284,7 +306,7 @@ Transform:
   m_GameObject: {fileID: 5110796987214134510}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -6.4656568, y: 2.0253017, z: 4.526587}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -312,17 +334,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: c9899c569e4be5a4d96c0b9c3875e735,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.06000074
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c9899c569e4be5a4d96c0b9c3875e735,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c9899c569e4be5a4d96c0b9c3875e735,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.033332746
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c9899c569e4be5a4d96c0b9c3875e735,
         type: 3}
