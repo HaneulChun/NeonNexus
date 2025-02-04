@@ -114,8 +114,6 @@ public class VisionCone : MonoBehaviour
             // Gradually drain the fill if the player is not in vision
             currentFill -= drainSpeed * Time.deltaTime;
             currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]
-
-            visionSlider.value = currentFill;
             if (visionSlider != null) visionSlider.value = currentFill;
 
         }
