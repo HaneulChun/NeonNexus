@@ -51,7 +51,6 @@ public class VisionCone : MonoBehaviour
 
         detectionManager = FindObjectOfType<DetectionManager>();
         enemyMovement.UnSpoted(); // Enemy can move
-        enemyMovement.UnFollowPlayer();
     }
 
     void Update()
