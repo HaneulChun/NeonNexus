@@ -33,8 +33,13 @@ public class VisionCone : MonoBehaviour
     private bool _stuned = false;
     private float _stunedTime = 0.0f;
 
+    private float distanceFactor = 0.0f;
+
     private Image fillImage;  // Reference to the slider's fill image
 
+    [SerializeField]
+    private DetectionManager detectionManager; 
+    
     void Start()
     {
         transform.AddComponent<MeshRenderer>().material = VisionConeMaterial;
@@ -47,6 +52,8 @@ public class VisionCone : MonoBehaviour
         {
             fillImage = visionSlider.fillRect.GetComponent<Image>();
         }
+        
+        detectionManager = FindObjectOfType<DetectionManager>();
     }
 
     void Update()
@@ -66,53 +73,30 @@ public class VisionCone : MonoBehaviour
         // Check if player is spotted
         if (_spoted == true)
         {
-            _spotedTime += Time.deltaTime;
+            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*10);
             enemyMovement.Spoted(); // Stop enemy movement
 
-            // Update the slider when the player is spotted
-            currentFill += fillSpeed * Time.deltaTime;
-            currentFill = Mathf.Clamp01(currentFill);
-            if (visionSlider != null) visionSlider.value = currentFill;
-
-            // Change color based on the fill
-            if (fillImage != null)
-            {
-                if (currentFill >= currentFill_Red)
-                {
-                    fillImage.color = Color.red;  
-                }
-                else if (currentFill >= currentFill_Yellow)
-                {
-                    fillImage.color = Color.yellow;
-                }
-                else
-                {
-                    fillImage.color = Color.white;  
-                }
-            }
-
             // Trigger respawn only when the slider is full
-            if (currentFill >= 1f)
+            if (detectionManager.sliderAmount >= 1f)
             {
                 enemySpoted.RespawnPlayer();
-                _spotedTime = 0;
+                detectionManager.sliderAmount = 0;
                 enemyMovement.UnSpoted(); // Enemy can move
-                currentFill = 0;  // Reset the slider after respawn
-                visionSlider.value = currentFill;
             }
         }
 
         // Player is not spotted
-        else if (_spoted == false)
-        {
-            visionSlider.value = currentFill;
-
-            // Gradually drain the fill if the player is not in vision
-            currentFill -= drainSpeed * Time.deltaTime;
-            currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]
-            if (visionSlider != null) visionSlider.value = currentFill;
-        }
+        // else if (_spoted == false)
+        // {
+        //     visionSlider.value = currentFill;
+        //
+        //     // Gradually drain the fill if the player is not in vision
+        //     currentFill -= drainSpeed * Time.deltaTime;
+        //     currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]
+        //     if (visionSlider != null) visionSlider.value = currentFill;
+        // }
     }
+                
 
 
     void DrawVisionCone()
@@ -140,11 +124,11 @@ public class VisionCone : MonoBehaviour
             }
             else if (Physics.Raycast(transform.position, RaycastDirection, out hit, VisionRange, Player))
             {
+                float distanceToPlayer = hit.distance;
+                distanceFactor = Mathf.Clamp01((VisionRange - distanceToPlayer) / VisionRange);
                 _spoted = true;
 
                 // Adjust how much faster the slider fills based on proximity to the player
-                float distanceToPlayer = hit.distance;
-                float distanceFactor = Mathf.Clamp01((VisionRange - distanceToPlayer) / VisionRange);
                 fillSpeed = Mathf.Lerp(0.5f, 2.0f, distanceFactor);  // Lerp between a minimum and maximum speed
 
                 Vertices[i + 1] = VertForward * (VisionRange * 0.7f);
