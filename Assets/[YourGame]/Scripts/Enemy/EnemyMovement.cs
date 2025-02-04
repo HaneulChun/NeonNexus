@@ -139,7 +139,6 @@ public class EnemyMovement : MonoBehaviour
                 _currentFollowPlayerTimer -= Time.deltaTime;
                 if (_currentFollowPlayerTimer <= 0f)
                 {
-                    Debug.Log("tset");
                     _playerLocation = playerLocation.transform.position;
                     _currentFollowPlayerTimer = followPlayerTimer;
                 }
