@@ -105,7 +105,6 @@ public class PlayerMovement : MonoBehaviour
         if (other.CompareTag("Closet"))
         {
             _canHide = true;
-            Debug.Log("IN");
         }
     }
 
@@ -114,7 +113,6 @@ public class PlayerMovement : MonoBehaviour
         if (other.CompareTag("Closet"))
         {
             _canHide = false;
-            Debug.Log("Out");
         }
     }
 }

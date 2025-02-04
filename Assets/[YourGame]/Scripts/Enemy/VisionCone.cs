@@ -26,6 +26,7 @@ public class VisionCone : MonoBehaviour
     MeshFilter MeshFilter;
 
     private bool _spoted = false;
+    private bool _inRadius = false;
 
     private bool _stuned = false;
     private float _stunedTime = 0.0f;
@@ -58,7 +59,7 @@ public class VisionCone : MonoBehaviour
             return;
         }
 
-        //Debug.Log(currentFill);
+        Debug.Log(currentFill);
         DrawVisionCone();
 
         // Check if player is spotted
@@ -88,10 +89,17 @@ public class VisionCone : MonoBehaviour
                 }
             }
 
+            if (currentFill >= 0.5f && currentFill < 1f)
+            {
+                enemyMovement.FollowPlayer();
+            }
+
             // Trigger respawn only when the slider is full
             if (currentFill >= 1f)
             {
                 enemyMovement.UnSpoted(); // Enemy can move
+                enemyMovement.UnFollowPlayer();
+                _inRadius = false;
                 currentFill = 0;  // Reset the slider after respawn
                 enemySpoted.RespawnPlayer();
                 visionSlider.value = currentFill;
@@ -99,10 +107,10 @@ public class VisionCone : MonoBehaviour
         }
 
         // Player is not spotted
-        else if (_spoted == false)
+        else if (_spoted == false && _inRadius == false)
         {
             enemyMovement.UnSpoted(); // Enemy can move
-
+            enemyMovement.UnFollowPlayer();
             // Gradually drain the fill if the player is not in vision
             currentFill -= drainSpeed * Time.deltaTime;
             currentFill = Mathf.Clamp01(currentFill);  // Clamp to [0, 1]
@@ -113,6 +121,17 @@ public class VisionCone : MonoBehaviour
         }
     }
 
+    public void InRadius()
+    {
+        _inRadius = true;
+        Debug.Log("In Radius");
+    }
+
+    public void OutRadius()
+    {
+        _inRadius = false;
+        Debug.Log("out Radius");
+    }
 
     void DrawVisionCone()
     {

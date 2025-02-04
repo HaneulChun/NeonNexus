@@ -5,13 +5,13 @@ public class EnemySpoted : MonoBehaviour
     [SerializeField] // Where the player will spawn
     private Transform PlayerRespawn; 
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            RespawnPlayer();
-        }
-    }
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if (other.CompareTag("Player"))
+    //    {
+    //        RespawnPlayer();
+    //    }
+    //}
 
     public void RespawnPlayer()
     {
