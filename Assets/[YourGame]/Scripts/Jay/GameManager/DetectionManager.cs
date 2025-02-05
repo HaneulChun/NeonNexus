@@ -6,12 +6,13 @@ public class DetectionManager : MonoBehaviour
     public float sliderAmount;
     public Slider slider;
     public Image fillImage;
+    public float drainSpeed = 0.5f;
     
     void Update()
     {
         if (sliderAmount > 0)
         {
-            sliderAmount -= 0.5f * Time.deltaTime;
+            sliderAmount -= drainSpeed * Time.deltaTime;
         }
         
         // Update the slider when the player is spotted
@@ -24,9 +25,13 @@ public class DetectionManager : MonoBehaviour
             {
                 fillImage.color = Color.red;  
             }
+            else if (sliderAmount >= 0.50)
+            {
+                fillImage.color = Color.yellow;  
+            }
             else if (sliderAmount >= 0.25)
             {
-                fillImage.color = Color.yellow;
+                fillImage.color = Color.green;
             }
             else
             {

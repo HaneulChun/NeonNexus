@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class VisionCone : MonoBehaviour
@@ -9,16 +10,12 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private float VisionAngle;
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
-    [SerializeField]
-    private DetectionManager detectionManager;
+    [SerializeField] private DetectionManager detectionManager;
 
     [SerializeField] private EnemyMovement enemyMovement;
-    [SerializeField] private EnemySpoted enemySpoted;
-
-    [SerializeField] private Slider visionSlider;  // Reference to the slider
-    private float currentFill = 0f;  // Current fill value for the slider
+    [FormerlySerializedAs("enemySpoted")] [SerializeField] private EnemySpoted enemySpotted;
+    
     [SerializeField] float fillSpeed = 0.5f;  // Speed at which the slider fills
-    private float drainSpeed = 0.1f;  // Speed at which the slider drains
     
     private float distanceFactor = 0.0f;
 
@@ -26,13 +23,11 @@ public class VisionCone : MonoBehaviour
     Mesh VisionConeMesh;
     MeshFilter MeshFilter;
 
-    private bool _spoted = false;
+    private bool _spotted = false;
     private bool _inRadius = false;
 
-    private bool _stuned = false;
-    private float _stunedTime = 0.0f;
-
-    private Image fillImage;  // Reference to the slider's fill image
+    private bool _stunned = false;
+    private float _stunnedTime = 0.0f;
 
     void Start()
     {
@@ -41,60 +36,25 @@ public class VisionCone : MonoBehaviour
         VisionConeMesh = new Mesh();
         VisionAngle = VisionAngle * Mathf.Deg2Rad;
 
-        // Get the fill image component from the slider
-        if (visionSlider != null)
-        {
-            fillImage = visionSlider.fillRect.GetComponent<Image>();
-        }
-
         detectionManager = FindFirstObjectByType<DetectionManager>();
         enemyMovement.UnSpoted(); // Enemy can move
     }
 
     void Update()
     {
-        if (_stuned)
+        if (_stunned)
         {
-            _stunedTime -= Time.deltaTime;
-            if (_stunedTime < 0f)
+            _stunnedTime -= Time.deltaTime;
+            if (_stunnedTime < 0f)
             {
-                _stuned = false;
+                _stunned = false;
             }
             return;
         }
 
         DrawVisionCone();
-
-        // Check if player is spotted
-        if (_spoted == true)
-        {
-            enemyMovement.Spoted(); // Stop enemy movement
-
-            // Update the slider when the player is spotted
-            currentFill += fillSpeed * Time.deltaTime;
-            currentFill = Mathf.Clamp01(currentFill);
-            if (visionSlider != null) visionSlider.value = currentFill;
-
-            if (currentFill >= 0.5f && currentFill < 1f)
-            {
-                enemyMovement.FollowPlayer();
-            }
-
-            // Trigger respawn only when the slider is full
-            if (currentFill >= 1f)
-            {
-                enemyMovement.UnSpoted(); // Enemy can move
-                enemyMovement.UnFollowPlayer();
-                _inRadius = false;
-                currentFill = 0;  // Reset the slider after respawn
-                enemySpoted.RespawnPlayer();
-                visionSlider.value = currentFill;
-            }
-        }
-
         
-            
-        if (_spoted == true)
+        if (_spotted == true)
         {
             detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*10);
             enemyMovement.Spoted(); // Stop enemy movement
@@ -102,7 +62,7 @@ public class VisionCone : MonoBehaviour
             // Trigger respawn only when the slider is full
             if (detectionManager.sliderAmount >= 1f)
             {
-                enemySpoted.RespawnPlayer();
+                enemySpotted.RespawnPlayer();
                 detectionManager.sliderAmount = 0;
                 enemyMovement.UnSpoted(); // Enemy can move
             }
@@ -133,7 +93,7 @@ public class VisionCone : MonoBehaviour
         float Sine;
         float Cosine;
 
-        _spoted = false;
+        _spotted = false;
         for (int i = 0; i < VisionConeResolution; i++)
         {
             Sine = Mathf.Sin(Currentangle);
@@ -148,11 +108,11 @@ public class VisionCone : MonoBehaviour
             }
             else if (Physics.Raycast(transform.position, RaycastDirection, out hit, VisionRange, Player))
             {
-                _spoted = true;
+                _spotted = true;
 
                 // Adjust how much faster the slider fills based on proximity to the player
                 float distanceToPlayer = hit.distance;
-                float distanceFactor = Mathf.Clamp01((VisionRange - distanceToPlayer) / VisionRange);
+                distanceFactor = Mathf.Clamp01((VisionRange - distanceToPlayer) / VisionRange);
                 fillSpeed = Mathf.Lerp(0.5f, 2.0f, distanceFactor);  // Lerp between a minimum and maximum speed
 
                 Vertices[i + 1] = VertForward * (VisionRange * 0.7f);
@@ -178,8 +138,8 @@ public class VisionCone : MonoBehaviour
 
     public void Stun(float timer)
     {
-        _stuned = true;
-        _stunedTime = timer;
+        _stunned = true;
+        _stunnedTime = timer;
         VisionConeMesh.Clear();
     }
 }
