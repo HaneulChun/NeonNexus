@@ -56,7 +56,11 @@
 			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{f2fc6bd3-2ba0-41df-af24-7a2cb9f703c1}" />
+	<object class="EventAutomatableProperties" id="{f2fc6bd3-2ba0-41df-af24-7a2cb9f703c1}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{8ca49aab-953e-4e16-9593-7607d57bcadb}" />
 	<object class="GroupTrack" id="{b460455b-45c1-403a-a765-1febd30d4f3a}">
 		<relationship name="modules">
@@ -75,9 +79,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{4908c797-bd41-4b9d-9540-06995982dfed}">
-		<property name="volume">
-			<value>10</value>
-		</property>
 		<relationship name="effectChain">
 			<destination>{f04815ae-7db1-451f-9b2d-519cd1c3b761}</destination>
 		</relationship>
@@ -171,6 +172,12 @@
 		<property name="ratio">
 			<value>50</value>
 		</property>
+		<property name="attackTime">
+			<value>0.100000001</value>
+		</property>
+		<property name="gain">
+			<value>9.5</value>
+		</property>
 	</object>
 	<object class="AutomationPoint" id="{7b61b520-77c9-4f14-929c-a1f9415059dc}">
 		<property name="position">
@@ -185,7 +192,7 @@
 	</object>
 	<object class="AutomationPoint" id="{b2c96228-d7c8-445a-938f-bf4c01154be0}">
 		<property name="position">
-			<value>0.5</value>
+			<value>0.19267241379310346</value>
 		</property>
 		<property name="value">
 			<value>1</value>
