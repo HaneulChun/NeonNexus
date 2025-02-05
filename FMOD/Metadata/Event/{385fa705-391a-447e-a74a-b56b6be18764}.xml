@@ -105,6 +105,9 @@
 		<property name="maxVoices">
 			<value>1</value>
 		</property>
+		<property name="volume">
+			<value>10</value>
+		</property>
 		<relationship name="fadeInCurve">
 			<destination>{975f52e6-36f7-49fb-9ac6-30a67fc0eee9}</destination>
 		</relationship>
