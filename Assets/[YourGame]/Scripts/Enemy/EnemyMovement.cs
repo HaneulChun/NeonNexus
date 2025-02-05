@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.AI;
 using Unity.AI.Navigation;
+using UnityEngine.UIElements;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -173,6 +174,10 @@ public class EnemyMovement : MonoBehaviour
         // enemy goes to the location 
         else if (_move == true && _spoted == false)
         {
+            if (_locationIndex > locations.Count - 1)
+            {
+                return;
+            }
            MoveTo(locations[_locationIndex].transform.position);
         }
     }
@@ -217,6 +222,7 @@ public class EnemyMovement : MonoBehaviour
 
     public void FollowPlayer()
     {
+        
         _capsuleCollider.enabled = true;
     }
 
