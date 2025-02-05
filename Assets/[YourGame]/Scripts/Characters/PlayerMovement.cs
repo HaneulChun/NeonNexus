@@ -42,14 +42,14 @@ public class PlayerMovement : MonoBehaviour
         {
             if (_superSpeed)
             {
-                if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
+                //if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
 
                 speedX = Input.GetAxisRaw("Horizontal") * _speed * _superSpeedAmount;
                 speedY = Input.GetAxisRaw("Vertical") * _speed * _superSpeedAmount;
             }
             else
             {
-                if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
+                //if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
 
                 speedX = Input.GetAxisRaw("Horizontal") * _speed;
                 speedY = Input.GetAxisRaw("Vertical") * _speed;
