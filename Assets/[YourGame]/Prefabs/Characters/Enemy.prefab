@@ -275,6 +275,7 @@ MonoBehaviour:
   Player:
     serializedVersion: 2
     m_Bits: 256
+  detectionManager: {fileID: 0}
   enemyMovement: {fileID: 8578743340107033280}
   enemySpoted: {fileID: 7728703518668049682}
   visionSlider: {fileID: 0}
