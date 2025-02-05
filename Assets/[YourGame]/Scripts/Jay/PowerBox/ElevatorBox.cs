@@ -19,6 +19,9 @@ public class ElevatorBox : MonoBehaviour
     private Transform player;  // Player's transform
     private RectTransform sliderRectTransform; // The RectTransform of the slider
 
+    private float currentTimer = 0;
+    private float timer = 3f;
+
     void Start()
     {
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
@@ -39,7 +42,12 @@ public class ElevatorBox : MonoBehaviour
         bool input = Input.GetKey(KeyCode.E);
         if (!isActivated && playerInRange && input)
         {
-            if (!RepairSFX.IsNull) RuntimeManager.PlayOneShot(RepairSFX, transform.position);
+            currentTimer += Time.deltaTime;
+            if (currentTimer > timer)
+            {
+                if (!RepairSFX.IsNull) RuntimeManager.PlayOneShot(RepairSFX, transform.position);
+                currentTimer = 0;
+            }
 
             interactionTimer += Time.deltaTime;
             lastUpdateTime = Time.time;
