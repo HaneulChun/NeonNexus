@@ -59,13 +59,21 @@ public class VisionCone : MonoBehaviour
             detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*10);
             enemyMovement.Spoted(); // Stop enemy movement
 
+            if (detectionManager.sliderAmount > 0.5)
+            {
+                enemyMovement.FollowPlayer();
+            }
+
             // Trigger respawn only when the slider is full
             if (detectionManager.sliderAmount >= 1f)
             {
                 enemySpotted.RespawnPlayer();
                 detectionManager.sliderAmount = 0;
                 enemyMovement.UnSpoted(); // Enemy can move
+                enemyMovement.UnFollowPlayer();
+
             }
+
         }
 
         if (_spotted == false)
@@ -73,7 +81,10 @@ public class VisionCone : MonoBehaviour
             enemyMovement.UnSpoted();
         }
 
-
+        if (detectionManager.sliderAmount <= 0)
+        {
+            enemyMovement.UnFollowPlayer();
+        }
     }
     
     // Check if player is spotted
