@@ -795,6 +795,20 @@ MonoBehaviour:
   _speed: 5
   PlayerLookAt: {fileID: 8464419928424186802}
   _superSpeedAmount: 2
+  AttackSFX:
+    Guid:
+      Data1: -143618809
+      Data2: 1172068261
+      Data3: -1085761134
+      Data4: 850848705
+    Path: event:/SFX/Stun
+  MovingSFX:
+    Guid:
+      Data1: 711290198
+      Data2: 1137979618
+      Data3: -1550282865
+      Data4: 533358990
+    Path: event:/SFX/BotMoving
 --- !u!54 &1754587152128180322
 Rigidbody:
   m_ObjectHideFlags: 0

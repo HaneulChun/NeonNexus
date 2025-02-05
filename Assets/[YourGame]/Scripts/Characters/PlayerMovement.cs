@@ -1,4 +1,5 @@
 using UnityEngine;
+using FMODUnity;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -8,7 +9,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _speed = 20.2f;
     [SerializeField] private PlayerLookAt PlayerLookAt;
     [SerializeField] private int _superSpeedAmount = 2;
-    
+
+    [SerializeField] EventReference AttackSFX;
+    [SerializeField] EventReference MovingSFX;
+
     private bool _superSpeed = false;
     private Rigidbody _rb;
     private float speedX;
@@ -38,11 +42,15 @@ public class PlayerMovement : MonoBehaviour
         {
             if (_superSpeed)
             {
+                if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
+
                 speedX = Input.GetAxisRaw("Horizontal") * _speed * _superSpeedAmount;
                 speedY = Input.GetAxisRaw("Vertical") * _speed * _superSpeedAmount;
             }
             else
             {
+                if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
+
                 speedX = Input.GetAxisRaw("Horizontal") * _speed;
                 speedY = Input.GetAxisRaw("Vertical") * _speed;
             }
@@ -57,6 +65,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnStun()
     {
+        if (!AttackSFX.IsNull) RuntimeManager.PlayOneShot(AttackSFX, transform.position);
+
         if (_stunPickup == false) return;
         PlayerLookAt.OnStun();
     }

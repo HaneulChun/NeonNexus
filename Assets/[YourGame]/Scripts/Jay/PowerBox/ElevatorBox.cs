@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,8 @@ public class ElevatorBox : MonoBehaviour
     public float showDuration = 1f;
     private bool isActivated = false;
     private float lastUpdateTime = 100f;
+
+    [SerializeField] EventReference RepairSFX;
 
     private Transform icon; // Icon's transform
     private Transform player;  // Player's transform
@@ -36,6 +39,8 @@ public class ElevatorBox : MonoBehaviour
         bool input = Input.GetKey(KeyCode.E);
         if (!isActivated && playerInRange && input)
         {
+            if (!RepairSFX.IsNull) RuntimeManager.PlayOneShot(RepairSFX, transform.position);
+
             interactionTimer += Time.deltaTime;
             lastUpdateTime = Time.time;
         }
