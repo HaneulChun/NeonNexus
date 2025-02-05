@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{d8aa6ab6-fafa-471a-a6a2-d93b82919c33}">
+		<property name="volume">
+			<value>10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{80c45133-e121-4436-9108-152841bb8511}</destination>
 		</relationship>
@@ -117,6 +120,7 @@
 		<relationship name="effects">
 			<destination>{b9c513cd-400d-4ac8-91e2-f8ed5a2e7c80}</destination>
 			<destination>{bad7e382-c81d-45b6-867a-7ff436944d6c}</destination>
+			<destination>{b3b56b53-87e3-4bea-a93b-a664549117d6}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{e874ca1c-81c1-4990-a964-f2c7f5ba8daf}" />
@@ -129,5 +133,16 @@
 	<object class="MixerBusPanner" id="{7231ee81-c849-49e7-8509-683e738edc53}" />
 	<object class="MixerBusFader" id="{b9c513cd-400d-4ac8-91e2-f8ed5a2e7c80}" />
 	<object class="SpatialiserEffect" id="{bad7e382-c81d-45b6-867a-7ff436944d6c}" />
+	<object class="CompressorEffect" id="{b3b56b53-87e3-4bea-a93b-a664549117d6}">
+		<property name="ratio">
+			<value>50</value>
+		</property>
+		<property name="attackTime">
+			<value>0.100000001</value>
+		</property>
+		<property name="gain">
+			<value>30</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{44e1feb9-f832-41f0-98b5-db69bbb21347}" />
 </objects>
