@@ -180,6 +180,8 @@ public class EnemyMovement : MonoBehaviour
             }
            MoveTo(locations[_locationIndex].transform.position);
         }
+
+     
     }
 
     private void LookAt(float rotationSpeed, Vector3 lookDirection)
