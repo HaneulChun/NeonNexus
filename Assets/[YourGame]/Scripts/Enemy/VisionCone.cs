@@ -67,6 +67,13 @@ public class VisionCone : MonoBehaviour
                 enemyMovement.UnSpoted(); // Enemy can move
             }
         }
+
+        if (_spotted == false)
+        {
+            enemyMovement.UnSpoted();
+        }
+
+
     }
     
     // Check if player is spotted
