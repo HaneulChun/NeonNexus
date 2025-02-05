@@ -61,7 +61,7 @@
 	<object class="GroupTrack" id="{95058729-693a-48e4-9d23-050308a50bbe}">
 		<relationship name="automationTracks">
 			<destination>{94489b08-a7da-4734-982e-69cd985cb956}</destination>
-			<destination>{4dc5a098-5d42-431d-b74b-c937297fb265}</destination>
+			<destination>{8da64b0c-3329-4aa9-92c6-079b2feae974}</destination>
 		</relationship>
 		<relationship name="modules">
 			<destination>{dd331722-a3f1-41fe-9df5-8f1011d8cbe2}</destination>
@@ -100,7 +100,7 @@
 			<destination>{bd8f2291-4db0-4a98-86fd-0a840f3ef379}</destination>
 		</relationship>
 	</object>
-	<object class="AutomationTrack" id="{4dc5a098-5d42-431d-b74b-c937297fb265}">
+	<object class="AutomationTrack" id="{8da64b0c-3329-4aa9-92c6-079b2feae974}">
 		<relationship name="automator">
 			<destination>{1d1fd250-27ff-4dbe-be8f-5fe9f43aa7c7}</destination>
 		</relationship>
