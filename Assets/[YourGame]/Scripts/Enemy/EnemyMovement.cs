@@ -173,7 +173,7 @@ public class EnemyMovement : MonoBehaviour
         // enemy goes to the location 
         else if (_move == true && _spoted == false)
         {
-           // MoveTo(locations[_locationIndex].transform.position);
+           MoveTo(locations[_locationIndex].transform.position);
         }
     }
 
