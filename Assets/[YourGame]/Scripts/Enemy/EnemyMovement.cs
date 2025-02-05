@@ -38,9 +38,9 @@ public class EnemyMovement : MonoBehaviour
     {
         agent.speed = speed;
 
-        navMeshSurface.BuildNavMesh();
-        navMeshData = navMeshSurface.navMeshData;
-        SetAgentNavMesh(navMeshData);
+        //navMeshSurface.BuildNavMesh();
+        //navMeshData = navMeshSurface.navMeshData;
+        //SetAgentNavMesh(navMeshData);
 
         visionCone = GetComponentInChildren<VisionCone>();
 
@@ -173,7 +173,7 @@ public class EnemyMovement : MonoBehaviour
         // enemy goes to the location 
         else if (_move == true && _spoted == false)
         {
-            MoveTo(locations[_locationIndex].transform.position);
+           // MoveTo(locations[_locationIndex].transform.position);
         }
     }
 
