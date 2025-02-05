@@ -19,9 +19,7 @@ public class VisionCone : MonoBehaviour
     private float currentFill = 0f;  // Current fill value for the slider
     [SerializeField] float fillSpeed = 0.5f;  // Speed at which the slider fills
     private float drainSpeed = 0.1f;  // Speed at which the slider drains
-
-    [SerializeField] private float currentFill_Red = 0.5f;
-    [SerializeField] private float currentFill_Yellow = 0.25f;
+    
     private float distanceFactor = 0.0f;
 
     private int VisionConeResolution = 120;
@@ -49,7 +47,7 @@ public class VisionCone : MonoBehaviour
             fillImage = visionSlider.fillRect.GetComponent<Image>();
         }
 
-        detectionManager = FindObjectOfType<DetectionManager>();
+        detectionManager = FindFirstObjectByType<DetectionManager>();
         enemyMovement.UnSpoted(); // Enemy can move
     }
 
