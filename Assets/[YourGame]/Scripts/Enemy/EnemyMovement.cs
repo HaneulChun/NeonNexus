@@ -11,7 +11,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float stopTimeBefore = 1.0f;
     [SerializeField] private float stopTimeAfter = 1.0f;
     [SerializeField] private float rotateSpeed = 75.0f;
-    [SerializeField] private Transform playerLocation;
+
     [SerializeField] private float followPlayerTimer = 0.3f;
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshSurface navMeshSurface;
@@ -33,6 +33,7 @@ public class EnemyMovement : MonoBehaviour
     private CapsuleCollider _capsuleCollider;
 
     private Vector3 _playerLocation;
+
     private float _currentFollowPlayerTimer;
 
     void Start()
@@ -140,7 +141,7 @@ public class EnemyMovement : MonoBehaviour
                 _currentFollowPlayerTimer -= Time.deltaTime;
                 if (_currentFollowPlayerTimer <= 0f)
                 {
-                    _playerLocation = playerLocation.transform.position;
+                    _playerLocation = GameObject.FindWithTag("Player").transform.position;
                     _currentFollowPlayerTimer = followPlayerTimer;
                 }
                 MoveTo(_playerLocation);
