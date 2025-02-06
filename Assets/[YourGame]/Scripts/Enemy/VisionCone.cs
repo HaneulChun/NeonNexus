@@ -129,7 +129,7 @@ public class VisionCone : MonoBehaviour
                 _spotted = true;
 
                 // Adjust how much faster the slider fills based on proximity to the player
-                float distanceToPlayer = hit.distance;
+                float distanceToPlayer = hit.distance * 0.7f;
                 distanceFactor = Mathf.Clamp01((VisionRange - distanceToPlayer) / VisionRange);
                 fillSpeed = Mathf.Lerp(0.5f, 2.0f, distanceFactor);  // Lerp between a minimum and maximum speed
 
