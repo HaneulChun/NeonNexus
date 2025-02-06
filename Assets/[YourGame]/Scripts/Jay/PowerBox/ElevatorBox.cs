@@ -15,12 +15,15 @@ public class ElevatorBox : MonoBehaviour
 
     [SerializeField] EventReference RepairSFX;
 
+
     private Transform icon; // Icon's transform
     private Transform player;  // Player's transform
     private RectTransform sliderRectTransform; // The RectTransform of the slider
 
     private float currentTimer = 0;
     private float timer = 3f;
+
+    
 
     void Start()
     {
@@ -48,12 +51,16 @@ public class ElevatorBox : MonoBehaviour
                 if (!RepairSFX.IsNull) RuntimeManager.PlayOneShot(RepairSFX, transform.position);
                 currentTimer = 0;
             }
+           
 
             interactionTimer += Time.deltaTime;
             lastUpdateTime = Time.time;
         }
 
-        if (!isActivated && interactionTimer >= interactionTime)
+        
+       
+
+            if (!isActivated && interactionTimer >= interactionTime)
         {
             ActivateBox();
         }
