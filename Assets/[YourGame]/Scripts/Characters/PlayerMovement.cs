@@ -10,7 +10,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private PlayerLookAt PlayerLookAt;
     [SerializeField] private int _superSpeedAmount = 2;
 
-    [SerializeField] EventReference AttackSFX;
     [SerializeField] EventReference MovingSFX;
 
     private bool _superSpeed = false;
@@ -65,9 +64,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnStun()
     {
-        if (!AttackSFX.IsNull) RuntimeManager.PlayOneShot(AttackSFX, transform.position);
-
         if (_stunPickup == false) return;
+
         PlayerLookAt.OnStun();
     }
 

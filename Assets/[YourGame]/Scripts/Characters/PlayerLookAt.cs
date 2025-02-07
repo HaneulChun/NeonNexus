@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using FMODUnity;
 
 public class PlayerLookAt : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class PlayerLookAt : MonoBehaviour
     [SerializeField] private GameObject _stun;
     [SerializeField] private float _stunDuration = 1;
     [SerializeField] private float _stunCoolDown = 2;
+    [SerializeField] EventReference AttackSFX;
 
     private Vector3 hitPoint;
 
@@ -63,6 +65,8 @@ public class PlayerLookAt : MonoBehaviour
     {
         if (_stunUsed == false)
         {
+            if (!AttackSFX.IsNull) RuntimeManager.PlayOneShot(AttackSFX, transform.position);
+
             Vector3 hi = transform.forward * 0.6f; // 0.6 units in front of the character
             Vector3 spawnPosition = transform.position + hi;
 

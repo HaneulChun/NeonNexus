@@ -758,13 +758,6 @@ MonoBehaviour:
   _speed: 5
   PlayerLookAt: {fileID: 8464419928424186802}
   _superSpeedAmount: 2
-  AttackSFX:
-    Guid:
-      Data1: -143618809
-      Data2: 1172068261
-      Data3: -1085761134
-      Data4: 850848705
-    Path: event:/SFX/Stun
   MovingSFX:
     Guid:
       Data1: 711290198
@@ -981,6 +974,13 @@ MonoBehaviour:
   _stun: {fileID: 2116143856168111148, guid: 7ca8205101fa86a4a8007af4b917e081, type: 3}
   _stunDuration: 4
   _stunCoolDown: 2
+  AttackSFX:
+    Guid:
+      Data1: -143618809
+      Data2: 1172068261
+      Data3: -1085761134
+      Data4: 850848705
+    Path: event:/SFX/Stun
 --- !u!1 &6484178747695521458
 GameObject:
   m_ObjectHideFlags: 0
