@@ -154,9 +154,6 @@ public class EnemyMovement : MonoBehaviour
                 MoveTo(_playerLocation);
                 return;
             }
-
-            agent.velocity = Vector3.zero;
-            return;
         }
 
         agent.isStopped = false;
@@ -180,7 +177,7 @@ public class EnemyMovement : MonoBehaviour
             }
         }
         // enemy goes to the location 
-        else if (_move == true && _spoted == false)
+        else if (_move == true)
         {
             if (_locationIndex > locations.Count - 1)
             {
