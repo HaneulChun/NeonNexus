@@ -56,6 +56,7 @@ public class VisionCone : MonoBehaviour
         
         if (_spotted == true)
         {
+            detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
             detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
             enemyMovement.Spoted(); // Stop enemy movement
 
@@ -74,6 +75,11 @@ public class VisionCone : MonoBehaviour
 
             }
 
+        }
+
+        if (enemyMovement._capsuleCollider.enabled == true)
+        {
+            detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
         }
 
         if (_spotted == false)

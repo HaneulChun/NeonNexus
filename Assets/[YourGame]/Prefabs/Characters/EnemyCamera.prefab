@@ -369,6 +369,7 @@ MonoBehaviour:
   enemyMovement: {fileID: 6892742195153012654}
   enemySpotted: {fileID: 6796098166022671918}
   fillSpeed: 0.5
+  distanceFillMultiplier: 3
 --- !u!1 &8957428037409770687
 GameObject:
   m_ObjectHideFlags: 0

@@ -145,11 +145,13 @@ MonoBehaviour:
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
-  playerLocation: {fileID: 0}
   followPlayerTimer: 2
-  locations: []
+  locations:
+  - {fileID: 0}
+  - {fileID: 0}
   navMeshSurface: {fileID: 0}
   agent: {fileID: 2991994237324714988}
+  _capsuleCollider: {fileID: 0}
 --- !u!54 &4351978416054985015
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -277,11 +279,9 @@ MonoBehaviour:
     m_Bits: 256
   detectionManager: {fileID: 0}
   enemyMovement: {fileID: 8578743340107033280}
-  enemySpoted: {fileID: 7728703518668049682}
-  visionSlider: {fileID: 0}
+  enemySpotted: {fileID: 7728703518668049682}
   fillSpeed: 0.5
-  currentFill_Red: 0.5
-  currentFill_Yellow: 0.25
+  distanceFillMultiplier: 1
 --- !u!1 &5110796987214134510
 GameObject:
   m_ObjectHideFlags: 0

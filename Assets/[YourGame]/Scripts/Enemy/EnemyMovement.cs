@@ -30,7 +30,7 @@ public class EnemyMovement : MonoBehaviour
     private float _stunedTime;
 
     private VisionCone visionCone;
-    private CapsuleCollider _capsuleCollider;
+    [HideInInspector] public CapsuleCollider _capsuleCollider;
 
     private Vector3 _playerLocation;
 
@@ -141,19 +141,16 @@ public class EnemyMovement : MonoBehaviour
             return;
         }
         // player is spoted stop enemy
-        if (_spoted == true)
+        if (_capsuleCollider.enabled == true)
         {
-            if (_capsuleCollider.enabled == true)
+            _currentFollowPlayerTimer -= Time.deltaTime;
+            if (_currentFollowPlayerTimer <= 0f)
             {
-                _currentFollowPlayerTimer -= Time.deltaTime;
-                if (_currentFollowPlayerTimer <= 0f)
-                {
-                    _playerLocation = GameObject.FindWithTag("Player").transform.position;
-                    _currentFollowPlayerTimer = followPlayerTimer;
-                }
-                MoveTo(_playerLocation);
-                return;
+                _playerLocation = GameObject.FindWithTag("Player").transform.position;
+                _currentFollowPlayerTimer = followPlayerTimer;
             }
+            MoveTo(_playerLocation);
+            return;
         }
 
         agent.isStopped = false;
@@ -241,6 +238,7 @@ public class EnemyMovement : MonoBehaviour
     public void Stun(float timer)
     {
         _stuned = true;
+        _capsuleCollider.enabled = false;
         _stunedTime = timer;
     }
 }
