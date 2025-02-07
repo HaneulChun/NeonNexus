@@ -38,6 +38,13 @@ public class EnemyMovement : MonoBehaviour
 
     void Start()
     {
+        if (_capsuleCollider == null)
+        {
+            _capsuleCollider = gameObject.AddComponent<CapsuleCollider>();
+        }
+
+        if (agent == null) return;
+
         agent.speed = speed;
 
         //navMeshSurface.BuildNavMesh();
@@ -46,10 +53,7 @@ public class EnemyMovement : MonoBehaviour
 
         visionCone = GetComponentInChildren<VisionCone>();
 
-        if (_capsuleCollider == null)
-        {
-            _capsuleCollider = gameObject.AddComponent<CapsuleCollider>();
-        }
+
 
         _capsuleCollider = GetComponent<CapsuleCollider>();
         _capsuleCollider.enabled = false;
@@ -123,6 +127,9 @@ public class EnemyMovement : MonoBehaviour
 
     private void Update()
     {
+        if (agent == null) return;
+        Debug.Log("J");
+
         if (_stuned == true)
         {
             agent.velocity = Vector3.zero;
