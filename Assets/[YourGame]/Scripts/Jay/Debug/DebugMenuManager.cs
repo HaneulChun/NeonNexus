@@ -1,25 +1,20 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
+
 
 public class DebugMenuManager : MonoBehaviour
 {
+    public int totalBoxes = 0;  // Total number of boxes that need to be activated
+    private int activatedBoxes = 0;  // Track how many boxes are activated
     public GameObject debugMenuPanel;
     public TextMeshProUGUI fpsText;
     public TextMeshProUGUI positionText;
-    // public CurrentLevel currentLevel;
-    // public Dropdown dropDown;
-    //
+    
     private bool isDebugMenuOpen = false;
-
-
-    private void Start()
-    {
-        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-    }
-
+    
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.F1))
@@ -42,25 +37,36 @@ public class DebugMenuManager : MonoBehaviour
         Vector3 playerPosition = transform.position;
         positionText.text = playerPosition.ToString("F3");
     }
+    
+    public void LevelSelect(int newIndex)
+    {
+        switch (newIndex)
+        {
+            case 0: newIndex = 0; break;
+            case 1: newIndex = 1; break;
+            case 2: newIndex = 2; break;
+            case 3: newIndex = 3; break;
+        }
+        
+        if (newIndex == 1)
+        {
+            SceneManager.LoadScene("Level1");
+        }
+        if (newIndex == 2)
+        {
+            SceneManager.LoadScene("Level2_LD");
+        }
+        if (newIndex == 3)
+        {
+            SceneManager.LoadScene("Level3_LD");
+        }
+    }
 
-//     void LevelSelect()
-//     {
-//         if (dropDown.value == 0)
-//         {
-//             SceneManager.LoadScene(currentSceneIndex + 1);
-//
-//
-//             if (Dropdown Level1)
-//             {
-//                 int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-//                 SceneManager.LoadScene(currentSceneIndex + 1);
-//             }
-//
-//             public void NextLevel()
-//             {
-//                 int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-//                 SceneManager.LoadScene(currentSceneIndex + 1);
-//             }
-//         }
-//     }
+    public void ActivateAllBoxes()
+    {
+        if (activatedBoxes < totalBoxes)
+        {
+            activatedBoxes = totalBoxes;
+        }
+    }
 }

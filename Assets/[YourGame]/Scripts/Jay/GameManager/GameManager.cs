@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.Serialization;
 
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -76,7 +77,7 @@ public class GameManager : MonoBehaviour
     }
 
     // Function to open the elevator door
-    private void OpenElevatorDoor()
+    public void OpenElevatorDoor()
     {
         elevatorDoor.SetActive(false);  // Disable the elevator door to "open" it
         Debug.Log("Elevator Door Opened!");
