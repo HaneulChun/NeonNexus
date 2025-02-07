@@ -16,7 +16,7 @@ public class VisionCone : MonoBehaviour
     [FormerlySerializedAs("enemySpoted")] [SerializeField] private EnemySpoted enemySpotted;
     
     [SerializeField] float fillSpeed = 0.5f;  // Speed at which the slider fills
-    
+    [SerializeField] private float distanceFillMultiplier = 1.5f;
     private float distanceFactor = 0.0f;
 
     private int VisionConeResolution = 120;
@@ -56,7 +56,7 @@ public class VisionCone : MonoBehaviour
         
         if (_spotted == true)
         {
-            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*10);
+            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
             enemyMovement.Spoted(); // Stop enemy movement
 
             if (detectionManager.sliderAmount > 0.5)

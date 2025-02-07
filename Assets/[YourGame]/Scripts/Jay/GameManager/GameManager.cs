@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,26 +10,29 @@ public class GameManager : MonoBehaviour
     private int activatedBoxes = 0;  // Track how many boxes are activated
 
     public GameObject elevatorDoor;  // The elevator door game object
-    public TextMeshProUGUI boxesLeftText;  // Reference to the TMP text component to show the number of boxes left
+    public TextMeshProUGUI elevatorBoxCount;  // Reference to the TMP text component to show the number of boxes left
 
     // New variables for respawn/death counter
     private int respawnCount = 0;  // Track number of respawns/deaths
-    public TextMeshProUGUI respawnCountText;  // TextMeshProUGUI for displaying respawn count
+    [FormerlySerializedAs("respawnCountText")] public TextMeshProUGUI deathCount;  // TextMeshProUGUI for displaying respawn count
 
-    private void Start()
+    void Start()
     {
+        elevatorBoxCount =  GameObject.Find("elevatorBoxCount").GetComponent<TextMeshProUGUI>();
+        deathCount =  GameObject.Find("deathCount").GetComponent<TextMeshProUGUI>();
+        
         Instance = this; 
         
         // Initialize boxes left text
-        if (boxesLeftText != null)
+        if (elevatorBoxCount != null)
         {
-            boxesLeftText.text = "?";
+            elevatorBoxCount.text = "?";
         }
 
         // Initialize respawn count text
-        if (respawnCountText != null)
+        if (deathCount != null)
         {
-            respawnCountText.text = respawnCount.ToString();
+            deathCount.text = respawnCount.ToString();
         }
     }
 
@@ -39,7 +43,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Activated Box Count: " + activatedBoxes);
 
         // Update the text to show the number of remaining boxes after the first activation
-        if (activatedBoxes == 1 && boxesLeftText != null)
+        if (activatedBoxes == 1 && elevatorBoxCount != null)
         {
             UpdateBoxesLeftText();  // Update the remaining boxes count to actual number
         }
@@ -61,13 +65,13 @@ public class GameManager : MonoBehaviour
         int boxesLeft = totalBoxes - activatedBoxes;
         
         // If the text was initially "?" and now it's being updated, show the real number
-        if (boxesLeftText.text == "?")
+        if (elevatorBoxCount.text == "?")
         {
-            boxesLeftText.text = boxesLeft.ToString();  // Set text to actual remaining boxes number
+            elevatorBoxCount.text = boxesLeft.ToString();  // Set text to actual remaining boxes number
         }
         else
         {
-            boxesLeftText.text = boxesLeft.ToString();  // Update text with the remaining number
+            elevatorBoxCount.text = boxesLeft.ToString();  // Update text with the remaining number
         }
     }
 
@@ -86,9 +90,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Player Respawned. Total Respawns: " + respawnCount);
 
         // Update the respawn count text on the UI
-        if (respawnCountText != null)
+        if (deathCount != null)
         {
-            respawnCountText.text = respawnCount.ToString();
+            deathCount.text = respawnCount.ToString();
         }
     }
 }

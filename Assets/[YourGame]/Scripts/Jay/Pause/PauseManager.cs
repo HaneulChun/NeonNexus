@@ -1,15 +1,28 @@
+using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.Serialization;
+ 
 public class PauseManager : MonoBehaviour
 {
-    public GameObject pauseMenuUI;
-    public GameObject confirmationPanel;  // Optional, used for confirmation prompts
-    private bool isPaused = false;
+    [SerializeField] private GameObject Pause_Screen_Canvas;
+    [SerializeField] public GameObject PNL_Confirmation;
+    
+    private bool isPaused;
 
     // Flags to track which confirmation was triggered
-    private bool isMainMenuConfirmed = false;
-    private bool isQuitConfirmed = false;
+    private bool isMainMenuConfirmed;
+    private bool isQuitConfirmed;
+
+
+    private void Start()
+    {
+         Pause_Screen_Canvas = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas").GetComponent<Canvas>().gameObject;
+        
+         PNL_Confirmation = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas/Confirmation_Menu/PNL_Confirmation");
+         
+    }
 
     void Update()
     {
@@ -17,7 +30,7 @@ public class PauseManager : MonoBehaviour
         {
             if (isPaused)
             {
-                if (confirmationPanel.activeSelf) // If confirmation panel is active
+                if (PNL_Confirmation.activeSelf) // If confirmation panel is active
                 {
                     Cancel();  // Close the confirmation panel
                 }
@@ -35,14 +48,14 @@ public class PauseManager : MonoBehaviour
 
     public void Resume()
     {
-        pauseMenuUI.SetActive(false);  // Hide pause menu
+        Pause_Screen_Canvas.SetActive(false);  // Hide pause menu
         Time.timeScale = 1f;           // Unpause the game
         isPaused = false;
     }
 
-    public void Pause()
+    private void Pause()
     {
-        pauseMenuUI.SetActive(true);  // Show pause menu
+        Pause_Screen_Canvas.SetActive(true);  // Show pause menu
         Time.timeScale = 0f;          // Pause the game
         isPaused = true;
     }
@@ -51,14 +64,14 @@ public class PauseManager : MonoBehaviour
     {
         isMainMenuConfirmed = true;  // Set flag for main menu confirmation
         isQuitConfirmed = false;     // Ensure quit confirmation is not active
-        confirmationPanel.SetActive(true);  // Show confirmation prompt
+        PNL_Confirmation.SetActive(true);  // Show confirmation prompt
     }
 
     public void Quit()
     {
         isQuitConfirmed = true;      // Set flag for quit confirmation
         isMainMenuConfirmed = false; // Ensure main menu confirmation is not active
-        confirmationPanel.SetActive(true);  // Show confirmation prompt
+        PNL_Confirmation.SetActive(true);  // Show confirmation prompt
     }
 
     public void ConfirmMainMenu()
@@ -84,7 +97,7 @@ public class PauseManager : MonoBehaviour
 
     public void Cancel()
     {
-        confirmationPanel.SetActive(false);  // Hide confirmation prompt
+        PNL_Confirmation.SetActive(false);  // Hide confirmation prompt
         isMainMenuConfirmed = false;  // Reset confirmation flags
         isQuitConfirmed = false;
     }
