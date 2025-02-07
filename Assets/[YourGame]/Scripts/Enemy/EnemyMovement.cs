@@ -38,12 +38,12 @@ public class EnemyMovement : MonoBehaviour
 
     void Start()
     {
+        if (agent == null) return;
+
         if (_capsuleCollider == null)
         {
             _capsuleCollider = gameObject.AddComponent<CapsuleCollider>();
         }
-
-        if (agent == null) return;
 
         agent.speed = speed;
 
@@ -226,12 +226,13 @@ public class EnemyMovement : MonoBehaviour
 
     public void FollowPlayer()
     {
-        
+        if (_capsuleCollider == null) return;
         _capsuleCollider.enabled = true;
     }
 
     public void UnFollowPlayer()
     {
+        if (_capsuleCollider == null) return;
         _capsuleCollider.enabled = false;
     }
 

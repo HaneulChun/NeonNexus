@@ -77,6 +77,8 @@ public class VisionCone : MonoBehaviour
 
         }
 
+        if (enemyMovement._capsuleCollider == null) return;
+
         if (enemyMovement._capsuleCollider.enabled == true)
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
