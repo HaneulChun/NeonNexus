@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f7398e9affceb4e9bc9414624daf17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TimeStopedAfterSpoted: 1
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 360
@@ -54,12 +53,11 @@ MonoBehaviour:
   Player:
     serializedVersion: 2
     m_Bits: 256
+  detectionManager: {fileID: 0}
   enemyMovement: {fileID: 8181278361768906288}
-  enemySpoted: {fileID: 3489728733766877675}
-  visionSlider: {fileID: 0}
+  enemySpotted: {fileID: 3489728733766877675}
   fillSpeed: 0.5
-  currentFill_Red: 0.5
-  currentFill_Yellow: 0.25
+  distanceFillMultiplier: 1.5
 --- !u!1 &5612773022036861628
 GameObject:
   m_ObjectHideFlags: 0
@@ -76,6 +74,7 @@ GameObject:
   - component: {fileID: 8181278361768906288}
   - component: {fileID: 2410388527556108036}
   - component: {fileID: 8068158110972164622}
+  - component: {fileID: 2318113477854704329}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Enemy
@@ -204,9 +203,12 @@ MonoBehaviour:
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
-  locations: []
-  navMeshSurface: {fileID: 0}
+  followPlayerTimer: 0.3
+  locations:
+  - {fileID: 0}
+  - {fileID: 0}
   agent: {fileID: 8068158110972164622}
+  _capsuleCollider: {fileID: 0}
 --- !u!54 &2410388527556108036
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -256,6 +258,29 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!136 &2318113477854704329
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5612773022036861628}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8399595155868815826
 GameObject:
   m_ObjectHideFlags: 0

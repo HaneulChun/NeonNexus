@@ -14,11 +14,8 @@ public class EnemyMovement : MonoBehaviour
 
     [SerializeField] private float followPlayerTimer = 0.3f;
     [SerializeField] private List<Transform> locations;
-    [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private NavMeshAgent agent;
 
-
-    private NavMeshData navMeshData;
 
     private int _locationIndex = 0;
     private float _timer = 0f;
@@ -47,10 +44,6 @@ public class EnemyMovement : MonoBehaviour
 
         agent.speed = speed;
 
-        //navMeshSurface.BuildNavMesh();
-        //navMeshData = navMeshSurface.navMeshData;
-        //SetAgentNavMesh(navMeshData);
-
         visionCone = GetComponentInChildren<VisionCone>();
 
 
@@ -59,12 +52,6 @@ public class EnemyMovement : MonoBehaviour
         _capsuleCollider.enabled = false;
 
         _currentFollowPlayerTimer = followPlayerTimer;
-    }
-
-    private void SetAgentNavMesh(NavMeshData navMeshData)
-    {
-        NavMesh.RemoveAllNavMeshData();
-        NavMesh.AddNavMeshData(navMeshData);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -128,7 +115,6 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         if (agent == null) return;
-        Debug.Log("J");
 
         if (_stuned == true)
         {
