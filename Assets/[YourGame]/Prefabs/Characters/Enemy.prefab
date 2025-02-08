@@ -233,6 +233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3686390720721960446}
   - component: {fileID: 4899630340230915213}
+  - component: {fileID: 6464819297042167803}
   m_Layer: 8
   m_Name: VisionCone
   m_TagString: Untagged
@@ -249,8 +250,8 @@ Transform:
   m_GameObject: {fileID: 4335714269862861754}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.029, y: 0.36, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.029, y: -0.07, z: 0}
+  m_LocalScale: {x: 1.5719434, y: 1.5719434, z: 1.5719434}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 343213039232972271}
@@ -270,6 +271,8 @@ MonoBehaviour:
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 40
+  followPlayerAt: 0.5
+  radiusFillSpeed: 0.5
   Cover:
     serializedVersion: 2
     m_Bits: 64
@@ -281,6 +284,29 @@ MonoBehaviour:
   enemySpotted: {fileID: 7728703518668049682}
   fillSpeed: 0.5
   distanceFillMultiplier: 1
+--- !u!136 &6464819297042167803
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4335714269862861754}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5110796987214134510
 GameObject:
   m_ObjectHideFlags: 0
