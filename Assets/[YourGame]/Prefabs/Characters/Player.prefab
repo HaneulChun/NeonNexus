@@ -1092,7 +1092,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5394203508373156905}
         m_TargetAssemblyTypeName: DebugMenuManager, Assembly-CSharp
-        m_MethodName: DropdownValue
+        m_MethodName: LevelSelect
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
