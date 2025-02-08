@@ -65,7 +65,7 @@ public class ElevatorBox : MonoBehaviour
 
     private void OnInteract()
     {
-        if (!isActivated && !playerInRange)
+        if (isActivated || !playerInRange)
         {
             Debug.Log("retunr");
             return;
@@ -75,10 +75,6 @@ public class ElevatorBox : MonoBehaviour
         {
             if (!repairSound.isValid())
             {
-                //FMODUnity.RuntimeManager.CreateInstance(RepairSFX); // Create an instance if it's not already created
-                //FMOD.Studio.EventInstance repairSound = RuntimeManager.CreateInstance(RepairSFX);
-                //repairSound.start();  // Start the sound
-                //RuntimeManager.PlayOneShot(RepairSFX, transform.position);
                 repairSound = RuntimeManager.CreateInstance(RepairSFX);
                 repairSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
                 repairSound.start();
@@ -87,12 +83,9 @@ public class ElevatorBox : MonoBehaviour
         }
         else
         {
-            if (repairSound.isValid())  // Only stop the sound if it's playing
-            {
-                repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);  // Stop immediately
-                repairSound.release();  // Release the instance
-                Debug.Log("Stop sound");
-            }
+            repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);  
+            repairSound.release(); 
+            Debug.Log("Stop sound");
         }
 
         _inputSwitch = !_inputSwitch;
@@ -100,7 +93,9 @@ public class ElevatorBox : MonoBehaviour
 
     private void ActivateBox()
     {
+        repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         repairSound.release();
+        Debug.Log("end sound");
 
         isActivated = true;
         GameManager.Instance.ActivateElevatorBox();  // Notify the GameManager that a box has been activated
