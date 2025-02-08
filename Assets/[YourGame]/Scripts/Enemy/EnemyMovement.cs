@@ -115,7 +115,6 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         if (agent == null) return;
-        Debug.Log("J");
 
         if (_stuned == true)
         {
