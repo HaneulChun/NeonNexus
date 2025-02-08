@@ -28,26 +28,24 @@ public class AudioManager : MonoBehaviour
     public void Update()
     {
         //if player completes levels 
-        if( )
-        {
-            StopMusic();
-        }
+
+        
         
 
     }
 
 
-    public void PlayMusic()
+   public void PlayMusic()
 
     {
 
-        if (musicEventInstance.isValid())
+       if (musicEventInstance.isValid())
 
-        {
+       {
 
-            musicEventInstance.start();
+          musicEventInstance.start();
 
-        }
+     }
 
     }
 
