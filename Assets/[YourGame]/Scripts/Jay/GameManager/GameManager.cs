@@ -6,6 +6,7 @@ using UnityEngine.Serialization;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
+    [SerializeField] TextMeshProUGUI TMP_Feedback;
     [SerializeField]
     public int totalBoxes = 0;  // Total number of boxes that need to be activated
     private int activatedBoxes = 0;  // Track how many boxes are activated
@@ -19,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        TMP_Feedback = GameObject.Find("Player/DebugMenu/DebugCanvas/Debug_BG/TMP_All/TMP_Feedback").GetComponent<TextMeshProUGUI>();
         elevatorBoxCount =  GameObject.Find("elevatorBoxCount").GetComponent<TextMeshProUGUI>();
         deathCount =  GameObject.Find("deathCount").GetComponent<TextMeshProUGUI>();
         
@@ -80,6 +82,7 @@ public class GameManager : MonoBehaviour
     public void OpenElevatorDoor()
     {
         elevatorDoor.SetActive(false);  // Disable the elevator door to "open" it
+        TMP_Feedback.GetComponent<TextMeshProUGUI>().text = "Elevator Door Opened!";
         Debug.Log("Elevator Door Opened!");
     }
 

@@ -1,19 +1,19 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
-using Unity.VisualScripting;
+
 
 
 public class DebugMenuManager : MonoBehaviour
 {
-    public int totalBoxes = 0;  // Total number of boxes that need to be activated
-    private int activatedBoxes = 0;  // Track how many boxes are activated
+    public int totalBoxes;  // Total number of boxes that need to be activated
+    private int activatedBoxes;  // Track how many boxes are activated
     public GameObject debugMenuPanel;
     public TextMeshProUGUI fpsText;
     public TextMeshProUGUI positionText;
+    public TextMeshProUGUI feedbackText;
     
-    private bool isDebugMenuOpen = false;
+    private bool isDebugMenuOpen;
     
     void Update()
     {

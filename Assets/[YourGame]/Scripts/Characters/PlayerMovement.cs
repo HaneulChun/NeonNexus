@@ -1,17 +1,22 @@
+using System;
 using UnityEngine;
 using FMODUnity;
+using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] public TextMeshProUGUI TMP_Feedback;
     [SerializeField] private float _speed = 20.2f;
     [SerializeField] private PlayerLookAt PlayerLookAt;
     [SerializeField] private int _superSpeedAmount = 2;
 
     [SerializeField] EventReference MovingSFX;
 
+    
     private bool _superSpeed = false;
     private Rigidbody _rb;
     private float speedX;
@@ -20,10 +25,11 @@ public class PlayerMovement : MonoBehaviour
 
     private bool _stunPickup = false;
     private bool _canHide = false;
-    private bool _hiden = false;
+    private bool _hidden = false;
 
     public void Start()
     {
+        TMP_Feedback = GameObject.Find("Player/DebugMenu/DebugCanvas/Debug_BG/TMP_All/TMP_Feedback").GetComponent<TextMeshProUGUI>();
         _rb = GetComponent<Rigidbody>();
     }
 
@@ -33,6 +39,17 @@ public class PlayerMovement : MonoBehaviour
     public void SwapSuperSpeed()
     {
         _superSpeed = !_superSpeed;
+        if (_superSpeed)
+        {
+            TMP_Feedback.GetComponent<TextMeshProUGUI>().text = "Super speed activated";
+            Debug.Log("Super Speed Activated...ZOOM!");
+        }
+
+        if (!_superSpeed)
+        {
+            TMP_Feedback.GetComponent<TextMeshProUGUI>().text = "Super speed deactivated";
+            Debug.Log("Super Speed Deactivated...");
+        }
     }
 
     private void Update()
@@ -71,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnSprint()
     {
-        if (_canHide && _hiden == true)
+        if (_canHide && _hidden == true)
         {
             GetComponent<CapsuleCollider>().enabled = true;
             Renderer[] renderers = GetComponentsInChildren<Renderer>();
@@ -80,7 +97,7 @@ public class PlayerMovement : MonoBehaviour
                 renderer.enabled = true;
             }
             _canMove = true;
-            _hiden = false;
+            _hidden = false;
         }
         else if (_canHide == true)
         {
@@ -91,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
                 renderer.enabled = false;
             }
             _canMove = false;
-            _hiden = true;
+            _hidden = true;
         }
     }
 
