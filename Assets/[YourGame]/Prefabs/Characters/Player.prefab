@@ -3307,6 +3307,11 @@ PrefabInstance:
       propertyPath: fillImage
       value: 
       objectReference: {fileID: 855504232285282427}
+    - target: {fileID: 5935757586382948346, guid: 39a3ac0d2e4ba7d4baa4b4630692d785,
+        type: 3}
+      propertyPath: drainSpeed
+      value: 0.2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

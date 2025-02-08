@@ -140,8 +140,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0164ae643144ed74e96f5d6563943285, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  speedBoost: 10
+  speed: 4.7
+  speedBoost: 5.1
   stopTimeBefore: 1
   stopTimeAfter: 1
   rotateSpeed: 75
@@ -149,7 +149,6 @@ MonoBehaviour:
   locations:
   - {fileID: 0}
   - {fileID: 0}
-  navMeshSurface: {fileID: 0}
   agent: {fileID: 2991994237324714988}
   _capsuleCollider: {fileID: 0}
 --- !u!54 &4351978416054985015
