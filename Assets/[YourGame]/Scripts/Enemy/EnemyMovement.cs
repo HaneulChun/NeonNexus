@@ -63,7 +63,6 @@ public class EnemyMovement : MonoBehaviour
             {
                 _playerLocation = other.transform.position;
             }
-
             return;
         }
 
@@ -106,7 +105,6 @@ public class EnemyMovement : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 _capsuleCollider.enabled = false;
-
             }
         }
     }

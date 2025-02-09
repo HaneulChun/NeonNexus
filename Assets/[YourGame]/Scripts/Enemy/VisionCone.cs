@@ -15,8 +15,8 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private DetectionManager detectionManager;
 
     [SerializeField] private EnemyMovement enemyMovement;
-    [FormerlySerializedAs("enemySpoted")][SerializeField] private EnemySpoted enemySpotted;
-
+    [FormerlySerializedAs("enemySpoted")] [SerializeField] private EnemySpoted enemySpotted;
+    
     [SerializeField] float fillSpeed = 0.5f;  // Speed at which the slider fills
     [SerializeField] private float distanceFillMultiplier = 1.5f;
     private float distanceFactor = 0.0f;
@@ -29,9 +29,10 @@ public class VisionCone : MonoBehaviour
 
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
-
+    
     private CapsuleCollider _capsuleCollider;
     private bool _inRadius = false;
+
 
     void Start()
     {
@@ -42,10 +43,6 @@ public class VisionCone : MonoBehaviour
 
         detectionManager = FindFirstObjectByType<DetectionManager>();
         enemyMovement.UnSpoted(); // Enemy can move
-
-        _capsuleCollider = GetComponent<CapsuleCollider>();
-        _inRadius = false;
-
     }
 
     void Update()
@@ -70,23 +67,26 @@ public class VisionCone : MonoBehaviour
         if (_spotted == true)
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
-            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor * distanceFillMultiplier);
+            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
             enemyMovement.Spoted(); // Stop enemy movement
         }
 
-        if (detectionManager.sliderAmount > followPlayerAt)
+        if (_inRadius == true || _spotted == true)
         {
-            enemyMovement.FollowPlayer();
-        }
+            if (detectionManager.sliderAmount > 0.5)
+            {
+                enemyMovement.FollowPlayer();
+            }
 
-        // Trigger respawn only when the slider is full
-        if (detectionManager.sliderAmount >= 1f)
-        {
-            enemySpotted.RespawnPlayer();
-            detectionManager.sliderAmount = 0;
-            enemyMovement.UnSpoted(); // Enemy can move
-            enemyMovement.UnFollowPlayer();
+            // Trigger respawn only when the slider is full
+            if (detectionManager.sliderAmount >= 1f)
+            {
+                enemySpotted.RespawnPlayer();
+                detectionManager.sliderAmount = 0;
+                enemyMovement.UnSpoted(); // Enemy can move
+                enemyMovement.UnFollowPlayer();
 
+            }
         }
 
         if (enemyMovement._capsuleCollider == null) return;
@@ -106,7 +106,7 @@ public class VisionCone : MonoBehaviour
             enemyMovement.UnFollowPlayer();
         }
     }
-
+    
     void DrawVisionCone()
     {
         int[] triangles = new int[(VisionConeResolution - 1) * 3];
