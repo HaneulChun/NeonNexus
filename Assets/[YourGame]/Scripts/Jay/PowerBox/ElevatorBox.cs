@@ -65,13 +65,14 @@ public class ElevatorBox : MonoBehaviour
 
     private void OnInteract()
     {
+        _inputSwitch = !_inputSwitch;
+
         if (isActivated || !playerInRange)
         {
-            Debug.Log("retunr");
             return;
         }
 
-        if (_inputSwitch == false)
+        if (_inputSwitch == true)
         {
             if (!repairSound.isValid())
             {
@@ -87,8 +88,6 @@ public class ElevatorBox : MonoBehaviour
             repairSound.release(); 
             Debug.Log("Stop sound");
         }
-
-        _inputSwitch = !_inputSwitch;
     }
 
     private void ActivateBox()
