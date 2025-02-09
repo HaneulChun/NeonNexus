@@ -234,7 +234,7 @@ GameObject:
   - component: {fileID: 3686390720721960446}
   - component: {fileID: 4899630340230915213}
   - component: {fileID: 6464819297042167803}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: VisionCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
