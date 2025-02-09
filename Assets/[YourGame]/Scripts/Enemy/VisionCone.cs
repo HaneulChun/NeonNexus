@@ -8,13 +8,15 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private Material VisionConeMaterial;
     [SerializeField] private float VisionRange;
     [SerializeField] private float VisionAngle;
+    [SerializeField] private float followPlayerAt = 0.5f;
+    [SerializeField] private float radiusFillSpeed = 2f;
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
     [SerializeField] private DetectionManager detectionManager;
 
     [SerializeField] private EnemyMovement enemyMovement;
-    [FormerlySerializedAs("enemySpoted")] [SerializeField] private EnemySpoted enemySpotted;
-    
+    [FormerlySerializedAs("enemySpoted")][SerializeField] private EnemySpoted enemySpotted;
+
     [SerializeField] float fillSpeed = 0.5f;  // Speed at which the slider fills
     [SerializeField] private float distanceFillMultiplier = 1.5f;
     private float distanceFactor = 0.0f;
@@ -24,10 +26,12 @@ public class VisionCone : MonoBehaviour
     MeshFilter MeshFilter;
 
     private bool _spotted = false;
-    private bool _inRadius = false;
 
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
+
+    private CapsuleCollider _capsuleCollider;
+    private bool _inRadius = false;
 
     void Start()
     {
@@ -38,6 +42,10 @@ public class VisionCone : MonoBehaviour
 
         detectionManager = FindFirstObjectByType<DetectionManager>();
         enemyMovement.UnSpoted(); // Enemy can move
+
+        _capsuleCollider = GetComponent<CapsuleCollider>();
+        _inRadius = false;
+
     }
 
     void Update()
@@ -53,27 +61,31 @@ public class VisionCone : MonoBehaviour
         }
 
         DrawVisionCone();
-        
+
+        if (_inRadius == true)
+        {
+            detectionManager.sliderAmount += Time.deltaTime * radiusFillSpeed;
+        }
+
         if (_spotted == true)
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
-            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
+            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor * distanceFillMultiplier);
             enemyMovement.Spoted(); // Stop enemy movement
+        }
 
-            if (detectionManager.sliderAmount > 0.5)
-            {
-                enemyMovement.FollowPlayer();
-            }
+        if (detectionManager.sliderAmount > followPlayerAt)
+        {
+            enemyMovement.FollowPlayer();
+        }
 
-            // Trigger respawn only when the slider is full
-            if (detectionManager.sliderAmount >= 1f)
-            {
-                enemySpotted.RespawnPlayer();
-                detectionManager.sliderAmount = 0;
-                enemyMovement.UnSpoted(); // Enemy can move
-                enemyMovement.UnFollowPlayer();
-
-            }
+        // Trigger respawn only when the slider is full
+        if (detectionManager.sliderAmount >= 1f)
+        {
+            enemySpotted.RespawnPlayer();
+            detectionManager.sliderAmount = 0;
+            enemyMovement.UnSpoted(); // Enemy can move
+            enemyMovement.UnFollowPlayer();
 
         }
 
@@ -93,20 +105,6 @@ public class VisionCone : MonoBehaviour
         {
             enemyMovement.UnFollowPlayer();
         }
-    }
-    
-    // Check if player is spotted
-
-    public void InRadius()
-    {
-        _inRadius = true;
-        Debug.Log("In Radius");
-    }
-
-    public void OutRadius()
-    {
-        _inRadius = false;
-        Debug.Log("out Radius");
     }
 
     void DrawVisionCone()
@@ -167,5 +165,23 @@ public class VisionCone : MonoBehaviour
         _stunned = true;
         _stunnedTime = timer;
         VisionConeMesh.Clear();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _inRadius = true;
+            Debug.Log("in");
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _inRadius = false;
+            Debug.Log("out");
+        }
     }
 }
