@@ -150,6 +150,13 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   agent: {fileID: 2991994237324714988}
+  BotStartUpSFX:
+    Guid:
+      Data1: 2110550325
+      Data2: 1217431197
+      Data3: -1516179839
+      Data4: 255946196
+    Path: event:/SFX/BotStartup
   _capsuleCollider: {fileID: 0}
 --- !u!54 &4351978416054985015
 Rigidbody:
