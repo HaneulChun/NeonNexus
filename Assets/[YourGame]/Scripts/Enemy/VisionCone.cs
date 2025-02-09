@@ -73,7 +73,7 @@ public class VisionCone : MonoBehaviour
 
         if (_inRadius == true || _spotted == true)
         {
-            if (detectionManager.sliderAmount > 0.5)
+            if (detectionManager.sliderAmount > followPlayerAt)
             {
                 enemyMovement.FollowPlayer();
             }
@@ -172,7 +172,6 @@ public class VisionCone : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             _inRadius = true;
-            Debug.Log("in");
         }
     }
 
@@ -181,7 +180,6 @@ public class VisionCone : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             _inRadius = false;
-            Debug.Log("out");
         }
     }
 }
