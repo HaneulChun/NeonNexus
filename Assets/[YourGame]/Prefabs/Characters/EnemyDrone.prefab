@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6345664252067404690}
   - component: {fileID: 8222230262297680665}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: VisionCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,6 +47,8 @@ MonoBehaviour:
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 360
+  followPlayerAt: 0.5
+  radiusFillSpeed: 2
   Cover:
     serializedVersion: 2
     m_Bits: 0
