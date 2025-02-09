@@ -246,7 +246,6 @@ MonoBehaviour:
   followPlayerTimer: 0.3
   locations:
   - {fileID: 0}
-  navMeshSurface: {fileID: 0}
   agent: {fileID: 0}
   _capsuleCollider: {fileID: 0}
 --- !u!114 &6796098166022671918
@@ -295,7 +294,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8769427090714563501}
   - component: {fileID: 676956645685168862}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: VisionCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -332,6 +331,8 @@ MonoBehaviour:
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 40
+  followPlayerAt: 0.5
+  radiusFillSpeed: 2
   Cover:
     serializedVersion: 2
     m_Bits: 64
