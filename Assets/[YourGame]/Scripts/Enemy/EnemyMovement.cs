@@ -37,6 +37,7 @@ public class EnemyMovement : MonoBehaviour
     {
         if (agent == null) return;
 
+        _capsuleCollider = GetComponent<CapsuleCollider>();
         if (_capsuleCollider == null)
         {
             _capsuleCollider = gameObject.AddComponent<CapsuleCollider>();
@@ -61,9 +62,7 @@ public class EnemyMovement : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 _playerLocation = other.transform.position;
-                visionCone.InRadius();
             }
-
             return;
         }
 
@@ -106,8 +105,6 @@ public class EnemyMovement : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 _capsuleCollider.enabled = false;
-                visionCone.OutRadius();
-
             }
         }
     }

@@ -8,6 +8,8 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private Material VisionConeMaterial;
     [SerializeField] private float VisionRange;
     [SerializeField] private float VisionAngle;
+    [SerializeField] private float followPlayerAt = 0.5f;
+    [SerializeField] private float radiusFillSpeed = 2f;
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
     [SerializeField] private DetectionManager detectionManager;
@@ -24,10 +26,13 @@ public class VisionCone : MonoBehaviour
     MeshFilter MeshFilter;
 
     private bool _spotted = false;
-    private bool _inRadius = false;
 
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
+    
+    private CapsuleCollider _capsuleCollider;
+    private bool _inRadius = false;
+
 
     void Start()
     {
@@ -53,13 +58,21 @@ public class VisionCone : MonoBehaviour
         }
 
         DrawVisionCone();
-        
+
+        if (_inRadius == true)
+        {
+            detectionManager.sliderAmount += Time.deltaTime * radiusFillSpeed;
+        }
+
         if (_spotted == true)
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
             detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
             enemyMovement.Spoted(); // Stop enemy movement
+        }
 
+        if (_inRadius == true || _spotted == true)
+        {
             if (detectionManager.sliderAmount > 0.5)
             {
                 enemyMovement.FollowPlayer();
@@ -74,7 +87,6 @@ public class VisionCone : MonoBehaviour
                 enemyMovement.UnFollowPlayer();
 
             }
-
         }
 
         if (enemyMovement._capsuleCollider == null) return;
@@ -95,20 +107,6 @@ public class VisionCone : MonoBehaviour
         }
     }
     
-    // Check if player is spotted
-
-    public void InRadius()
-    {
-        _inRadius = true;
-        Debug.Log("In Radius");
-    }
-
-    public void OutRadius()
-    {
-        _inRadius = false;
-        Debug.Log("out Radius");
-    }
-
     void DrawVisionCone()
     {
         int[] triangles = new int[(VisionConeResolution - 1) * 3];
@@ -167,5 +165,23 @@ public class VisionCone : MonoBehaviour
         _stunned = true;
         _stunnedTime = timer;
         VisionConeMesh.Clear();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _inRadius = true;
+            Debug.Log("in");
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _inRadius = false;
+            Debug.Log("out");
+        }
     }
 }
