@@ -17,7 +17,9 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] EventReference BotStartUpSFX;
+    [SerializeField] EventReference BotMoveSFX;
 
+    private FMOD.Studio.EventInstance botMoveSFX;
 
 
     private int _locationIndex = 0;
@@ -56,6 +58,9 @@ public class EnemyMovement : MonoBehaviour
         _capsuleCollider.enabled = false;
 
         _currentFollowPlayerTimer = followPlayerTimer;
+
+        botMoveSFX = RuntimeManager.CreateInstance(BotMoveSFX);
+        botMoveSFX.start();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -118,6 +123,7 @@ public class EnemyMovement : MonoBehaviour
 
         if (_stuned == true)
         {
+            botMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             agent.velocity = Vector3.zero;
             _stunedTime -= Time.deltaTime;
             if (_stunedTime <= 0f)
@@ -125,9 +131,13 @@ public class EnemyMovement : MonoBehaviour
                 _stuned = false;
 
                 if (!BotStartUpSFX.IsNull) RuntimeManager.PlayOneShot(BotStartUpSFX, transform.position);
+                botMoveSFX.start();
             }
             return;
         }
+
+        botMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
+
         // player is spoted stop enemy
         if (_capsuleCollider.enabled == true)
         {
