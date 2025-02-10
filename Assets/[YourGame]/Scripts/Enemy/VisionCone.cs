@@ -117,7 +117,22 @@ public class VisionCone : MonoBehaviour
         float Sine;
         float Cosine;
 
+        Vector3 front = new Vector3(transform.position.x + 0.2f, transform.position.y, transform.position.z);
+        Vector3 back = new Vector3(transform.position.x - 0.2f, transform.position.y, transform.position.z);
+        Vector3 left = new Vector3(transform.position.x, transform.position.y, transform.position.z + 0.2f);
+        Vector3 right = new Vector3(transform.position.x, transform.position.y, transform.position.z - 0.2f);
+        RaycastHit inStartPos;
+
+        Debug.DrawLine(back, front);
+        Debug.DrawLine(left, right);
+        if (Physics.Linecast(back, front, out inStartPos, Cover) || Physics.Linecast(left, right, out inStartPos, Cover))
+        {
+            VisionConeMesh.Clear(); 
+            return;
+        }
+
         _spotted = false;
+
         for (int i = 0; i < VisionConeResolution; i++)
         {
             Sine = Mathf.Sin(Currentangle);
