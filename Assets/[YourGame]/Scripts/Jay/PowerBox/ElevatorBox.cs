@@ -26,6 +26,7 @@ public class ElevatorBox : MonoBehaviour
 
     bool playerInRange;
     private bool _inputSwitch = false;
+    private bool _switch = false;
 
     void Start()
     {
@@ -42,10 +43,19 @@ public class ElevatorBox : MonoBehaviour
 
         playerInRange = Vector3.Distance(player.position, transform.position) <= interactionDistance;
 
-        if (!isActivated && playerInRange && _inputSwitch)
+        if (_inputSwitch)
         {
-            interactionTimer += Time.deltaTime;
-            lastUpdateTime = Time.time;
+            if (!isActivated && playerInRange && _switch)
+            {
+                interactionTimer += Time.deltaTime;
+                lastUpdateTime = Time.time;
+            }
+
+            if (!playerInRange)
+            {
+                repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                repairSound.release();
+            }
         }
 
         if (!isActivated && interactionTimer >= interactionTime)
@@ -79,14 +89,14 @@ public class ElevatorBox : MonoBehaviour
                 repairSound = RuntimeManager.CreateInstance(RepairSFX);
                 repairSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
                 repairSound.start();
-                Debug.Log("Start sound");
+                _switch = true;
             }
         }
         else
         {
-            repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);  
-            repairSound.release(); 
-            Debug.Log("Stop sound");
+            repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            repairSound.release();
+            _switch = false;
         }
     }
 
