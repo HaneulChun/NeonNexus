@@ -117,7 +117,28 @@ public class VisionCone : MonoBehaviour
         float Sine;
         float Cosine;
 
+        Vector3 front = new Vector3(transform.position.x + 0.2f, transform.position.y, transform.position.z);
+        Vector3 back = new Vector3(transform.position.x - 0.2f, transform.position.y, transform.position.z);
+        Vector3 left = new Vector3(transform.position.x, transform.position.y, transform.position.z + 0.2f);
+        Vector3 right = new Vector3(transform.position.x, transform.position.y, transform.position.z - 0.2f);
+
+        // Use Debug.DrawLine to visualize the lines in the scene
+        Debug.DrawLine(back, front, Color.green);
+        Debug.DrawLine(left, right, Color.green);
+
+        // Perform Linecast (or Raycast) to detect objects
+        RaycastHit temp;
+
+        // Correct raycasting directions: front to back, left to right
+        if (Physics.Linecast(back, front, out temp, Cover) || Physics.Linecast(left, right, out temp, Cover))
+        {
+            Debug.Log("Object detected!");
+            VisionConeMesh.Clear(); // Clear the vision cone mesh (or take any other action)
+            return;
+        }
+
         _spotted = false;
+
         for (int i = 0; i < VisionConeResolution; i++)
         {
             Sine = Mathf.Sin(Currentangle);
