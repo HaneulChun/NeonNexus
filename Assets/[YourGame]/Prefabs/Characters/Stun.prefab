@@ -122,4 +122,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stun: 1
-  enemyMovement: {fileID: 0}

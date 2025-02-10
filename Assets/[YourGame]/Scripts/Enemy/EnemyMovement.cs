@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.AI;
+using FMODUnity;
 using Unity.AI.Navigation;
 using UnityEngine.UIElements;
 
@@ -15,6 +16,8 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float followPlayerTimer = 0.3f;
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField] EventReference BotStartUpSFX;
+
 
 
     private int _locationIndex = 0;
@@ -120,6 +123,8 @@ public class EnemyMovement : MonoBehaviour
             if (_stunedTime <= 0f)
             {
                 _stuned = false;
+
+                if (!BotStartUpSFX.IsNull) RuntimeManager.PlayOneShot(BotStartUpSFX, transform.position);
             }
             return;
         }
