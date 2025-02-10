@@ -210,6 +210,20 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   agent: {fileID: 8068158110972164622}
+  BotStartUpSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  BotMoveSFX:
+    Guid:
+      Data1: 711290198
+      Data2: 1137979618
+      Data3: -1550282865
+      Data4: 533358990
+    Path: event:/SFX/BotMoving
   _capsuleCollider: {fileID: 0}
 --- !u!54 &2410388527556108036
 Rigidbody:
