@@ -47,7 +47,7 @@ MonoBehaviour:
   VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
   VisionRange: 4.5
   VisionAngle: 360
-  followPlayerAt: 0.5
+  followPlayerAt: 0.03
   radiusFillSpeed: 2
   Cover:
     serializedVersion: 2
