@@ -2369,6 +2369,8 @@ MonoBehaviour:
       Data3: -1085761134
       Data4: 850848705
     Path: event:/SFX/Stun
+  _stunGun_Img: {fileID: 0}
+  _stunGun_num: {fileID: 0}
 --- !u!1 &6484178747695521458
 GameObject:
   m_ObjectHideFlags: 0
@@ -3265,7 +3267,7 @@ MonoBehaviour:
     type: 3}
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018,
     type: 3}
-  m_DeselectOnBackgroundClick: 1
+  m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
