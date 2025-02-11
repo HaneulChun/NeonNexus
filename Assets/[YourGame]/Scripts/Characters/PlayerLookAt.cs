@@ -1,8 +1,10 @@
 using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using FMODUnity;
+using TMPro;
+using UnityEngine.Serialization;
 
 public class PlayerLookAt : MonoBehaviour
 {
@@ -12,6 +14,8 @@ public class PlayerLookAt : MonoBehaviour
     [SerializeField] private float _stunDuration = 1;
     [SerializeField] private float _stunCoolDown = 2;
     [SerializeField] EventReference AttackSFX;
+    [FormerlySerializedAs("_image")] [SerializeField] private Image _stunGun_Img;
+    [FormerlySerializedAs("_cdNumber")] [SerializeField] private TextMeshProUGUI _stunGun_num;
 
     private Vector3 hitPoint;
 
@@ -26,6 +30,9 @@ public class PlayerLookAt : MonoBehaviour
 
     public void Start()
     {
+        _stunGun_Img = GameObject.Find("stunGun_Img").GetComponent<Image>();
+        _stunGun_num =  GameObject.Find("stunGun_num").GetComponent<TextMeshProUGUI>();
+        
         _rb = GetComponent<Rigidbody>();
 
         _stunOnCoolDown = _stunCoolDown;
@@ -35,6 +42,16 @@ public class PlayerLookAt : MonoBehaviour
 
     private void Update()
     {
+        //This matches the cooldown to the image color and adds the number in cooldown above it.
+        _stunGun_Img.fillAmount = 1- (_stunOnCoolDown / _stunCoolDown);
+        _stunGun_num.text = (Mathf.Round(_stunOnCoolDown * 100) / 100).ToString();
+
+        if (_stunOnCoolDown == _stunCoolDown)
+        {
+            _stunGun_Img.fillAmount = 1;
+            _stunGun_num.text = "";
+        }
+        
         if (_stunUsed == true)
         {
             _stunOnCoolDown -= Time.deltaTime;
