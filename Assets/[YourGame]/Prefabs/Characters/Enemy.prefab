@@ -271,6 +271,13 @@ MonoBehaviour:
       Data3: -1516179839
       Data4: 255946196
     Path: event:/SFX/BotStartup
+  BotMoveSFX:
+    Guid:
+      Data1: 711290198
+      Data2: 1137979618
+      Data3: -1550282865
+      Data4: 533358990
+    Path: event:/SFX/BotMoving
   _capsuleCollider: {fileID: 0}
 --- !u!54 &4351978416054985015
 Rigidbody:
