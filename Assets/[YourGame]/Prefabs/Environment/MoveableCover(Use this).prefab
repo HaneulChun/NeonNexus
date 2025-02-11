@@ -151,6 +151,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   navMeshSurface: {fileID: 0}
+  BoxMoveSFX:
+    Guid:
+      Data1: -137764515
+      Data2: 1166824933
+      Data3: -1369991030
+      Data4: 222543031
+    Path: event:/SFX/Pushing Crate
 --- !u!1001 &4346067624426355793
 PrefabInstance:
   m_ObjectHideFlags: 0
