@@ -51,7 +51,7 @@ public class AudioSettings : MonoBehaviour
         
         SetInitialSliderValues();
     }
-
+    
     private void Update()
     {
         // Close the options menu when the Escape key is pressed
@@ -63,6 +63,7 @@ public class AudioSettings : MonoBehaviour
 
     private void ToggleOptionsPanel()
     {
+        Debug.Log("ToggleOptionsPanel");
         // Toggle the panel visibility
         isOptionsPanelOpen = !isOptionsPanelOpen;
         PNL_Options.SetActive(isOptionsPanelOpen);
