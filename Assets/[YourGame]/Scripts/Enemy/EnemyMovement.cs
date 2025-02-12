@@ -26,7 +26,6 @@ public class EnemyMovement : MonoBehaviour
     private float _timer = 0f;
     private bool _move = true;
     private bool _rotating = true;
-    private bool _spoted = false;
 
     private bool _stuned = false;
     private float _stunedTime;
@@ -35,7 +34,6 @@ public class EnemyMovement : MonoBehaviour
     [HideInInspector] public CapsuleCollider _capsuleCollider;
 
     private Vector3 _playerLocation;
-
     private float _currentFollowPlayerTimer;
 
     void Start()
@@ -113,6 +111,11 @@ public class EnemyMovement : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 _capsuleCollider.enabled = false;
+                if (visionCone._capsuleCollider.enabled == true)
+                {
+                    _capsuleCollider.enabled = true;
+                    visionCone._capsuleCollider.enabled = false;
+                }
             }
         }
     }
@@ -210,16 +213,6 @@ public class EnemyMovement : MonoBehaviour
     private void MoveTo(Vector3 destination)
     {
         agent.SetDestination(destination);
-    }
-
-    public void Spoted()
-    {
-        _spoted = true;
-    }
-
-    public void UnSpoted()
-    {
-        _spoted = false;
     }
 
     public void FollowPlayer()
