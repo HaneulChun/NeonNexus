@@ -1,14 +1,18 @@
+using System;
 using UnityEngine;
-using UnityEngine.InputSystem.HID;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class MainMenuScreen : MonoBehaviour
 {
-    [SerializeField] private bool isVolumeMenuOpen;
-    [SerializeField] private GameObject PNL_Options;
-    
+    private bool OpenClose;
+    private GameObject PNL_Options;
+
+    private void Start()
+    {
+        PNL_Options = GameObject.Find("MainMenu_Canvas/Options/BTN_AudioSettings/PNL_Options");
+    }
+
     public void NextLevel()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -25,12 +29,20 @@ public class MainMenuScreen : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
-    void Update()
+    public void OpenCloseMenu()
     {
-        if (PNL_Options.activeSelf)
+        OpenClose = !OpenClose;
+        
+        if (OpenClose)
         {
-            isVolumeMenuOpen = !isVolumeMenuOpen;
-            PNL_Options.SetActive(isVolumeMenuOpen);
+            PNL_Options.SetActive(true);
+        }
+
+        if (!OpenClose)
+        {
+            PNL_Options.SetActive(false);
         }
     }
+
 }
+
