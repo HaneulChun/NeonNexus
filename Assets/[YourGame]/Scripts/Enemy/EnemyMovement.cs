@@ -31,7 +31,7 @@ public class EnemyMovement : MonoBehaviour
     private float _stunedTime;
 
     private VisionCone visionCone;
-    [HideInInspector] public CapsuleCollider _capsuleCollider;
+    [HideInInspector] public CapsuleCollider _bigCapsuleCollider;
 
     private Vector3 _playerLocation;
     private float _currentFollowPlayerTimer;
@@ -40,20 +40,17 @@ public class EnemyMovement : MonoBehaviour
     {
         if (agent == null) return;
 
-        _capsuleCollider = GetComponent<CapsuleCollider>();
-        if (_capsuleCollider == null)
+        _bigCapsuleCollider = GetComponent<CapsuleCollider>();
+        if (_bigCapsuleCollider == null)
         {
-            _capsuleCollider = gameObject.AddComponent<CapsuleCollider>();
+            _bigCapsuleCollider = gameObject.AddComponent<CapsuleCollider>();
         }
 
         agent.speed = speed;
 
         visionCone = GetComponentInChildren<VisionCone>();
 
-
-
-        _capsuleCollider = GetComponent<CapsuleCollider>();
-        _capsuleCollider.enabled = false;
+        _bigCapsuleCollider.enabled = false;
 
         _currentFollowPlayerTimer = followPlayerTimer;
 
@@ -63,7 +60,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (_capsuleCollider.enabled == true)
+        if (_bigCapsuleCollider.enabled == true)
         {
             if (other.CompareTag("Player"))
             {
@@ -106,15 +103,14 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (_capsuleCollider.enabled == true)
+        if (_bigCapsuleCollider.enabled == true)
         {
             if (other.CompareTag("Player"))
             {
-                _capsuleCollider.enabled = false;
-                if (visionCone._capsuleCollider.enabled == true)
+                _bigCapsuleCollider.enabled = false;
+                if (visionCone._inRadius == true)
                 {
-                    _capsuleCollider.enabled = true;
-                    visionCone._capsuleCollider.enabled = false;
+                    _bigCapsuleCollider.enabled = true;
                 }
             }
         }
@@ -142,7 +138,7 @@ public class EnemyMovement : MonoBehaviour
         botMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
 
         // player is spoted stop enemy
-        if (_capsuleCollider.enabled == true)
+        if (_bigCapsuleCollider.enabled == true)
         {
             _currentFollowPlayerTimer -= Time.deltaTime;
             if (_currentFollowPlayerTimer <= 0f)
@@ -217,20 +213,20 @@ public class EnemyMovement : MonoBehaviour
 
     public void FollowPlayer()
     {
-        if (_capsuleCollider == null) return;
-        _capsuleCollider.enabled = true;
+        if (_bigCapsuleCollider == null) return;
+        _bigCapsuleCollider.enabled = true;
     }
 
     public void UnFollowPlayer()
     {
-        if (_capsuleCollider == null) return;
-        _capsuleCollider.enabled = false;
+        if (_bigCapsuleCollider == null) return;
+        _bigCapsuleCollider.enabled = false;
     }
 
     public void Stun(float timer)
     {
         _stuned = true;
-        _capsuleCollider.enabled = false;
+        _bigCapsuleCollider.enabled = false;
         _stunedTime = timer;
     }
 }
