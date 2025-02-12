@@ -35,6 +35,9 @@ public class ElevatorBox : MonoBehaviour
 
     void Start()
     {
+        // wrenchIcon = GameObject.Find("PB_Canvas/IMG_All/wrenchIcon").GetComponent<CanvasGroup>();
+        // eIcon = GameObject.Find("PB_Canvas/IMG_All/eIcon").GetComponent<CanvasGroup>();
+        // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
     }
@@ -82,6 +85,13 @@ public class ElevatorBox : MonoBehaviour
         float fill = interactionTimer / interactionTime;
         uiProgressBar.value = fill;
 
+        if (isActivated == true)
+        {
+            wrenchIcon.alpha = 0f;
+            eIcon.alpha = 0f;
+        }
+            
+        
         if (interactionTimer > 0 && !isActivated)
         {
             open();
@@ -93,27 +103,6 @@ public class ElevatorBox : MonoBehaviour
         }
         
     }
-
-    // private void IconRotate()
-    // {
-    //     // Set the slider's position in screen space
-    //     if (wrenchIcon != null)
-    //     {
-    //         Quaternion wrenchIcon = transform.localRotation;
-    //         wrenchIcon.z *= 270;
-    //         transform.localRotation = wrenchIcon;
-    //     }
-    //     
-    //
-    //     if (playerInRange)
-    //     { 
-    //         ;
-    //     }
-    //     else
-    //     {
-    //         wrenchIcon;
-    //     }
-    // }
 
     // opens the door to the power box
     private void open()
