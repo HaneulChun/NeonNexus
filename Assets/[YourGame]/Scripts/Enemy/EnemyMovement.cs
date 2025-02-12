@@ -207,9 +207,9 @@ public class EnemyMovement : MonoBehaviour
         }
     }
 
-    private void MoveTo(Vector3 destanation)
+    private void MoveTo(Vector3 destination)
     {
-        agent.SetDestination(destanation);
+        agent.SetDestination(destination);
     }
 
     public void Spoted()
