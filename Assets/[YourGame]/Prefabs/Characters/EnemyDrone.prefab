@@ -50,6 +50,7 @@ MonoBehaviour:
   VisionAngle: 360
   followPlayerAt: 0.03
   radiusFillSpeed: 2
+  _playerInvincibleTimer: 5
   Cover:
     serializedVersion: 2
     m_Bits: 0
@@ -61,6 +62,8 @@ MonoBehaviour:
   enemySpotted: {fileID: 3489728733766877675}
   fillSpeed: 0.5
   distanceFillMultiplier: 1.5
+  _smallCapsuleCollider: {fileID: 0}
+  _inRadius: 0
 --- !u!136 &2449232774828179474
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -248,7 +251,7 @@ MonoBehaviour:
       Data3: -1550282865
       Data4: 533358990
     Path: event:/SFX/BotMoving
-  _capsuleCollider: {fileID: 0}
+  _bigCapsuleCollider: {fileID: 0}
 --- !u!54 &2410388527556108036
 Rigidbody:
   m_ObjectHideFlags: 0
