@@ -42,7 +42,6 @@ public class AutoBake : MonoBehaviour
     {
         if (isPushing == false)
         {
-            Debug.Log("p");
             boxMoveSFX.start();
         }
     }
@@ -51,7 +50,6 @@ public class AutoBake : MonoBehaviour
     {
         if (isPushing == true)
         {
-            Debug.Log("b");
             boxMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }  
     }

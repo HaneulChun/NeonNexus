@@ -11,6 +11,7 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private float VisionAngle;
     [SerializeField] private float followPlayerAt = 0.5f;
     [SerializeField] private float radiusFillSpeed = 2f;
+    [SerializeField] private float _playerInvincibleTimer = 6f;
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
     [SerializeField] private DetectionManager detectionManager;
@@ -27,13 +28,13 @@ public class VisionCone : MonoBehaviour
     MeshFilter MeshFilter;
 
     private bool _spotted = false;
-
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
     
     [HideInInspector] public CapsuleCollider _smallCapsuleCollider;
-
     [HideInInspector] public bool _inRadius = false;
+
+    private bool _playerInvincible = false;
 
 
     void Start()
@@ -61,6 +62,8 @@ public class VisionCone : MonoBehaviour
 
         DrawVisionCone();
 
+        if (_playerInvincible) return;
+
         if (_inRadius == true)
         {
             detectionManager.sliderAmount += Time.deltaTime * radiusFillSpeed;
@@ -85,6 +88,8 @@ public class VisionCone : MonoBehaviour
                 enemySpotted.RespawnPlayer();
                 detectionManager.sliderAmount = 0;
                 enemyMovement.UnFollowPlayer();
+                _playerInvincible = true;
+                StartCoroutine(PlayerInvincibleTimer());
 
             }
         }
@@ -198,5 +203,11 @@ public class VisionCone : MonoBehaviour
     {
         yield return new WaitForSeconds(0.01f);
         _inRadius = false;
+    }
+
+    private IEnumerator PlayerInvincibleTimer()
+    {
+        yield return new WaitForSeconds(_playerInvincibleTimer);
+        _playerInvincible = false;
     }
 }
