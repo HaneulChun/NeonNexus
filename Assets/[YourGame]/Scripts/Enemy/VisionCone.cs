@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using System.Collections;
 
 public class VisionCone : MonoBehaviour
 {
@@ -30,8 +31,9 @@ public class VisionCone : MonoBehaviour
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
     
-    [HideInInspector] public CapsuleCollider _capsuleCollider;
-    private bool _inRadius = false;
+    [HideInInspector] public CapsuleCollider _smallCapsuleCollider;
+
+    [HideInInspector] public bool _inRadius = false;
 
 
     void Start()
@@ -42,7 +44,7 @@ public class VisionCone : MonoBehaviour
         VisionAngle = VisionAngle * Mathf.Deg2Rad;
 
         detectionManager = FindFirstObjectByType<DetectionManager>();
-        _capsuleCollider = GetComponent<CapsuleCollider>();
+        _smallCapsuleCollider = GetComponent<CapsuleCollider>();
     }
 
     void Update()
@@ -87,9 +89,9 @@ public class VisionCone : MonoBehaviour
             }
         }
 
-        if (enemyMovement._capsuleCollider == null) return;
+        if (enemyMovement._bigCapsuleCollider == null) return;
 
-        if (enemyMovement._capsuleCollider.enabled == true)
+        if (enemyMovement._bigCapsuleCollider.enabled == true)
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
         }
@@ -188,7 +190,13 @@ public class VisionCone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            _inRadius = false;
+            StartCoroutine(InRadius());
         }
+    }
+
+    private IEnumerator InRadius()
+    {
+        yield return new WaitForSeconds(0.01f);
+        _inRadius = false;
     }
 }
