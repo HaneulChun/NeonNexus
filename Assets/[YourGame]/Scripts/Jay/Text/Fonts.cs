@@ -6,10 +6,6 @@ using Random = UnityEngine.Random;
 
 public class Fonts : MonoBehaviour
 {
-    [SerializeField] public TMP_Text titleText; // Reference to the TextMeshPro component
-    [SerializeField] public TMP_Text playAgainText; // Reference to the TextMeshPro component
-    [SerializeField] public TMP_Text mainMenuText; // Reference to the TextMeshPro component
-    [SerializeField] public TMP_Text quitText; // Reference to the TextMeshPro component
     [SerializeField] public float transitionSpeed = 1f; // Speed at which the glow changes
     [SerializeField] public TMP_Text[] allText; // Array of TMP_Text components
 
