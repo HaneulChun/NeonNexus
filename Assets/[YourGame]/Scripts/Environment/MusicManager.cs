@@ -4,14 +4,12 @@ using FMODUnity;
 
 
 public class AudioManager : MonoBehaviour
-
 {
-
     [SerializeField] private string gameMusic;  
 
     private FMOD.Studio.EventInstance musicEventInstance;
-
     
+    public bool gameCompleted = false;
 
     void Start()
 
@@ -22,32 +20,37 @@ public class AudioManager : MonoBehaviour
         musicEventInstance = FMODUnity.RuntimeManager.CreateInstance(gameMusic);
 
         musicEventInstance.start();
+        
 
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            gameCompleted = true;
+        }
     }
 
     public void Update()
     {
         //if player completes levels 
+        if (gameCompleted)
+        {
+            StopMusic();
 
-        
-        
+        }
 
     }
 
 
    public void PlayMusic()
-
-    {
-
+   {
        if (musicEventInstance.isValid())
-
        {
-
           musicEventInstance.start();
-
-     }
-
-    }
+       }
+   }
 
 
 

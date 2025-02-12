@@ -2,12 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
+using UnityEngine.UI;
  
 public class PauseManager : MonoBehaviour
 {
     [SerializeField] private GameObject Pause_Screen_Canvas;
     [SerializeField] public GameObject PNL_Confirmation;
+    [SerializeField] GameObject PNL_Options;
+    
     
     private bool isPaused;
 
@@ -18,10 +20,9 @@ public class PauseManager : MonoBehaviour
 
     private void Start()
     {
-         Pause_Screen_Canvas = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas").GetComponent<Canvas>().gameObject;
-        
-         PNL_Confirmation = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas/Confirmation_Menu/PNL_Confirmation");
-         
+        PNL_Options = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas/Options/PNL_Options");
+        Pause_Screen_Canvas = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas").GetComponent<Canvas>().gameObject;
+        PNL_Confirmation = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas/Confirmation_Menu/PNL_Confirmation");
     }
 
     void Update()
@@ -51,6 +52,7 @@ public class PauseManager : MonoBehaviour
         Pause_Screen_Canvas.SetActive(false);  // Hide pause menu
         Time.timeScale = 1f;           // Unpause the game
         isPaused = false;
+        PNL_Options.SetActive(false);
     }
 
     private void Pause()
