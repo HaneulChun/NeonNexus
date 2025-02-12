@@ -227,11 +227,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0164ae643144ed74e96f5d6563943285, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
+  speed: 4
   speedBoost: 10
-  stopTimeBefore: 1
-  stopTimeAfter: 1
-  rotateSpeed: 75
+  stopTimeBefore: 0.1
+  stopTimeAfter: 0.1
+  rotateSpeed: 150
   followPlayerTimer: 0.3
   locations:
   - {fileID: 0}
