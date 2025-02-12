@@ -32,6 +32,7 @@ public class EnemyMovement : MonoBehaviour
 
     private VisionCone visionCone;
     [HideInInspector] public CapsuleCollider _bigCapsuleCollider;
+    ExclamationMarkUI ExclamationMarkUI;
 
     private Vector3 _playerLocation;
     private float _currentFollowPlayerTimer;
@@ -56,6 +57,12 @@ public class EnemyMovement : MonoBehaviour
 
         botMoveSFX = RuntimeManager.CreateInstance(BotMoveSFX);
         botMoveSFX.start();
+
+        ExclamationMarkUI = GetComponentInChildren<ExclamationMarkUI>();
+        if (ExclamationMarkUI == null)
+        {
+            Debug.Log("work");
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -215,12 +222,16 @@ public class EnemyMovement : MonoBehaviour
     {
         if (_bigCapsuleCollider == null) return;
         _bigCapsuleCollider.enabled = true;
+        Debug.Log("follow");
+        ExclamationMarkUI.ShowExclamationMark();
     }
 
     public void UnFollowPlayer()
     {
         if (_bigCapsuleCollider == null) return;
         _bigCapsuleCollider.enabled = false;
+        Debug.Log("unfollow");
+        ExclamationMarkUI.HideExclamationMark();
     }
 
     public void Stun(float timer)
