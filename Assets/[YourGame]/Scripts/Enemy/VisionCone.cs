@@ -30,7 +30,7 @@ public class VisionCone : MonoBehaviour
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
     
-    private CapsuleCollider _capsuleCollider;
+    [HideInInspector] public CapsuleCollider _capsuleCollider;
     private bool _inRadius = false;
 
 
@@ -42,7 +42,7 @@ public class VisionCone : MonoBehaviour
         VisionAngle = VisionAngle * Mathf.Deg2Rad;
 
         detectionManager = FindFirstObjectByType<DetectionManager>();
-        enemyMovement.UnSpoted(); // Enemy can move
+        _capsuleCollider = GetComponent<CapsuleCollider>();
     }
 
     void Update()
@@ -68,7 +68,6 @@ public class VisionCone : MonoBehaviour
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
             detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
-            enemyMovement.Spoted(); // Stop enemy movement
         }
 
         if (_inRadius == true || _spotted == true)
@@ -83,7 +82,6 @@ public class VisionCone : MonoBehaviour
             {
                 enemySpotted.RespawnPlayer();
                 detectionManager.sliderAmount = 0;
-                enemyMovement.UnSpoted(); // Enemy can move
                 enemyMovement.UnFollowPlayer();
 
             }
@@ -96,10 +94,6 @@ public class VisionCone : MonoBehaviour
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
         }
 
-        if (_spotted == false)
-        {
-            enemyMovement.UnSpoted();
-        }
 
         if (detectionManager.sliderAmount <= 0)
         {
