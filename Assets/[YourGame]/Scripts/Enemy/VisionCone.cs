@@ -90,7 +90,6 @@ public class VisionCone : MonoBehaviour
                 enemyMovement.UnFollowPlayer();
                 _playerInvincible = true;
                 StartCoroutine(PlayerInvincibleTimer());
-                Debug.Log("test");
 
             }
         }
@@ -208,9 +207,7 @@ public class VisionCone : MonoBehaviour
 
     private IEnumerator PlayerInvincibleTimer()
     {
-        Debug.Log("start");
         yield return new WaitForSeconds(_playerInvincibleTimer);
         _playerInvincible = false;
-        Debug.Log("end");
     }
 }
