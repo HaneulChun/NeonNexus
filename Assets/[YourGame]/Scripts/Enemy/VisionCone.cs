@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using System.Collections;
 
 public class VisionCone : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private float VisionAngle;
     [SerializeField] private float followPlayerAt = 0.5f;
     [SerializeField] private float radiusFillSpeed = 2f;
+    [SerializeField] private float _playerInvincibleTimer = 6f;
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
     [SerializeField] private DetectionManager detectionManager;
@@ -26,12 +28,13 @@ public class VisionCone : MonoBehaviour
     MeshFilter MeshFilter;
 
     private bool _spotted = false;
-
     private bool _stunned = false;
     private float _stunnedTime = 0.0f;
     
-    private CapsuleCollider _capsuleCollider;
-    private bool _inRadius = false;
+    [HideInInspector] public CapsuleCollider _smallCapsuleCollider;
+    [HideInInspector] public bool _inRadius = false;
+
+    private bool _playerInvincible = false;
 
 
     void Start()
@@ -42,7 +45,7 @@ public class VisionCone : MonoBehaviour
         VisionAngle = VisionAngle * Mathf.Deg2Rad;
 
         detectionManager = FindFirstObjectByType<DetectionManager>();
-        enemyMovement.UnSpoted(); // Enemy can move
+        _smallCapsuleCollider = GetComponent<CapsuleCollider>();
     }
 
     void Update()
@@ -59,6 +62,8 @@ public class VisionCone : MonoBehaviour
 
         DrawVisionCone();
 
+        if (_playerInvincible) return;
+
         if (_inRadius == true)
         {
             detectionManager.sliderAmount += Time.deltaTime * radiusFillSpeed;
@@ -68,7 +73,6 @@ public class VisionCone : MonoBehaviour
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
             detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
-            enemyMovement.Spoted(); // Stop enemy movement
         }
 
         if (_inRadius == true || _spotted == true)
@@ -83,23 +87,21 @@ public class VisionCone : MonoBehaviour
             {
                 enemySpotted.RespawnPlayer();
                 detectionManager.sliderAmount = 0;
-                enemyMovement.UnSpoted(); // Enemy can move
                 enemyMovement.UnFollowPlayer();
+                _playerInvincible = true;
+                StartCoroutine(PlayerInvincibleTimer());
+                Debug.Log("test");
 
             }
         }
 
-        if (enemyMovement._capsuleCollider == null) return;
+        if (enemyMovement._bigCapsuleCollider == null) return;
 
-        if (enemyMovement._capsuleCollider.enabled == true)
+        if (enemyMovement._bigCapsuleCollider.enabled == true)
         {
             detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
         }
 
-        if (_spotted == false)
-        {
-            enemyMovement.UnSpoted();
-        }
 
         if (detectionManager.sliderAmount <= 0)
         {
@@ -194,7 +196,21 @@ public class VisionCone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            _inRadius = false;
+            StartCoroutine(InRadius());
         }
+    }
+
+    private IEnumerator InRadius()
+    {
+        yield return new WaitForSeconds(0.01f);
+        _inRadius = false;
+    }
+
+    private IEnumerator PlayerInvincibleTimer()
+    {
+        Debug.Log("start");
+        yield return new WaitForSeconds(_playerInvincibleTimer);
+        _playerInvincible = false;
+        Debug.Log("end");
     }
 }
