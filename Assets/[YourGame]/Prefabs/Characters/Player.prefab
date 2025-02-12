@@ -3696,6 +3696,26 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3198242556680732320, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_text
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198242556680732320, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_margin.x
+      value: -34.36611
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198242556680732320, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_margin.z
+      value: 160.27702
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198242556680732320, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
     - target: {fileID: 4637568908967691139, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -3760,6 +3780,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8710734888778507516, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_margin.x
+      value: 127.4653
+      objectReference: {fileID: 0}
+    - target: {fileID: 8710734888778507516, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 8710734888778507516, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8894581851551097083, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
