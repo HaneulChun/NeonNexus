@@ -1,10 +1,6 @@
 using FMODUnity;
-using FMOD.Studio;
-using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
-using Image = UnityEngine.UI.Image;
 using Slider = UnityEngine.UI.Slider;
 
 [RequireComponent(typeof(PlayerInput))]
