@@ -502,7 +502,7 @@ MonoBehaviour:
   VisionConeMaterial: {fileID: 2100000, guid: ab14f050eb133ae4093b38a81c01f1ca, type: 2}
   VisionRange: 4.5
   VisionAngle: 40
-  followPlayerAt: 0.5
+  followPlayerAt: 0.03
   radiusFillSpeed: 0.5
   _playerInvincibleTimer: 5
   Cover:
