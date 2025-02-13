@@ -9,14 +9,17 @@ EditorBuildSettings:
     path: Assets/[YourGame]/Scenes/Menus/MainMenu.unity
     guid: 6dfda718120467b489bcabd7164d2aa6
   - enabled: 1
-    path: Assets/[YourGame]/Scenes/Gameplay/Level1.unity
-    guid: 4c0a6070725bb4146ae61a8e97bae2a2
+    path: Assets/[YourGame]/Scenes/Gameplay/Level-1.unity
+    guid: 2af967a3a3aae414d84206a0ac809f12
   - enabled: 1
-    path: Assets/[YourGame]/Scenes/Gameplay/Level2_LD.unity
-    guid: bbefa86529ea14847973031c642bf8d8
+    path: Assets/[YourGame]/Scenes/Gameplay/Level-2.unity
+    guid: d38ea0a9e61a87b49907296146211f0e
   - enabled: 1
-    path: Assets/[YourGame]/Scenes/Gameplay/Level3_LD.unity
-    guid: 87a3fcb27f2851942bacae7f39b2f07f
+    path: Assets/[YourGame]/Scenes/Gameplay/Level-3.unity
+    guid: aa54e2b3f66ed554988f10edae7da377
+  - enabled: 1
+    path: Assets/[YourGame]/Scenes/Gameplay/Level-4.unity
+    guid: 7c53c13802e69f940948e9cae22d6277
   - enabled: 1
     path: Assets/[YourGame]/Scenes/Menus/EndScene.unity
     guid: 7c7909eb1ca78254a9f668794f6de726
