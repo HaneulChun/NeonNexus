@@ -13,6 +13,7 @@ public class ElevatorBox : MonoBehaviour
     [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
     [SerializeField] private CanvasGroup eIcon; // Icon's transform
     [SerializeField] Transform door;
+    private Transform doorStartRotation;
     
     public Slider uiProgressBar;  // Reference to the Slider (progress bar)
     public CanvasGroup canvasGroup;
@@ -35,6 +36,8 @@ public class ElevatorBox : MonoBehaviour
 
     void Start()
     {
+        doorStartRotation = door;
+        
         // wrenchIcon = GameObject.Find("PB_Canvas/IMG_All/wrenchIcon").GetComponent<CanvasGroup>();
         // eIcon = GameObject.Find("PB_Canvas/IMG_All/eIcon").GetComponent<CanvasGroup>();
         // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
@@ -76,7 +79,6 @@ public class ElevatorBox : MonoBehaviour
         float timeSinceUpdate = Mathf.Abs(Time.time - lastUpdateTime);
         float barAlpha = timeSinceUpdate / showDuration;
         barAlpha = 1f - Mathf.Clamp01(barAlpha);
-        //iconAlpha = 1f - Mathf.Clamp01(iconAlpha);
         canvasGroup.alpha = barAlpha;
         wrenchIcon.alpha = playerInRange ? 0f : 1f;
         eIcon.alpha = playerInRange ? 1-barAlpha : 0f;
@@ -107,7 +109,7 @@ public class ElevatorBox : MonoBehaviour
     // opens the door to the power box
     private void open()
     {
-        if (door.rotation.eulerAngles.y < 220f)
+        if (door.localRotation.eulerAngles.y < 130f)
         {
             door.Rotate(new Vector3(0f, 100f, 0f) * Time.deltaTime);
         };
@@ -115,10 +117,10 @@ public class ElevatorBox : MonoBehaviour
     //closes the door to the power box
     private void close()
     {
-        if (door.rotation.eulerAngles.y > 90f )
+        if (door.localRotation.eulerAngles.y > 1f )
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
-        };
+        }
     }
 
     private void OnInteract()

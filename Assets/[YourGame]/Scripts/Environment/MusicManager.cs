@@ -12,9 +12,8 @@ public class AudioManager : MonoBehaviour
     public bool gameCompleted = false;
 
     void Start()
-
     {
-        // creates Fmod instance and keeps object form destroying between levels
+        // creates Fmod instance and keeps object from destroying between levels
         DontDestroyOnLoad(gameObject);
 
         musicEventInstance = FMODUnity.RuntimeManager.CreateInstance(gameMusic);
@@ -38,9 +37,7 @@ public class AudioManager : MonoBehaviour
         if (gameCompleted)
         {
             StopMusic();
-
         }
-
     }
 
 
@@ -55,17 +52,11 @@ public class AudioManager : MonoBehaviour
 
 
     public void StopMusic()
-
     {
 
         if (musicEventInstance.isValid())
-
         {
-
             musicEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-
         }
-
     }
-
 }

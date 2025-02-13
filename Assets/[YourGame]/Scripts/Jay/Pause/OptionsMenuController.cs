@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using UnityEngine;
 using UnityEngine.UI;
 using FMODUnity;
@@ -36,7 +37,7 @@ public class AudioSettings : MonoBehaviour
         masterSlider.onValueChanged.AddListener(UpdateMasterVolume);
         musicSlider.onValueChanged.AddListener(UpdateMusicVolume);
         sfxSlider.onValueChanged.AddListener(UpdateSFXVolume);
-        uiSlider.onValueChanged.AddListener(UpdateUIVolume);
+        uiSlider.onValueChanged.AddListener(UpdateMaterialVolume);
         dialogueSlider.onValueChanged.AddListener(UpdateDialogueVolume);
 
         // Initialize the panel state (hide it at start)
@@ -72,45 +73,48 @@ public class AudioSettings : MonoBehaviour
     // Functions to update FMOD volumes when sliders are changed
     private void UpdateMasterVolume(float value)
     {
-        masterEvent.setParameterByName("Master", value); // Update the Master parameter
+        RuntimeManager.StudioSystem.setParameterByName("MasterVolume", value);
+        Debug.Log("Master value is:" + value);
     }
-
     private void UpdateMusicVolume(float value)
     {
-        musicEvent.setParameterByName("Music", value); // Update the Music parameter
+        RuntimeManager.StudioSystem.setParameterByName("MusicVolume", value);
+        Debug.Log("Music value is:" + value);
     }
-
     private void UpdateSFXVolume(float value)
     {
-        sfxEvent.setParameterByName("SFX", value); // Update the SFX parameter
+        RuntimeManager.StudioSystem.setParameterByName("SFXVolume", value);
+        Debug.Log("SFX value is:" + value);
     }
 
-    private void UpdateUIVolume(float value)
+    private void UpdateMaterialVolume(float value)
     {
-        uiEvent.setParameterByName("UI", value); // Update the UI parameter
+        RuntimeManager.StudioSystem.setParameterByName("Material", value);
+        Debug.Log("Material value is:" + value);
     }
 
     private void UpdateDialogueVolume(float value)
     {
-        dialogueEvent.setParameterByName("Dialogue", value); // Update the Dialogue parameter
+        RuntimeManager.StudioSystem.setParameterByName("VoiceVolume", value);
+        Debug.Log("Voice value is:" + value);
     }
+    
 
     private void SetInitialSliderValues()
     {
-       
-        float masterValue = GetParameterValue(masterEvent, "Master");
+        float masterValue = GetParameterValue(masterEvent, "MasterVolume");
         masterSlider.value = masterValue;
 
-        float musicValue = GetParameterValue(musicEvent, "Music");
+        float musicValue = GetParameterValue(musicEvent, "MusicVolume");
         musicSlider.value = musicValue;
 
-        float sfxValue = GetParameterValue(sfxEvent, "SFX");
+        float sfxValue = GetParameterValue(sfxEvent, "SFXVolume");
         sfxSlider.value = sfxValue;
 
-        float uiValue = GetParameterValue(uiEvent, "UI");
+        float uiValue = GetParameterValue(uiEvent, "Material");
         uiSlider.value = uiValue;
 
-        float dialogueValue = GetParameterValue(dialogueEvent, "Dialogue");
+        float dialogueValue = GetParameterValue(dialogueEvent, "VoiceVolume");
         dialogueSlider.value = dialogueValue;
     }
 
