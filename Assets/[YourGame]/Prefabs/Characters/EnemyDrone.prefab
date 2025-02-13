@@ -147,7 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9f7398e9affceb4e9bc9414624daf17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  VisionConeMaterial: {fileID: 2100000, guid: 77517198aea3ec94d8d95b3680bfcd1b, type: 2}
+  VisionConeMaterial: {fileID: 2100000, guid: ab14f050eb133ae4093b38a81c01f1ca, type: 2}
   VisionRange: 4.5
   VisionAngle: 360
   followPlayerAt: 0.03
