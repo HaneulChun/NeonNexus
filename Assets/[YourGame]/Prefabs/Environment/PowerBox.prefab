@@ -1080,7 +1080,7 @@ MonoBehaviour:
   door: {fileID: 6320337208175693384}
   uiProgressBar: {fileID: 1187176760650683715}
   canvasGroup: {fileID: 2267893942879398127}
-  interactionDistance: 3
+  interactionDistance: 1
   interactionTime: 5
   interactionTimer: 0
   showDuration: 1
