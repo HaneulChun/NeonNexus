@@ -25,6 +25,5 @@ public class ExclamationMarkUI : MonoBehaviour
     public void HideExclamationMark()
     {
         alphat = 0;
-        Debug.Log("ts");
     }
 }
