@@ -17,7 +17,7 @@ public class AudioSettings : MonoBehaviour
     private FMOD.Studio.EventInstance masterEvent;
     private FMOD.Studio.EventInstance musicEvent;
     private FMOD.Studio.EventInstance sfxEvent;
-    private FMOD.Studio.EventInstance uiEvent;
+    // private FMOD.Studio.EventInstance uiEvent;
     private FMOD.Studio.EventInstance dialogueEvent;
 
     private void Start()
@@ -27,7 +27,7 @@ public class AudioSettings : MonoBehaviour
         masterSlider = GameObject.Find("PNL_Options/Sliders/MasterSlider").GetComponent<Slider>();
         musicSlider = GameObject.Find("PNL_Options/Sliders/MusicSlider").GetComponent<Slider>();
         sfxSlider = GameObject.Find("PNL_Options/Sliders/SFXSlider").GetComponent<Slider>();
-        uiSlider = GameObject.Find("PNL_Options/Sliders/UISlider").GetComponent<Slider>();
+        // uiSlider = GameObject.Find("PNL_Options/Sliders/UISlider").GetComponent<Slider>();
         dialogueSlider = GameObject.Find("PNL_Options/Sliders/DialogueSlider").GetComponent<Slider>();
         
         // Set up button click event to toggle the panel
@@ -37,18 +37,18 @@ public class AudioSettings : MonoBehaviour
         masterSlider.onValueChanged.AddListener(UpdateMasterVolume);
         musicSlider.onValueChanged.AddListener(UpdateMusicVolume);
         sfxSlider.onValueChanged.AddListener(UpdateSFXVolume);
-        uiSlider.onValueChanged.AddListener(UpdateMaterialVolume);
+        // uiSlider.onValueChanged.AddListener(UpdateMaterialVolume);
         dialogueSlider.onValueChanged.AddListener(UpdateDialogueVolume);
 
         // Initialize the panel state (hide it at start)
         PNL_Options.SetActive(false);
 
-        // Initialize FMOD event instances
-        masterEvent = RuntimeManager.CreateInstance("event:/YourMasterEvent");
-        musicEvent = RuntimeManager.CreateInstance("event:/YourMusicEvent"); 
-        sfxEvent = RuntimeManager.CreateInstance("event:/YourSFXEvent");
-        uiEvent = RuntimeManager.CreateInstance("event:/YourUIEvent"); 
-        dialogueEvent = RuntimeManager.CreateInstance("event:/YourDialogueEvent"); 
+        // // Initialize FMOD event instances
+        // masterEvent = RuntimeManager.CreateInstance("event:/YourMasterEvent");
+        // musicEvent = RuntimeManager.CreateInstance("event:/YourMusicEvent"); 
+        // sfxEvent = RuntimeManager.CreateInstance("event:/YourSFXEvent");
+        // uiEvent = RuntimeManager.CreateInstance("event:/YourUIEvent"); 
+        // dialogueEvent = RuntimeManager.CreateInstance("event:/YourDialogueEvent"); 
         
         SetInitialSliderValues();
     }
@@ -87,11 +87,11 @@ public class AudioSettings : MonoBehaviour
         Debug.Log("SFX value is:" + value);
     }
 
-    private void UpdateMaterialVolume(float value)
-    {
-        RuntimeManager.StudioSystem.setParameterByName("Material", value);
-        Debug.Log("Material value is:" + value);
-    }
+    // private void UpdateMaterialVolume(float value)
+    // {
+    //     RuntimeManager.StudioSystem.setParameterByName("Material", value);
+    //     Debug.Log("Material value is:" + value);
+    // }
 
     private void UpdateDialogueVolume(float value)
     {
@@ -111,8 +111,8 @@ public class AudioSettings : MonoBehaviour
         float sfxValue = GetParameterValue(sfxEvent, "SFXVolume");
         sfxSlider.value = sfxValue;
 
-        float uiValue = GetParameterValue(uiEvent, "Material");
-        uiSlider.value = uiValue;
+        // float uiValue = GetParameterValue(uiEvent, "Material");
+        // uiSlider.value = uiValue;
 
         float dialogueValue = GetParameterValue(dialogueEvent, "VoiceVolume");
         dialogueSlider.value = dialogueValue;
