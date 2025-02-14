@@ -4,11 +4,12 @@ using UnityEngine.InputSystem;
 using Slider = UnityEngine.UI.Slider;
 
 [RequireComponent(typeof(PlayerInput))]
-public class ElevatorBox : MonoBehaviour
+public class PowerBox : MonoBehaviour
 {
     [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
     [SerializeField] private CanvasGroup eIcon; // Icon's transform
     [SerializeField] Transform door;
+    private Transform doorStartRotation;
     
     public Slider uiProgressBar;  // Reference to the Slider (progress bar)
     public CanvasGroup canvasGroup;
@@ -31,8 +32,10 @@ public class ElevatorBox : MonoBehaviour
 
     void Start()
     {
-        // wrenchIcon = GameObject.Find("PowerBox/PB_Canvas/PB_Progress/IMG_All/wrenchIcon").GetComponent<CanvasGroup>();
-        // eIcon = GameObject.Find("PowerBox/PB_Canvas/PB_Progress/IMG_All/eIcon").GetComponent<CanvasGroup>();
+        doorStartRotation = door;
+        
+        // wrenchIcon = GameObject.Find("PB_Canvas/IMG_All/wrenchIcon").GetComponent<CanvasGroup>();
+        // eIcon = GameObject.Find("PB_Canvas/IMG_All/eIcon").GetComponent<CanvasGroup>();
         // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
@@ -40,10 +43,11 @@ public class ElevatorBox : MonoBehaviour
 
     void Update()
     {
+        // IconRotate();
         if (player == null) return;
 
-        // Update the position of the slider and icons above the ElevatorBox
-        PositionAllAboveBox();
+        // Update the position of the slider above the ElevatorBox
+        PositionSliderAboveBox();
 
         playerInRange = Vector3.Distance(player.position, transform.position) <= interactionDistance;
 
@@ -67,6 +71,7 @@ public class ElevatorBox : MonoBehaviour
             ActivateBox();
         }
 
+        
         float timeSinceUpdate = Mathf.Abs(Time.time - lastUpdateTime);
         float barAlpha = timeSinceUpdate / showDuration;
         barAlpha = 1f - Mathf.Clamp01(barAlpha);
@@ -83,7 +88,8 @@ public class ElevatorBox : MonoBehaviour
             wrenchIcon.alpha = 0f;
             eIcon.alpha = 0f;
         }
-
+            
+        
         if (interactionTimer > 0 && !isActivated)
         {
             open();
@@ -93,8 +99,10 @@ public class ElevatorBox : MonoBehaviour
         {
             close();
         }
+        
     }
 
+    // opens the door to the power box
     private void open()
     {
         if (door.localRotation.eulerAngles.y < 130f)
@@ -102,7 +110,7 @@ public class ElevatorBox : MonoBehaviour
             door.Rotate(new Vector3(0f, 100f, 0f) * Time.deltaTime);
         };
     }
-
+    //closes the door to the power box
     private void close()
     {
         if (door.localRotation.eulerAngles.y > 1f )
@@ -148,34 +156,12 @@ public class ElevatorBox : MonoBehaviour
         GameManager.Instance.ActivateElevatorBox();  // Notify the GameManager that a box has been activated
     }
 
-    // Convert the ElevatorBox world position to screen space for UI elements
-    private void PositionAllAboveBox()
+    private void PositionSliderAboveBox()
     {
-        // Get the world position of the PowerBox's center.
-        Vector3 worldPosition = transform.position;
+        // Convert the ElevatorBox world position to screen space position for the slider
+        Vector3 screenPosition = Camera.main.WorldToScreenPoint(transform.position + Vector3.up * 2); // Move slider up by 2 units (adjust as necessary)
 
-        // Apply an offset above the PowerBox.
-        Vector3 offset = Vector3.up * 2f; // Adjust height (you can change this value)
-        Vector3 iconWorldPosition = worldPosition + offset;
-
-        // Convert the icon's world position to screen space (2D position for UI)
-        Vector3 screenPosition = Camera.main.WorldToScreenPoint(iconWorldPosition);
-
-        // Ensure the screen position is valid
-        if (screenPosition.z > 0) // This checks if the icon is in front of the camera
-        {
-            // Set the icon's position in screen space
-            wrenchIcon.transform.position = screenPosition;
-            eIcon.transform.position = screenPosition;
-
-            // Set the slider's position in screen space (same as icons)
-            sliderRectTransform.position = screenPosition;
-        }
-        else
-        {
-            //handle cases where the icon is behind the camera
-            wrenchIcon.alpha = 0f;
-            eIcon.alpha = 0f;
-        }
+        // Set the slider's position in screen space
+        sliderRectTransform.position = screenPosition;
     }
 }
