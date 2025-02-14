@@ -7,13 +7,16 @@ public class Stun : MonoBehaviour
     private EnemyMovement enemyMovement;
     private VisionCone visionCone;
 
+    private BoxCollider BoxCollider;
 
     private void OnTriggerEnter(Collider other)
     {
         EnemyMovement enemyMovement = other.GetComponent<EnemyMovement>();
         VisionCone visionCome = other.GetComponentInChildren<VisionCone>();
 
-        if (other.gameObject.tag == "Enemy")
+        BoxCollider = other.GetComponent<BoxCollider>();
+
+        if (BoxCollider == other && other.gameObject.tag == "Enemy")
         {
             enemyMovement.Stun(stun);
             visionCome.Stun(stun);

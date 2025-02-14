@@ -222,7 +222,6 @@ public class EnemyMovement : MonoBehaviour
     {
         if (_bigCapsuleCollider == null) return;
         _bigCapsuleCollider.enabled = true;
-        Debug.Log("follow");
         ExclamationMarkUI.ShowExclamationMark();
     }
 
@@ -230,7 +229,6 @@ public class EnemyMovement : MonoBehaviour
     {
         if (_bigCapsuleCollider == null) return;
         _bigCapsuleCollider.enabled = false;
-        Debug.Log("unfollow");
         ExclamationMarkUI.HideExclamationMark();
     }
 
