@@ -16,6 +16,7 @@ public class AutoBake : MonoBehaviour
 
     void Start()
     {
+        navMeshSurface = GameObject.Find("NavMesh").GetComponent<NavMeshSurface>();
         lastPosition = transform.position;
         boxMoveSFX = RuntimeManager.CreateInstance(BoxMoveSFX);
     }
