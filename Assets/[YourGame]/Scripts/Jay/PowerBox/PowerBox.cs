@@ -38,6 +38,8 @@ public class PowerBox : MonoBehaviour
         // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
+
+        spark.enabled = false;
     }
 
     void Update()
@@ -110,7 +112,7 @@ public class PowerBox : MonoBehaviour
         if (door.localRotation.eulerAngles.y > 1f )
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
-            spark.enabled = false;
+            spark.enabled = true;
         }
     }
 
