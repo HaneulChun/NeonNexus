@@ -1021,6 +1021,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24b679e2154019241baa58179d18ee89, type: 3}
+--- !u!2083052967 &4319040982650049257 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 893075908310093423, guid: 24b679e2154019241baa58179d18ee89,
+    type: 3}
+  m_PrefabInstance: {fileID: 4004974597685222534}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4809182624624477235 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8442315469037541557, guid: 24b679e2154019241baa58179d18ee89,
@@ -1171,6 +1177,7 @@ MonoBehaviour:
   wrenchIcon: {fileID: 307084484373933889}
   eIcon: {fileID: 4947051648267126512}
   door: {fileID: 6320337208175693384}
+  spark: {fileID: 4319040982650049257}
   uiProgressBar: {fileID: 1187176760650683715}
   canvasGroup: {fileID: 2267893942879398127}
   interactionDistance: 1
