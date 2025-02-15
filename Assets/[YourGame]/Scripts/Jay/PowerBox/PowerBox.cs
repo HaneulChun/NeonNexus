@@ -1,6 +1,7 @@
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.VFX;
 using Slider = UnityEngine.UI.Slider;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -9,6 +10,7 @@ public class PowerBox : MonoBehaviour
     [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
     [SerializeField] private CanvasGroup eIcon; // Icon's transform
     [SerializeField] Transform door;
+    [SerializeField] VisualEffect spark;
     
     public Slider uiProgressBar;  // Reference to the Slider (progress bar)
     public CanvasGroup canvasGroup;
@@ -108,6 +110,7 @@ public class PowerBox : MonoBehaviour
         if (door.localRotation.eulerAngles.y > 1f )
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
+            spark.enabled = false;
         }
     }
 
