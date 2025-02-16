@@ -10,7 +10,7 @@ public class PowerBox : MonoBehaviour
     [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
     [SerializeField] private CanvasGroup eIcon; // Icon's transform
     [SerializeField] Transform door;
-    [SerializeField] VisualEffect spark;
+    [SerializeField] VisualEffect sparks;
     
     public Slider uiProgressBar;  // Reference to the Slider (progress bar)
     public CanvasGroup canvasGroup;
@@ -38,8 +38,8 @@ public class PowerBox : MonoBehaviour
         // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
-
-        spark.enabled = false;
+        
+        sparks.SetBool("Powered", false);
     }
 
     void Update()
@@ -112,7 +112,9 @@ public class PowerBox : MonoBehaviour
         if (door.localRotation.eulerAngles.y > 1f )
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
-            spark.enabled = true;
+            
+            sparks.SetBool("Powered", true);
+            
         }
     }
 
@@ -150,6 +152,8 @@ public class PowerBox : MonoBehaviour
         Debug.Log("end sound");
 
         isActivated = true;
+        sparks.Play();
+        
         GameManager.Instance.ActivateElevatorBox();  // Notify the GameManager that a box has been activated
     }
 
