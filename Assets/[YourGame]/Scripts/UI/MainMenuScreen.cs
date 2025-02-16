@@ -10,6 +10,10 @@ public class MainMenuScreen : MonoBehaviour
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(currentSceneIndex + 1);
     }
+    public void Replay()
+    {
+        SceneManager.LoadScene("Level-1");
+    }
 
     public void QuitGame()
     {

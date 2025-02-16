@@ -46,19 +46,24 @@ public class DebugMenuManager : MonoBehaviour
             case 1: newIndex = 1; break;
             case 2: newIndex = 2; break;
             case 3: newIndex = 3; break;
+            case 4: newIndex = 4; break;
         }
         
         if (newIndex == 1)
         {
-            SceneManager.LoadScene("Level1");
+            SceneManager.LoadScene("Level-1");
         }
         if (newIndex == 2)
         {
-            SceneManager.LoadScene("Level2_LD");
+            SceneManager.LoadScene("Level-2");
         }
         if (newIndex == 3)
         {
-            SceneManager.LoadScene("Level3_LD");
+            SceneManager.LoadScene("Level-3");
+        }
+        if (newIndex == 4)
+        {
+            SceneManager.LoadScene("Level-4");
         }
     }
 

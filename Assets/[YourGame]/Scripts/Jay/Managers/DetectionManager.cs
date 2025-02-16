@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,39 +8,65 @@ public class DetectionManager : MonoBehaviour
     public Slider slider;
     public Image fillImage;
     public float drainSpeed = 0.5f;
+    private bool _noAlert = false;
+    [SerializeField] public TextMeshProUGUI TMP_Feedback;
+
+
+    public void SwapNoAlert()
+    {
+        _noAlert = !_noAlert;
+
+        if (_noAlert)
+        {
+            TMP_Feedback.GetComponent<TextMeshProUGUI>().text = "No Alert mode activated";
+            Debug.Log("No Alert Activated! sneaky sneaky!");
+        }
+
+        if (!_noAlert)
+        {
+            TMP_Feedback.GetComponent<TextMeshProUGUI>().text = "No Alert mode deactivated";
+            Debug.Log("No Alert mode deactivated!");
+        }
+    }
     
     void Update()
     {
-        if (sliderAmount > 0)
+        if (_noAlert)
         {
-            sliderAmount -= drainSpeed * Time.deltaTime;
+            if (slider != null) slider.value = 0;
         }
-        
-        // Update the slider when the player is spotted
-        if (slider != null) slider.value = sliderAmount;
-        
-        // Change color based on the fill
-        if (fillImage != null)
+        else
         {
-            if (sliderAmount >= 0.75)
+            if (sliderAmount > 0)
             {
-                fillImage.color = Color.red;  
+                sliderAmount -= drainSpeed * Time.deltaTime;
             }
-            else if (sliderAmount >= 0.50)
+
+            // Update the slider when the player is spotted
+            if (slider != null) slider.value = sliderAmount;
+
+            // Change color based on the fill
+            if (fillImage != null)
             {
-                fillImage.color = Color.yellow;  
+                if (sliderAmount >= 0.75)
+                {
+                    fillImage.color = Color.red;
+                }
+                else if (sliderAmount >= 0.50)
+                {
+                    fillImage.color = Color.yellow;
+                }
+                else if (sliderAmount >= 0.25)
+                {
+                    fillImage.color = Color.green;
+                }
+                else
+                {
+                    fillImage.color = Color.white;
+                }
             }
-            else if (sliderAmount >= 0.25)
-            {
-                fillImage.color = Color.green;
-            }
-            else
-            {
-                fillImage.color = Color.white;  
-            }
+
+            slider.value = sliderAmount;
         }
-        
-        slider.value = sliderAmount;
-        
     }
 }

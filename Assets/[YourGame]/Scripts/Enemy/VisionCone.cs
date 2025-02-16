@@ -15,6 +15,8 @@ public class VisionCone : MonoBehaviour
     [SerializeField] private LayerMask Cover;
     [SerializeField] private LayerMask Player;
     [SerializeField] private DetectionManager detectionManager;
+    
+    public bool noRespawn = false;
 
     [SerializeField] private EnemyMovement enemyMovement;
     [FormerlySerializedAs("enemySpoted")] [SerializeField] private EnemySpoted enemySpotted;
@@ -36,7 +38,21 @@ public class VisionCone : MonoBehaviour
 
     private bool _playerInvincible = false;
 
+    public void SwapRespawn()
+    {
+        noRespawn = !noRespawn;
+        
+        if (noRespawn)
+        {
+            Debug.Log("Unable to die");
+        }
 
+        if (!noRespawn)
+        {
+            Debug.Log("Able to die");
+        }
+    }
+    
     void Start()
     {
         transform.AddComponent<MeshRenderer>().material = VisionConeMaterial;
@@ -50,64 +66,74 @@ public class VisionCone : MonoBehaviour
 
     void Update()
     {
-        if (_stunned)
+        if (noRespawn)
         {
-            _stunnedTime -= Time.deltaTime;
-            if (_stunnedTime < 0f)
+            detectionManager.sliderAmount = 0.0001f;
+            _inRadius = false;
+            _spotted = false;
+        }
+        else
+        {
+            if (_stunned)
             {
-                _stunned = false;
-            }
-            return;
-        }
+                _stunnedTime -= Time.deltaTime;
+                if (_stunnedTime < 0f)
+                {
+                    _stunned = false;
+                }
 
-        DrawVisionCone();
-
-        if (_playerInvincible) return;
-
-        if (_inRadius == true)
-        {
-            detectionManager.sliderAmount += Time.deltaTime * radiusFillSpeed;
-        }
-
-        if (_spotted == true)
-        {
-            detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
-            detectionManager.sliderAmount += Time.deltaTime * (distanceFactor*distanceFillMultiplier);
-        }
-
-        if (_inRadius == true || _spotted == true)
-        {
-            if (detectionManager.sliderAmount > followPlayerAt)
-            {
-                enemyMovement.FollowPlayer();
+                return;
             }
 
-            // Trigger respawn only when the slider is full
-            if (detectionManager.sliderAmount >= 1f)
+            DrawVisionCone();
+
+            if (_playerInvincible) return;
+
+            if (_inRadius == true)
             {
-                enemySpotted.RespawnPlayer();
-                detectionManager.sliderAmount = 0;
+                detectionManager.sliderAmount += Time.deltaTime * radiusFillSpeed;
+            }
+
+            if (_spotted == true)
+            {
+                detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
+                detectionManager.sliderAmount += Time.deltaTime * (distanceFactor * distanceFillMultiplier);
+            }
+
+            if (_inRadius == true || _spotted == true)
+            {
+                if (detectionManager.sliderAmount > followPlayerAt)
+                {
+                    enemyMovement.FollowPlayer();
+                }
+
+                // Trigger respawn only when the slider is full
+                if (detectionManager.sliderAmount >= 1f)
+                {
+                    enemySpotted.RespawnPlayer();
+                    detectionManager.sliderAmount = 0;
+                    enemyMovement.UnFollowPlayer();
+                    _playerInvincible = true;
+                    StartCoroutine(PlayerInvincibleTimer());
+
+                }
+            }
+
+            if (enemyMovement._bigCapsuleCollider == null) return;
+
+            if (enemyMovement._bigCapsuleCollider.enabled == true)
+            {
+                detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
+            }
+
+
+            if (detectionManager.sliderAmount <= 0)
+            {
                 enemyMovement.UnFollowPlayer();
-                _playerInvincible = true;
-                StartCoroutine(PlayerInvincibleTimer());
-
             }
-        }
-
-        if (enemyMovement._bigCapsuleCollider == null) return;
-
-        if (enemyMovement._bigCapsuleCollider.enabled == true)
-        {
-            detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
-        }
-
-
-        if (detectionManager.sliderAmount <= 0)
-        {
-            enemyMovement.UnFollowPlayer();
         }
     }
-    
+
     void DrawVisionCone()
     {
         int[] triangles = new int[(VisionConeResolution - 1) * 3];
