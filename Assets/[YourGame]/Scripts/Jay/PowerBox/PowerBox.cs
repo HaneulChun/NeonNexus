@@ -10,7 +10,7 @@ public class PowerBox : MonoBehaviour
     [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
     [SerializeField] private CanvasGroup eIcon; // Icon's transform
     [SerializeField] Transform door;
-    [SerializeField] VisualEffect sparks;
+    [SerializeField] VisualEffect sparksVFX;
     
     public Slider uiProgressBar;  // Reference to the Slider (progress bar)
     public CanvasGroup canvasGroup;
@@ -39,7 +39,7 @@ public class PowerBox : MonoBehaviour
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
         
-        sparks.SetBool("Powered", false);
+        sparksVFX.SetBool("Sparks", false);
     }
 
     void Update()
@@ -113,7 +113,7 @@ public class PowerBox : MonoBehaviour
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
             
-            sparks.SetBool("Powered", true);
+            sparksVFX.SetBool("Sparks", true);
             
         }
     }
@@ -152,7 +152,7 @@ public class PowerBox : MonoBehaviour
         Debug.Log("end sound");
 
         isActivated = true;
-        sparks.Play();
+        sparksVFX.Play();
         
         GameManager.Instance.ActivateElevatorBox();  // Notify the GameManager that a box has been activated
     }
@@ -160,7 +160,7 @@ public class PowerBox : MonoBehaviour
     // Convert the ElevatorBox world position to screen space for UI elements
     private void PositionAllAboveBox()
     {
-        // Get the world position of the PowerBox's center.
+        // Get the world position of the PowerBox's center
         Vector3 worldPosition = transform.position;
 
         // Apply an offset above the PowerBox.

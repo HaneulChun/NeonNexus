@@ -4,6 +4,7 @@ using UnityEngine.AI;
 using FMODUnity;
 using Unity.AI.Navigation;
 using UnityEngine.UIElements;
+using UnityEngine.VFX;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] EventReference BotStartUpSFX;
     [SerializeField] EventReference BotMoveSFX;
+    [SerializeField] VisualEffect enemyStunedVFX;
 
     private FMOD.Studio.EventInstance botMoveSFX;
 
@@ -63,6 +65,8 @@ public class EnemyMovement : MonoBehaviour
         {
             Debug.Log("work");
         }
+
+        if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", false);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -135,7 +139,7 @@ public class EnemyMovement : MonoBehaviour
             if (_stunedTime <= 0f)
             {
                 _stuned = false;
-
+                if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", false);
                 if (!BotStartUpSFX.IsNull) RuntimeManager.PlayOneShot(BotStartUpSFX, transform.position);
                 botMoveSFX.start();
             }
@@ -234,6 +238,7 @@ public class EnemyMovement : MonoBehaviour
 
     public void Stun(float timer)
     {
+        if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", true);
         _stuned = true;
         _bigCapsuleCollider.enabled = false;
         _stunedTime = timer;
