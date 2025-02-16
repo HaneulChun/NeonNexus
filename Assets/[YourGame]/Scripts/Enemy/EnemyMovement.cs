@@ -71,6 +71,8 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (_bigCapsuleCollider == null) return;   
+        
         if (_bigCapsuleCollider.enabled == true)
         {
             if (other.CompareTag("Player"))
@@ -114,6 +116,8 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (_bigCapsuleCollider == null) return;
+
         if (_bigCapsuleCollider.enabled == true)
         {
             if (other.CompareTag("Player"))
@@ -130,8 +134,9 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         if (agent == null) return;
+        if (_bigCapsuleCollider == null) return;
 
-        if (_stuned == true)
+            if (_stuned == true)
         {
             botMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             agent.velocity = Vector3.zero;
@@ -149,6 +154,7 @@ public class EnemyMovement : MonoBehaviour
         botMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
 
         // player is spoted stop enemy
+
         if (_bigCapsuleCollider.enabled == true)
         {
             _currentFollowPlayerTimer -= Time.deltaTime;
