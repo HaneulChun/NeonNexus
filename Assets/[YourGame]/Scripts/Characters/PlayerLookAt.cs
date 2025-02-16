@@ -84,10 +84,10 @@ public class PlayerLookAt : MonoBehaviour
         {
             if (!AttackSFX.IsNull) RuntimeManager.PlayOneShot(AttackSFX, transform.position);
 
-            Vector3 hi = transform.forward * 0.6f; // 0.6 units in front of the character
-            Vector3 spawnPosition = transform.position + hi;
+            Vector3 offSet = transform.forward * 0.6f; // 0.6 units in front of the character
+            Vector3 spawnPosition = transform.position + offSet;
 
-            GameObject clone = (GameObject)Instantiate(_stun, spawnPosition, Quaternion.identity);
+            GameObject clone = (GameObject)Instantiate(_stun, spawnPosition, transform.rotation);
             clone.transform.forward = transform.forward;
 
             Destroy(clone, _stunHitBoxTimer);
