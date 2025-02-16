@@ -7,11 +7,6 @@ public class VideoPlayerScript : MonoBehaviour
     [SerializeField] private GameObject gameObject;
     [SerializeField] private VideoPlayer video;
 
-    private void Start()
-    {
-        video.loopPointReached += OnVideoEnd;
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -20,17 +15,9 @@ public class VideoPlayerScript : MonoBehaviour
         }
     }
 
-    private void OnVideoEnd(VideoPlayer vp)
+    public void EndVideo()
     {
         gameObject.SetActive(false);
         Destroy(this);
-    }
-
-    private void OnDestroy()
-    {
-        if (video != null)
-        {
-            video.loopPointReached -= OnVideoEnd;
-        }
     }
 }
