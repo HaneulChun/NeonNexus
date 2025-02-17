@@ -62,5 +62,5 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: bfd37373a2eaa714ca1ec5d948dfa743, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 4d985ab8427654a42b067a0ccdeec87a, type: 2}
   m_BuildHeightMesh: 0
