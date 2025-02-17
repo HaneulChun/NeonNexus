@@ -52,26 +52,29 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (_canMove)
         {
+            float moveX = Input.GetAxisRaw("Horizontal");
+            float moveY = Input.GetAxisRaw("Vertical");
+
+            Vector3 moveDirection = new Vector3(moveX, _rb.linearVelocity.y, moveY);
+
+            if (moveDirection.magnitude > 0)
+            {
+                moveDirection.Normalize();
+            }
+
+            moveDirection *= _speed;
+
             if (_superSpeed)
             {
                 //if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
-
-                speedX = Input.GetAxisRaw("Horizontal") * _speed * _superSpeedAmount;
-                speedY = Input.GetAxisRaw("Vertical") * _speed * _superSpeedAmount;
-            }
-            else
-            {
-                //if (!MovingSFX.IsNull) RuntimeManager.PlayOneShot(MovingSFX, transform.position);
-
-                speedX = Input.GetAxisRaw("Horizontal") * _speed;
-                speedY = Input.GetAxisRaw("Vertical") * _speed;
+                moveDirection *= _superSpeedAmount;
             }
             //Move Player
-            _rb.linearVelocity = new Vector3(speedX, _rb.linearVelocity.y, speedY);
+            _rb.linearVelocity = moveDirection;
         }
         else
         {
