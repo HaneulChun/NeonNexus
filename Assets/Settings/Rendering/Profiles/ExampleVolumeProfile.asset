@@ -21,7 +21,7 @@ MonoBehaviour:
     m_Value: {x: 1, y: 1, z: 1, w: 0}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0.42084172}
+    m_Value: {x: 1, y: 1, z: 1, w: 0}
 --- !u!114 &-6009283523645879493
 MonoBehaviour:
   m_ObjectHideFlags: 3

@@ -23,7 +23,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: TestMat
+  m_Name: FogPlane
   m_Shader: {fileID: -6465566751694194690, guid: 74698f020b2657b4fa65fe405555f930,
     type: 3}
   m_Parent: {fileID: 0}
@@ -107,6 +107,6 @@ Material:
     m_Colors:
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Fog_Color: {r: 0, g: 0.38643974, b: 1, a: 0.01176471}
+    - _Fog_Color: {r: 1, g: 0.37731904, b: 0, a: 0.011764706}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
