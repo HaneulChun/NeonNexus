@@ -23,6 +23,8 @@ public class PowerBox : MonoBehaviour
 
     [SerializeField] EventReference RepairSFX;
     private FMOD.Studio.EventInstance repairSound;
+    [SerializeField] EventReference RepairCompleteSFX;
+
 
     private Transform player;  // Player's transform
     private RectTransform sliderRectTransform; // The RectTransform of the slider
@@ -113,8 +115,8 @@ public class PowerBox : MonoBehaviour
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
             
-            sparksVFX.SetBool("Sparks", true);
-            
+            sparksVFX.SetBool("Sparks", true);    
+
         }
     }
 
@@ -150,6 +152,8 @@ public class PowerBox : MonoBehaviour
         repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         repairSound.release();
         Debug.Log("end sound");
+
+        if (!RepairCompleteSFX.IsNull) RuntimeManager.PlayOneShot(RepairCompleteSFX, transform.position);
 
         isActivated = true;
         sparksVFX.Play();

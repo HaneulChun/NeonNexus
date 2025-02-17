@@ -1191,6 +1191,13 @@ MonoBehaviour:
       Data3: 1807043239
       Data4: 1686626667
     Path: event:/SFX/Repair
+  RepairCompleteSFX:
+    Guid:
+      Data1: -936161767
+      Data2: 1150706087
+      Data3: 1701825419
+      Data4: 1839013555
+    Path: event:/SFX/UI,Beep
 --- !u!114 &1541325091717358927
 MonoBehaviour:
   m_ObjectHideFlags: 0
