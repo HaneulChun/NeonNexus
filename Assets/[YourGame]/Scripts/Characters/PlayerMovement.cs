@@ -143,4 +143,14 @@ public class PlayerMovement : MonoBehaviour
             _canHide = false;
         }
     }
+
+    public void FreezePlayer()
+    {
+        _canMove = false;
+    }
+
+    public void UnFreezePlayer()
+    {
+        _canMove = true;
+    }
 }
