@@ -119,17 +119,15 @@ public class VisionCone : MonoBehaviour
                 }
             }
 
-            if (enemyMovement._bigCapsuleCollider == null) return;
-
-            if (enemyMovement._bigCapsuleCollider.enabled == true)
-            {
-                detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
-            }
-
-
             if (detectionManager.sliderAmount <= 0)
             {
                 enemyMovement.UnFollowPlayer();
+            }
+
+            if (enemyMovement._bigCapsuleCollider == null) return;
+            if (enemyMovement._bigCapsuleCollider.enabled == true)
+            {
+                detectionManager.sliderAmount += detectionManager.drainSpeed * Time.deltaTime;
             }
         }
     }
