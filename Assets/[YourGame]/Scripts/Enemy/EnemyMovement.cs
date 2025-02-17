@@ -136,7 +136,7 @@ public class EnemyMovement : MonoBehaviour
         if (agent == null) return;
         if (_bigCapsuleCollider == null) return;
 
-            if (_stuned == true)
+        if (_stuned == true)
         {
             botMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             agent.velocity = Vector3.zero;
