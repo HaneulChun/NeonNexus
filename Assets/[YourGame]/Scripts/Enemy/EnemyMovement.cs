@@ -34,7 +34,7 @@ public class EnemyMovement : MonoBehaviour
 
     private VisionCone visionCone;
     [HideInInspector] public CapsuleCollider _bigCapsuleCollider;
-    ExclamationMarkUI ExclamationMarkUI;
+    private ExclamationMarkUI ExclamationMarkUI;
 
     private Vector3 _playerLocation;
     private float _currentFollowPlayerTimer;
@@ -245,6 +245,7 @@ public class EnemyMovement : MonoBehaviour
     public void Stun(float timer)
     {
         if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", true);
+        UnFollowPlayer();
         _stuned = true;
         _bigCapsuleCollider.enabled = false;
         _stunedTime = timer;
