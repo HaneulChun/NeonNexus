@@ -17,9 +17,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/[YourGame]/Scenes/Gameplay/Level-3.unity
     guid: aa54e2b3f66ed554988f10edae7da377
-  - enabled: 0
-    path: Assets/[YourGame]/Scenes/Gameplay/Level-4 1.unity
-    guid: c959e7f5abfb848449b9ac69a07bc4c6
   - enabled: 1
     path: Assets/[YourGame]/Scenes/Gameplay/Level-4.unity
     guid: 7c53c13802e69f940948e9cae22d6277
