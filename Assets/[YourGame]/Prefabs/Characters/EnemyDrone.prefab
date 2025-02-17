@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   VisionConeMaterial: {fileID: 2100000, guid: ab14f050eb133ae4093b38a81c01f1ca, type: 2}
-  VisionRange: 4.5
+  VisionRange: 3
   VisionAngle: 360
   followPlayerAt: 0.03
   radiusFillSpeed: 2
@@ -160,6 +160,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   detectionManager: {fileID: 0}
+  noRespawn: 0
   enemyMovement: {fileID: 8181278361768906288}
   enemySpotted: {fileID: 3489728733766877675}
   fillSpeed: 0.5
@@ -354,6 +355,7 @@ MonoBehaviour:
       Data3: -1550282865
       Data4: 533358990
     Path: event:/SFX/BotMoving
+  enemyStunedVFX: {fileID: 0}
   _bigCapsuleCollider: {fileID: 0}
 --- !u!54 &2410388527556108036
 Rigidbody:
