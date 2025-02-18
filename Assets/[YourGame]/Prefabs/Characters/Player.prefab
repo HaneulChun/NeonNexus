@@ -4966,6 +4966,11 @@ PrefabInstance:
       propertyPath: m_text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6181443219954650343, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6310742191018835331, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -5034,12 +5039,12 @@ PrefabInstance:
     - target: {fileID: 8444524139587407507, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 74
+      value: 401
       objectReference: {fileID: 0}
     - target: {fileID: 8444524139587407507, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 25
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8710734888778507516, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
