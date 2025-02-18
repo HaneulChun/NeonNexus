@@ -41,7 +41,7 @@ public class PowerBox : MonoBehaviour
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
         
-        sparksVFX.SetBool("Sparks", false);
+        sparksVFX.SetBool("Powered", false);
     }
 
     void Update()
@@ -115,7 +115,7 @@ public class PowerBox : MonoBehaviour
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
             
-            sparksVFX.SetBool("Sparks", true);    
+            sparksVFX.SetBool("Powered", true);    
 
         }
     }
