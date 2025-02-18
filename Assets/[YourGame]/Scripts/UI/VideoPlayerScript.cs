@@ -14,6 +14,7 @@ public class VideoPlayerScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            Time.timeScale = 0f;
             canvus.SetActive(true);
 
             // play video
@@ -31,5 +32,6 @@ public class VideoPlayerScript : MonoBehaviour
         gameObject.SetActive(false);
         Destroy(this);
         playerMovement.UnFreezePlayer();
+        Time.timeScale = 1f;
     }
 }
