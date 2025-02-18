@@ -18,10 +18,12 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private List<Transform> locations;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] EventReference BotStartUpSFX;
+    [SerializeField] EventReference BotFollowPlayerSFX;
     [SerializeField] EventReference BotMoveSFX;
     [SerializeField] VisualEffect enemyStunedVFX;
 
     private FMOD.Studio.EventInstance botMoveSFX;
+    private FMOD.Studio.EventInstance botFollowPlayerSFX;
 
 
     private int _locationIndex = 0;
@@ -233,6 +235,10 @@ public class EnemyMovement : MonoBehaviour
         if (_bigCapsuleCollider == null) return;
         _bigCapsuleCollider.enabled = true;
         ExclamationMarkUI.ShowExclamationMark();
+
+        botFollowPlayerSFX = RuntimeManager.CreateInstance(BotFollowPlayerSFX);
+        botFollowPlayerSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
+        botFollowPlayerSFX.start();
     }
 
     public void UnFollowPlayer()
@@ -240,6 +246,9 @@ public class EnemyMovement : MonoBehaviour
         if (_bigCapsuleCollider == null) return;
         _bigCapsuleCollider.enabled = false;
         ExclamationMarkUI.HideExclamationMark();
+
+        botFollowPlayerSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        botFollowPlayerSFX.release();
     }
 
     public void Stun(float timer)

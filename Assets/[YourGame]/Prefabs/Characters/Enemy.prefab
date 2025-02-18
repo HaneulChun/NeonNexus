@@ -272,6 +272,13 @@ MonoBehaviour:
       Data3: -1516179839
       Data4: 255946196
     Path: event:/SFX/BotStartup
+  BotFollowPlayerSFX:
+    Guid:
+      Data1: -1035524175
+      Data2: 1290698668
+      Data3: 1069866938
+      Data4: -1356834893
+    Path: event:/SFX/BotFollowPlayer
   BotMoveSFX:
     Guid:
       Data1: 711290198
