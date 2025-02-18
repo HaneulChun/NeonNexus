@@ -43,6 +43,7 @@ public class EnemyMovement : MonoBehaviour
 
     void Start()
     {
+        // return if their is no agent
         if (agent == null) return;
 
         _bigCapsuleCollider = GetComponent<CapsuleCollider>();
@@ -129,6 +130,7 @@ public class EnemyMovement : MonoBehaviour
                 if (visionCone._inRadius == true)
                 {
                     _bigCapsuleCollider.enabled = true;
+                    _playerLocation = null;
                 }
             }
         }
@@ -157,13 +159,13 @@ public class EnemyMovement : MonoBehaviour
 
         botMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
 
-        // player is spoted stop enemy
-
+        // check if the enemy is following the player
         if (_bigCapsuleCollider.enabled == true)
         {
             _currentFollowPlayerTimer -= Time.deltaTime;
             if (_currentFollowPlayerTimer <= 0f)
             {
+                // set where the the player location is
                 _playerLocation = GameObject.FindWithTag("Player").transform.position;
                 _currentFollowPlayerTimer = followPlayerTimer;
             }
@@ -254,6 +256,7 @@ public class EnemyMovement : MonoBehaviour
 
         botFollowPlayerSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         botFollowPlayerSFX.release();
+        _playerLocation = null;
     }
 
     public void Stun(float timer)
@@ -263,5 +266,6 @@ public class EnemyMovement : MonoBehaviour
         _stuned = true;
         _bigCapsuleCollider.enabled = false;
         _stunedTime = timer;
+        _playerLocation = null;
     }
 }
