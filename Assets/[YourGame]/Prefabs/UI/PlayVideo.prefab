@@ -637,5 +637,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ee40b1f9cf2b8142a6e31801077cf31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameObject: {fileID: 4431119709242893472}
+  canvus: {fileID: 4431119709242893472}
   video: {fileID: 7842598964297503554}
