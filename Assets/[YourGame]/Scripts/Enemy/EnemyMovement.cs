@@ -38,7 +38,7 @@ public class EnemyMovement : MonoBehaviour
     [HideInInspector] public CapsuleCollider _bigCapsuleCollider;
     private ExclamationMarkUI ExclamationMarkUI;
 
-    private Vector3 _playerLocation;
+    private Vector3? _playerLocation;
     private float _currentFollowPlayerTimer;
 
     void Start()
@@ -79,7 +79,8 @@ public class EnemyMovement : MonoBehaviour
         {
             if (other.CompareTag("Player"))
             {
-                _playerLocation = other.transform.position;
+                //_playerLocation = new Vector3(0f,0f,0f);
+                _playerLocation = null;
             }
             return;
         }
@@ -166,7 +167,10 @@ public class EnemyMovement : MonoBehaviour
                 _playerLocation = GameObject.FindWithTag("Player").transform.position;
                 _currentFollowPlayerTimer = followPlayerTimer;
             }
-            MoveTo(_playerLocation);
+            if (_playerLocation != null)
+            {
+                MoveTo(_playerLocation.Value);
+            }
             return;
         }
 
