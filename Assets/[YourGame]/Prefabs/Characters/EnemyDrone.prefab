@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3022101494855279972}
   - component: {fileID: 7177967174119295764}
   - component: {fileID: 7664546334551660002}
+  - component: {fileID: 2567136952598806800}
+  - component: {fileID: 5082554045117925702}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -102,6 +104,32 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 1015
+--- !u!114 &2567136952598806800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169317559803058796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7edd48fc56bb1c74dae78e0c671c386d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 5082554045117925702}
+  alphat: 0
+--- !u!225 &5082554045117925702
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169317559803058796}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1624533572367989653
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,8 +475,6 @@ GameObject:
   - component: {fileID: 8441614516526591662}
   - component: {fileID: 2149561385861556547}
   - component: {fileID: 5464933706322817994}
-  - component: {fileID: 7328649585243212988}
-  - component: {fileID: 8851825975261371425}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -513,32 +539,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7328649585243212988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7707197434488472154}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7edd48fc56bb1c74dae78e0c671c386d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _canvasGroup: {fileID: 8851825975261371425}
-  alphat: 0
---- !u!225 &8851825975261371425
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7707197434488472154}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &8399595155868815826
 GameObject:
   m_ObjectHideFlags: 0
