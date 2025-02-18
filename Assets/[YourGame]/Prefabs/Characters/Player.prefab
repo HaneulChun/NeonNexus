@@ -4830,6 +4830,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 101
       objectReference: {fileID: 0}
+    - target: {fileID: 8710734888778507516, guid: 090a60294098ebf40b3017192b6df039,
+        type: 3}
+      propertyPath: m_TextWrappingMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8998081254463438665, guid: 090a60294098ebf40b3017192b6df039,
         type: 3}
       propertyPath: m_AnchoredPosition.x
