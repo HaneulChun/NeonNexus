@@ -142,6 +142,7 @@ public class EnemyMovement : MonoBehaviour
         {
             botMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             agent.velocity = Vector3.zero;
+            agent.isStopped = true;
             _stunedTime -= Time.deltaTime;
             if (_stunedTime <= 0f)
             {
