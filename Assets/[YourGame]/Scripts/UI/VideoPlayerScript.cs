@@ -1,9 +1,11 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 public class VideoPlayerScript : MonoBehaviour
 {
+    [SerializeField] private GameObject canvus;
     [SerializeField] private VideoPlayer video;
 
     PlayerMovement playerMovement;
@@ -12,6 +14,8 @@ public class VideoPlayerScript : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            canvus.SetActive(true);
+
             // play video
             gameObject.SetActive(true);
 
