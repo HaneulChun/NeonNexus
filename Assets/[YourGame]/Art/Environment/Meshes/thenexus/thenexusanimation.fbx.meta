@@ -3,7 +3,22 @@ guid: f9b46819460cc514aa1718cc3e02660f
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_EnergyCube
+    second: {fileID: 2100000, guid: b78b83b5d1d494b47b0e3b5d0a3d0865, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NexusFrame
+    second: {fileID: 2100000, guid: 7c5993773b883ee44886b87b7c9867c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NexusLight
+    second: {fileID: 2100000, guid: e0e51cee9c1b6054aa7ea1a71a0de7f2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

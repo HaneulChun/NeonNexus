@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &365969069374608013
+--- !u!1001 &7164542471260193650
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -31,12 +31,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.049999237
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 15.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
@@ -51,12 +51,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
@@ -73,66 +73,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -4367659858232743060, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: b78b83b5d1d494b47b0e3b5d0a3d0865, type: 2}
-    - target: {fileID: -107955116091867106, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7c5993773b883ee44886b87b7c9867c1, type: 2}
-    - target: {fileID: -107955116091867106, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e0e51cee9c1b6054aa7ea1a71a0de7f2, type: 2}
-    - target: {fileID: -107955116091867106, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7c5993773b883ee44886b87b7c9867c1, type: 2}
     - target: {fileID: 919132149155446097, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       propertyPath: m_Name
       value: thenexusanimation
       objectReference: {fileID: 0}
-    - target: {fileID: 3376696159448222683, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7c5993773b883ee44886b87b7c9867c1, type: 2}
-    - target: {fileID: 3376696159448222683, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e0e51cee9c1b6054aa7ea1a71a0de7f2, type: 2}
-    - target: {fileID: 5251409231858195100, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e0e51cee9c1b6054aa7ea1a71a0de7f2, type: 2}
-    - target: {fileID: 7299814886170683283, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e0e51cee9c1b6054aa7ea1a71a0de7f2, type: 2}
-    - target: {fileID: 7299814886170683283, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7c5993773b883ee44886b87b7c9867c1, type: 2}
-    - target: {fileID: 8371323771008198812, guid: f9b46819460cc514aa1718cc3e02660f,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e0e51cee9c1b6054aa7ea1a71a0de7f2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -140,25 +85,25 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6471744119278735343}
+      addedObject: {fileID: 3716809030710340563}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f9b46819460cc514aa1718cc3e02660f,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1509028621265398758}
+      addedObject: {fileID: 2043354191686761313}
   m_SourcePrefab: {fileID: 100100000, guid: f9b46819460cc514aa1718cc3e02660f, type: 3}
---- !u!1 &708550839921782748 stripped
+--- !u!1 &8047080116073070115 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f9b46819460cc514aa1718cc3e02660f,
     type: 3}
-  m_PrefabInstance: {fileID: 365969069374608013}
+  m_PrefabInstance: {fileID: 7164542471260193650}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &6471744119278735343
+--- !u!64 &3716809030710340563
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 708550839921782748}
+  m_GameObject: {fileID: 8047080116073070115}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -174,17 +119,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!95 &1509028621265398758
+--- !u!95 &2043354191686761313
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 708550839921782748}
+  m_GameObject: {fileID: 8047080116073070115}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c3c9fb9ee160f0e4cab20ea0a612b00d, type: 2}
+  m_Controller: {fileID: 9100000, guid: beaf119d90e87294fa0c8cc196a93f7b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
