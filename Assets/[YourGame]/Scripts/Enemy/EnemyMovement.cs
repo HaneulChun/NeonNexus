@@ -173,6 +173,7 @@ public class EnemyMovement : MonoBehaviour
             if (_playerLocation != null)
             {
                 MoveTo(_playerLocation.Value);
+                LookAt(rotateSpeed, _playerLocation.Value);
             }
             return;
         }
