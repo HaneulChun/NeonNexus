@@ -82,6 +82,15 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void OnInteract()
+    {
+        foreach (PowerBox obj in GameObject.FindObjectsByType<PowerBox>(FindObjectsSortMode.None))
+        {
+            obj.OnInteract();
+        }
+        
+    }
+
     public void OnStun()
     {
         if (_stunPickup == false) return;

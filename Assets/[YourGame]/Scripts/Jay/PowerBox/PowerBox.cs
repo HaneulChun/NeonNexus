@@ -54,7 +54,6 @@ public class PowerBox : MonoBehaviour
 
     void Update()
     {
-        OnInteract();
         if (player == null) return;
 
         PositionAllAboveBox();
@@ -105,8 +104,6 @@ public class PowerBox : MonoBehaviour
 
         float fill = interactionTimer / interactionTime;
         eIconBG.fillAmount = fill;
-
-        Debug.Log(fill);
         
         if (isActivated == true)
         {
@@ -148,37 +145,35 @@ public class PowerBox : MonoBehaviour
         }
     }
 
-    private void OnInteract()
+    public void OnInteract()
     {
-        if (Input.GetKey(KeyCode.E))
+        Debug.Log("Interact");
+
+        _inputSwitch = !_inputSwitch;
+
+        if (isActivated || !playerInRange)
         {
-            _inputSwitch = !_inputSwitch;
+            return;
+        }
 
-            if (isActivated || !playerInRange)
+        if (_inputSwitch == true)
+        {
+            if (!repairSound.isValid())
             {
-                return;
-            }
-
-            if (_inputSwitch == true)
-            {
-                if (!repairSound.isValid())
-                {
-                    repairSound = RuntimeManager.CreateInstance(RepairSFX);
-                    repairSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
-                    repairSound.start();
-                    _switch = true;
-                }
-            }
-            else
-            {
-                repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-                repairSound.release();
-                _switch = false;
+                repairSound = RuntimeManager.CreateInstance(RepairSFX);
+                repairSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
+                repairSound.start();
+                _switch = true;
             }
         }
-        else if (Input.GetKeyUp(KeyCode.E))
-        {}
+        else
+        {
+            repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            repairSound.release();
+            _switch = false;
+        }
     }
+
 
     private void ActivateBox()
     {
