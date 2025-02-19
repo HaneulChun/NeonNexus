@@ -58,8 +58,6 @@ public class EnemyMovement : MonoBehaviour
 
         _bigCapsuleCollider.enabled = false;
 
-        _currentFollowPlayerTimer = followPlayerTimer / 2;
-
         botMoveSFX = RuntimeManager.CreateInstance(BotMoveSFX);
         botMoveSFX.start();
 
@@ -179,7 +177,7 @@ public class EnemyMovement : MonoBehaviour
 
         if (_bigCapsuleCollider.enabled == false)
         {
-            _currentFollowPlayerTimer = followPlayerTimer / 2;
+            _currentFollowPlayerTimer = followPlayerTimer / 4;
         }
 
         agent.isStopped = false;
