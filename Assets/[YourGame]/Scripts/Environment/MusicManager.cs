@@ -8,7 +8,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private string gameMusic;  
 
     private FMOD.Studio.EventInstance musicEventInstance;
-    
+    //private FMOD.Studio.EventInstance currentEventInstance;
     public bool gameCompleted = false;
 
     void Start()
@@ -17,7 +17,7 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         musicEventInstance = FMODUnity.RuntimeManager.CreateInstance(gameMusic);
-
+        //musicEventInstance = currentEventInstance;
         musicEventInstance.start();
         
 
@@ -56,6 +56,7 @@ public class AudioManager : MonoBehaviour
 
         if (musicEventInstance.isValid())
         {
+            
             musicEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
     }
