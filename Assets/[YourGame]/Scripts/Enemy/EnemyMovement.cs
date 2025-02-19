@@ -157,6 +157,12 @@ public class EnemyMovement : MonoBehaviour
         // check if the enemy is following the player
         if (_bigCapsuleCollider.enabled == true)
         {
+            if (GameObject.FindWithTag("Player").GetComponent<CapsuleCollider>().enabled == false)
+            {
+                _currentFollowPlayerTimer = followPlayerTimer / 4;
+                _bigCapsuleCollider.enabled = false;
+                return;
+            }
             _currentFollowPlayerTimer -= Time.deltaTime;
             if (_currentFollowPlayerTimer <= 0f)
             {
