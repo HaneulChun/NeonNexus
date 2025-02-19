@@ -62,10 +62,6 @@ public class EnemyMovement : MonoBehaviour
         botMoveSFX.start();
 
         ExclamationMarkUI = GetComponentInChildren<ExclamationMarkUI>();
-        if (ExclamationMarkUI == null)
-        {
-            Debug.Log("work");
-        }
 
         if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", false);
     }
