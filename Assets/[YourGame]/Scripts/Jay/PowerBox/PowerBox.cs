@@ -1,6 +1,8 @@
 using FMODUnity;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.VFX;
 using Slider = UnityEngine.UI.Slider;
 
@@ -14,12 +16,8 @@ public class PowerBox : MonoBehaviour
     [SerializeField] VisualEffect[] cableSparksVFX;
     [SerializeField] public Slider uiProgressBar; // Reference to the Slider (progress bar)
     [SerializeField] public CanvasGroup canvasGroup;
-    
-    [Header("Interaction Settings")]
-    [SerializeField] public Vector3 interactionPoint = Vector3.zero; // The customizable interaction point (relative to the PowerBox)
     [SerializeField] public float interactionDistance = 3f;  // Distance to interact with the elevator box
     [SerializeField] public float interactionTime = 5f;  // Time to fill the progress bar
-    
     public float interactionTimer = 0f;
     public float showDuration = 1f;
     private bool isActivated = false;
@@ -55,10 +53,7 @@ public class PowerBox : MonoBehaviour
 
         PositionAllAboveBox();
 
-        // The interaction point is now based on the interactionPoint variable
-        Vector3 interactionPosition = transform.position + interactionPoint;
-
-        playerInRange = Vector3.Distance(player.position, interactionPosition) <= interactionDistance;
+        playerInRange = Vector3.Distance(player.position, transform.position) <= interactionDistance;
 
         if (_inputSwitch)
         {
@@ -179,8 +174,8 @@ public class PowerBox : MonoBehaviour
     // Convert the ElevatorBox world position to screen space for UI elements
     private void PositionAllAboveBox()
     {
-        Vector3 worldPosition = transform.position + interactionPoint; // Apply the interaction offset
-        Vector3 offset = Vector3.up * 2f; // Adjust height for icons
+        Vector3 worldPosition = transform.position;
+        Vector3 offset = Vector3.up * 2f;
         Vector3 iconWorldPosition = worldPosition + offset;
 
         Vector3 screenPosition = Camera.main.WorldToScreenPoint(iconWorldPosition);
@@ -200,12 +195,11 @@ public class PowerBox : MonoBehaviour
     }
 
     #if UNITY_EDITOR
-    // Display sphere in the editor to visualize the interaction range
+    // Display Gizmos in the editor to show interaction area
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Vector3 interactionPosition = transform.position + interactionPoint;
-        Gizmos.DrawWireSphere(interactionPosition, interactionDistance); // Show interaction range
+        Gizmos.DrawWireSphere(transform.position, interactionDistance);
     }
     #endif
 }
