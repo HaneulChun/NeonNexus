@@ -297,6 +297,52 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1015634671560101298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 921933720068946584}
+  - component: {fileID: 7885168509467283340}
+  m_Layer: 0
+  m_Name: NexusManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &921933720068946584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015634671560101298}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 866421574802514169}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7885168509467283340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015634671560101298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dad90fd2941dc7249a70f37ee1ed5bd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nexusHearts: 1
+  Nexus: {fileID: 0}
 --- !u!1 &1025113194896878896
 GameObject:
   m_ObjectHideFlags: 0
@@ -1992,6 +2038,7 @@ MonoBehaviour:
       Data3: -1550282865
       Data4: 533358990
     Path: event:/SFX/BotMoving
+  NeonNexus: {fileID: 0}
 --- !u!54 &1754587152128180322
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4080,6 +4127,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 6066725131918201957}
+    - targetCorrespondingSourceObject: {fileID: 1348860449754714389, guid: fe5f2d0d6fba53740944b20485ac87c2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 921933720068946584}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe5f2d0d6fba53740944b20485ac87c2, type: 3}
 --- !u!4 &866421574802514169 stripped

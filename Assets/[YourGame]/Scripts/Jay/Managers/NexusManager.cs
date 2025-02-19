@@ -7,29 +7,26 @@ public class NexusManager : MonoBehaviour
 {
     // Singleton instance to make GameManager accessible from other scripts
     public static NexusManager Instance;
-    public bool gameComplete;
+    private bool gameCompleted;
     
-    [SerializeField] public int nexusMaxHP = 0;  // Total number of boxes to activate
-    private int NexusDestroyedNumber = 1;  // Track the number of activated boxes
+    [SerializeField] public int nexusHearts = 1;  // Total number of boxes to activate
+    private int NexusDestroyedNumber = 0;  // Track the number of activated boxes
 
-    public GameObject Nexus;  // Elevator door GameObjects to control visibility
-    
+    // public GameObject Nexus;  // Elevator door GameObjects to control visibility
+    void Start()
+    {
+        Instance = this;
+    }
     // Function to activate a box
     public void DestroyedNexus()
     {
         NexusDestroyedNumber++;  // Increment the number of activated boxes
 
         // If all boxes are activated, open the elevator door
-        if (NexusDestroyedNumber >= nexusMaxHP)
+        if (NexusDestroyedNumber >= nexusHearts)
         {
-            CompleteLevel();
+            StopMusic.Instance.OnEnd();
+            SceneManager.LoadScene("EndScene"); // Disable the elevator doors to "open" them
         }
-    }
-
-    // Function to open the elevator door when all boxes are activated
-    public void CompleteLevel()
-    {
-        gameComplete = true;
-        SceneManager.LoadScene("EndScene"); // Disable the elevator doors to "open" them
     }
 }

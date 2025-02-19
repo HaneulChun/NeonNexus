@@ -27,6 +27,7 @@ public class PowerBox : MonoBehaviour
     public float showDuration = 1f;
     private bool isActivated = false;
     private float lastUpdateTime = 100f;
+    
 
     [SerializeField] EventReference RepairSFX;
     private FMOD.Studio.EventInstance repairSound;

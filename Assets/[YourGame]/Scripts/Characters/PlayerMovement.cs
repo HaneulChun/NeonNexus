@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using FMODUnity;
+using JetBrains.Annotations;
 using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -26,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private bool _stunPickup = false;
     private bool _canHide = false;
     private bool _hidden = false;
+    [CanBeNull] public GameObject NeonNexus;
 
     public void Start()
     {
@@ -85,6 +87,11 @@ public class PlayerMovement : MonoBehaviour
     public void OnInteract()
     {
         foreach (PowerBox obj in GameObject.FindObjectsByType<PowerBox>(FindObjectsSortMode.None))
+        {
+            obj.OnInteract();
+        }
+        
+        foreach (Nexus obj in GameObject.FindObjectsByType<Nexus>(FindObjectsSortMode.None))
         {
             obj.OnInteract();
         }
