@@ -23,6 +23,7 @@ public class PauseManager : MonoBehaviour
         PNL_Options = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas/Options/PNL_Options");
         Pause_Screen_Canvas = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas").GetComponent<Canvas>().gameObject;
         PNL_Confirmation = GameObject.Find("Player/Pause_Menu/Pause_Screen_Canvas/Confirmation_Menu/PNL_Confirmation");
+        Pause_Screen_Canvas.SetActive(false);
     }
 
     void Update()

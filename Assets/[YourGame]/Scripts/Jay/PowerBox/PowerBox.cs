@@ -1,6 +1,8 @@
 using FMODUnity;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.VFX;
 using Slider = UnityEngine.UI.Slider;
 
@@ -10,7 +12,8 @@ public class PowerBox : MonoBehaviour
     [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
     [SerializeField] private CanvasGroup eIcon; // Icon's transform
     [SerializeField] Transform door;
-    [SerializeField] VisualEffect sparksVFX;
+    [SerializeField] VisualEffect repairSparksVFX;
+    [SerializeField] VisualEffect[] cableSparksVFX;
     
     public Slider uiProgressBar;  // Reference to the Slider (progress bar)
     public CanvasGroup canvasGroup;
@@ -40,8 +43,13 @@ public class PowerBox : MonoBehaviour
         // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
+
+        foreach (VisualEffect vfx in cableSparksVFX)
+        {
+            vfx.SetBool("Powered", false);
+        }
         
-        sparksVFX.SetBool("Powered", false);
+        repairSparksVFX.SetBool("Sparks", true);
     }
 
     void Update()
@@ -111,11 +119,14 @@ public class PowerBox : MonoBehaviour
 
     private void close()
     {
-        if (door.localRotation.eulerAngles.y > 1f )
+        if (door.localRotation.eulerAngles.y > 2f )
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
-            
-            sparksVFX.SetBool("Powered", true);    
+
+            foreach (VisualEffect vfx in cableSparksVFX)
+            {
+                vfx.SetBool("Powered", true);    
+            }
 
         }
     }
@@ -156,7 +167,13 @@ public class PowerBox : MonoBehaviour
         if (!RepairCompleteSFX.IsNull) RuntimeManager.PlayOneShot(RepairCompleteSFX, transform.position);
 
         isActivated = true;
-        sparksVFX.Play();
+        
+        foreach(VisualEffect vfx in cableSparksVFX)
+        {
+            vfx.SetBool("Powered", true);
+        }
+        
+        repairSparksVFX.SetBool("Sparks", false);
         
         GameManager.Instance.ActivateElevatorBox();  // Notify the GameManager that a box has been activated
     }

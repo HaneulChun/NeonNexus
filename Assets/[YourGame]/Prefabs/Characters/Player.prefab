@@ -4633,6 +4633,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 5515614361487001425}
+    - targetCorrespondingSourceObject: {fileID: 6988913904787326742, guid: 9e7c6df234f90fc46a7f7938e6b7e1e0,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2026323159239405075}
     - targetCorrespondingSourceObject: {fileID: 2180133209590693372, guid: 9e7c6df234f90fc46a7f7938e6b7e1e0,
         type: 3}
       insertIndex: -1
@@ -4706,6 +4710,18 @@ MonoBehaviour:
   _outMinMax: {x: 0, y: 1}
   _slider: {fileID: 3844348311355357513}
   _parameterName: MasterVolume
+--- !u!114 &1639027293852718689 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 229706012065223421, guid: 9e7c6df234f90fc46a7f7938e6b7e1e0,
+    type: 3}
+  m_PrefabInstance: {fileID: 1553437055074796700}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1858527202352343394 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 883895618063642110, guid: 9e7c6df234f90fc46a7f7938e6b7e1e0,
@@ -4725,7 +4741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PNL_Options: {fileID: 8463238895978054538}
-  BTN_AudioSettings: {fileID: 0}
+  BTN_Settings: {fileID: 0}
   masterSlider: {fileID: 0}
   musicSlider: {fileID: 0}
   sfxSlider: {fileID: 0}
@@ -4901,6 +4917,20 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1553437055074796700}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2026323159239405075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8463238895978054538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0eff2e44cccdb14a803c280062b1c6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PNL_Options: {fileID: 8463238895978054538}
+  BTN_Settings: {fileID: 1639027293852718689}
 --- !u!114 &8988655095762931526 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7579827462748359642, guid: 9e7c6df234f90fc46a7f7938e6b7e1e0,

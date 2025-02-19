@@ -1177,7 +1177,8 @@ MonoBehaviour:
   wrenchIcon: {fileID: 307084484373933889}
   eIcon: {fileID: 4947051648267126512}
   door: {fileID: 6320337208175693384}
-  sparksVFX: {fileID: 4319040982650049257}
+  repairSparksVFX: {fileID: 4319040982650049257}
+  cableSparksVFX: []
   uiProgressBar: {fileID: 1187176760650683715}
   canvasGroup: {fileID: 2267893942879398127}
   interactionDistance: 1

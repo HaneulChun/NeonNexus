@@ -8,7 +8,7 @@ public class SetGammaValue : SetSliderValue
 
     protected override void SetValue(float value)
     {
-        Debug.Log("Set Gamma Value");
+        Debug.Log("Set Gamma Value to " + value + "");
         base.SetValue(value);
 
         if (_profile.TryGet(out LiftGammaGain liftGammaGain))

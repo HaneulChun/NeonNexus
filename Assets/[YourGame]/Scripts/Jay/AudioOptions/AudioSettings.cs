@@ -9,7 +9,7 @@ using UnityEngine.Serialization;
 public class AudioSettings : MonoBehaviour
 {
     public GameObject PNL_Options; 
-    public Button BTN_AudioSettings;
+    public Button BTN_Settings;
     public Slider masterSlider, musicSlider, sfxSlider, uiSlider, dialogueSlider; 
 
     private bool isOptionsPanelOpen = false;
@@ -23,7 +23,7 @@ public class AudioSettings : MonoBehaviour
     private void Start()
     {
         PNL_Options = GameObject.Find("PNL_Options");
-        BTN_AudioSettings = GameObject.Find("BTN_Settings").GetComponent<Button>();
+        BTN_Settings = GameObject.Find("BTN_Settings").GetComponent<Button>();
         masterSlider = GameObject.Find("PNL_Options/Sliders/MasterSlider").GetComponent<Slider>();
         musicSlider = GameObject.Find("PNL_Options/Sliders/MusicSlider").GetComponent<Slider>();
         sfxSlider = GameObject.Find("PNL_Options/Sliders/SFXSlider").GetComponent<Slider>();
@@ -31,7 +31,7 @@ public class AudioSettings : MonoBehaviour
         // dialogueSlider = GameObject.Find("PNL_Options/Sliders/DialogueSlider").GetComponent<Slider>();
         
         // Set up button click event to toggle the panel
-        BTN_AudioSettings.onClick.AddListener(ToggleOptionsPanel);
+        BTN_Settings.onClick.AddListener(ToggleOptionsPanel);
 
         // Set up slider value change events to update FMOD volumes
         masterSlider.onValueChanged.AddListener(UpdateMasterVolume);
