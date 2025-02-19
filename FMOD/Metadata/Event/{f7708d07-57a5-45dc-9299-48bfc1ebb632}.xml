@@ -72,9 +72,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{d8aa6ab6-fafa-471a-a6a2-d93b82919c33}">
-		<property name="volume">
-			<value>10</value>
-		</property>
 		<relationship name="effectChain">
 			<destination>{80c45133-e121-4436-9108-152841bb8511}</destination>
 		</relationship>
@@ -141,7 +138,7 @@
 			<value>0.100000001</value>
 		</property>
 		<property name="gain">
-			<value>30</value>
+			<value>-7</value>
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{44e1feb9-f832-41f0-98b5-db69bbb21347}" />

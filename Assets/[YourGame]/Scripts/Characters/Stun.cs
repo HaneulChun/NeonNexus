@@ -7,7 +7,7 @@ public class Stun : MonoBehaviour
     private EnemyMovement enemyMovement;
     private VisionCone visionCone;
 
-    private BoxCollider BoxCollider;
+    public BoxCollider BoxCollider;
 
     private void OnTriggerEnter(Collider other)
     {

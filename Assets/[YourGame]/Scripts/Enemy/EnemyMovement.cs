@@ -43,6 +43,7 @@ public class EnemyMovement : MonoBehaviour
 
     void Start()
     {
+        // return if their is no agent
         if (agent == null) return;
 
         _bigCapsuleCollider = GetComponent<CapsuleCollider>();
@@ -57,7 +58,7 @@ public class EnemyMovement : MonoBehaviour
 
         _bigCapsuleCollider.enabled = false;
 
-        _currentFollowPlayerTimer = followPlayerTimer;
+        _currentFollowPlayerTimer = followPlayerTimer / 2;
 
         botMoveSFX = RuntimeManager.CreateInstance(BotMoveSFX);
         botMoveSFX.start();
@@ -80,6 +81,7 @@ public class EnemyMovement : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 //_playerLocation = new Vector3(0f,0f,0f);
+                agent.SetDestination(transform.position);
                 _playerLocation = null;
             }
             return;
@@ -129,6 +131,7 @@ public class EnemyMovement : MonoBehaviour
                 if (visionCone._inRadius == true)
                 {
                     _bigCapsuleCollider.enabled = true;
+                    _playerLocation = null;
                 }
             }
         }
@@ -157,13 +160,13 @@ public class EnemyMovement : MonoBehaviour
 
         botMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
 
-        // player is spoted stop enemy
-
+        // check if the enemy is following the player
         if (_bigCapsuleCollider.enabled == true)
         {
             _currentFollowPlayerTimer -= Time.deltaTime;
             if (_currentFollowPlayerTimer <= 0f)
             {
+                // set where the the player location is
                 _playerLocation = GameObject.FindWithTag("Player").transform.position;
                 _currentFollowPlayerTimer = followPlayerTimer;
             }
@@ -172,6 +175,11 @@ public class EnemyMovement : MonoBehaviour
                 MoveTo(_playerLocation.Value);
             }
             return;
+        }
+
+        if (_bigCapsuleCollider.enabled == false)
+        {
+            _currentFollowPlayerTimer = followPlayerTimer / 2;
         }
 
         agent.isStopped = false;
@@ -203,8 +211,6 @@ public class EnemyMovement : MonoBehaviour
             }
             MoveTo(locations[_locationIndex].transform.position);
         }
-
-
     }
 
     private void LookAt(float rotationSpeed, Vector3 lookDirection)
@@ -254,6 +260,7 @@ public class EnemyMovement : MonoBehaviour
 
         botFollowPlayerSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         botFollowPlayerSFX.release();
+        _playerLocation = null;
     }
 
     public void Stun(float timer)
@@ -263,5 +270,6 @@ public class EnemyMovement : MonoBehaviour
         _stuned = true;
         _bigCapsuleCollider.enabled = false;
         _stunedTime = timer;
+        _playerLocation = null;
     }
 }

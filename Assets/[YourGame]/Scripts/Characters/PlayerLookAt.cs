@@ -11,6 +11,7 @@ public class PlayerLookAt : MonoBehaviour
     // LayerMask is used to filter Raycast checks
     [SerializeField] private LayerMask _groundMask;
     [SerializeField] private GameObject _stun;
+    [SerializeField] private float _stunWidth = 0.6f;
     [SerializeField] private float _stunDuration = 1;
     [SerializeField] private float _stunCoolDown = 2;
     [SerializeField] EventReference AttackSFX;
@@ -88,6 +89,7 @@ public class PlayerLookAt : MonoBehaviour
             Vector3 spawnPosition = transform.position + offSet;
 
             GameObject clone = (GameObject)Instantiate(_stun, spawnPosition, transform.rotation);
+            clone.transform.localScale = new Vector3(_stunWidth, clone.transform.localScale.x, clone.transform.localScale.x);
             clone.transform.forward = transform.forward;
 
             Destroy(clone, _stunHitBoxTimer);
