@@ -53,7 +53,7 @@
 			<destination>{5508a053-a81d-4445-9898-efff45840b6f}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{e7f16a6d-047f-449b-8b6a-d758f7e01ed1}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{13a8f732-72ca-4660-87e1-7b0d35d06e7a}">
@@ -164,6 +164,10 @@
 	</object>
 	<object class="MixerBusPanner" id="{3e3327b8-6644-4e9d-9aa6-30e8cd8aaf4b}" />
 	<object class="MixerBusFader" id="{97429ba4-a316-45f3-b893-3377b20500d9}" />
-	<object class="CompressorEffect" id="{5f5f70e5-2335-4a2f-9a1f-8cc6b1073f62}" />
+	<object class="CompressorEffect" id="{5f5f70e5-2335-4a2f-9a1f-8cc6b1073f62}">
+		<property name="attackTime">
+			<value>0.100000001</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{61b72746-0354-4346-9557-02543a72e67a}" />
 </objects>
