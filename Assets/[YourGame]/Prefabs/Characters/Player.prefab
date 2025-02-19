@@ -2827,7 +2827,7 @@ GameObject:
   - component: {fileID: 8464419928424186802}
   m_Layer: 8
   m_Name: PlayerLookDirection
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
