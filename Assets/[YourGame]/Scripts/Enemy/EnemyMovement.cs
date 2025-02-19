@@ -248,9 +248,12 @@ public class EnemyMovement : MonoBehaviour
         _bigCapsuleCollider.enabled = true;
         ExclamationMarkUI.ShowExclamationMark();
 
-        botFollowPlayerSFX = RuntimeManager.CreateInstance(BotFollowPlayerSFX);
+        if (!botFollowPlayerSFX.isValid())
+        {
+            botFollowPlayerSFX = RuntimeManager.CreateInstance(BotFollowPlayerSFX);
+            botFollowPlayerSFX.start();
+        }
         botFollowPlayerSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
-        botFollowPlayerSFX.start();
     }
 
     public void UnFollowPlayer()
