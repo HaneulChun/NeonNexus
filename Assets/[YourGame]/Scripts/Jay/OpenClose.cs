@@ -18,12 +18,12 @@ public class OpenClose : MonoBehaviour
     private void Update()
     {
         // Close the options menu when the Escape key is pressed
-        if (isOptionsPanelOpen = true && Input.GetKeyDown(KeyCode.Escape))
+        if (isOptionsPanelOpen == true && Input.GetKeyDown(KeyCode.Escape))
         {
             PNL_Options.SetActive(false);
             ToggleOptionsPanel();
         }
-        else if (isOptionsPanelOpen)
+        if (!isOptionsPanelOpen)
         {
             ToggleOptionsPanel();
         }
