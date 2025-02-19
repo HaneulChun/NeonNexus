@@ -170,8 +170,14 @@
 	</object>
 	<object class="MixerBusPanner" id="{e23a32dc-6038-4b9d-93ee-1abb1b503532}" />
 	<object class="ThreeEQEffect" id="{3a2e4759-e934-42f4-88c5-36171cd83eba}">
+		<property name="lowGain">
+			<value>-7</value>
+		</property>
+		<property name="midGain">
+			<value>6</value>
+		</property>
 		<property name="highGain">
-			<value>-8</value>
+			<value>-8.5</value>
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{8f44eae0-69fa-4708-93a3-b090f74e39ce}" />
