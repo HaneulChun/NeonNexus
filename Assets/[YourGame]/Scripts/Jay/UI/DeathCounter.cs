@@ -5,21 +5,16 @@ public class DeathCounter : MonoBehaviour
 {
     [SerializeField] 
     private TextMeshProUGUI deathText; 
-    private int deathCount = 0;
 
     void Start()
     {
-        UpdateDeathText();
-    }
-
-    public void IncrementDeathCount()
-    {
-        deathCount++;
+        // Directly using GameManager's static respawnCount for carrying over the value across scenes
         UpdateDeathText();
     }
 
     private void UpdateDeathText()
     {
-        deathText.text = deathCount.ToString();
+        // Use GameManager's static death count
+        deathText.text = GameManager.respawnCount.ToString();
     }
 }

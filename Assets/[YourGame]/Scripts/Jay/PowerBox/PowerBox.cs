@@ -9,16 +9,19 @@ using Slider = UnityEngine.UI.Slider;
 [RequireComponent(typeof(PlayerInput))]
 public class PowerBox : MonoBehaviour
 {
-    [SerializeField] private CanvasGroup wrenchIcon; // Icon's transform
-    [SerializeField] private CanvasGroup eIcon; // Icon's transform
+    [SerializeField] private CanvasGroup wrenchIcon;
+    [SerializeField] private CanvasGroup eIcon;
     [SerializeField] Transform door;
     [SerializeField] VisualEffect repairSparksVFX;
     [SerializeField] VisualEffect[] cableSparksVFX;
+    [SerializeField] public Slider uiProgressBar; // Reference to the Slider (progress bar)
+    [SerializeField] public CanvasGroup canvasGroup;
     
-    public Slider uiProgressBar;  // Reference to the Slider (progress bar)
-    public CanvasGroup canvasGroup;
-    public float interactionDistance = 3f;  // Distance to interact with the elevator box
-    public float interactionTime = 5f;  // Time to fill the progress bar
+    [Header("Interaction Settings")]
+    [SerializeField] public Vector3 interactionPoint = Vector3.zero; // The customizable interaction point (relative to the PowerBox)
+    [SerializeField] public float interactionDistance = 3f;  // Distance to interact with the elevator box
+    [SerializeField] public float interactionTime = 5f;  // Time to fill the progress bar
+    
     public float interactionTimer = 0f;
     public float showDuration = 1f;
     private bool isActivated = false;
@@ -28,8 +31,7 @@ public class PowerBox : MonoBehaviour
     private FMOD.Studio.EventInstance repairSound;
     [SerializeField] EventReference RepairCompleteSFX;
 
-
-    private Transform player;  // Player's transform
+    private Transform player;
     private RectTransform sliderRectTransform; // The RectTransform of the slider
 
     bool playerInRange;
@@ -38,9 +40,6 @@ public class PowerBox : MonoBehaviour
 
     void Start()
     {
-        // wrenchIcon = GameObject.Find("PowerBox/PB_Canvas/PB_Progress/IMG_All/wrenchIcon").GetComponent<CanvasGroup>();
-        // eIcon = GameObject.Find("PowerBox/PB_Canvas/PB_Progress/IMG_All/eIcon").GetComponent<CanvasGroup>();
-        // door = GameObject.Find("PowerBox/powerbox/door").GetComponent<Transform>();
         sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
 
@@ -48,7 +47,7 @@ public class PowerBox : MonoBehaviour
         {
             vfx.SetBool("Powered", false);
         }
-        
+
         repairSparksVFX.SetBool("Sparks", true);
     }
 
@@ -56,10 +55,12 @@ public class PowerBox : MonoBehaviour
     {
         if (player == null) return;
 
-        // Update the position of the slider and icons above the ElevatorBox
         PositionAllAboveBox();
 
-        playerInRange = Vector3.Distance(player.position, transform.position) <= interactionDistance;
+        // The interaction point is now based on the interactionPoint variable
+        Vector3 interactionPosition = transform.position + interactionPoint;
+
+        playerInRange = Vector3.Distance(player.position, interactionPosition) <= interactionDistance;
 
         if (_inputSwitch)
         {
@@ -86,7 +87,7 @@ public class PowerBox : MonoBehaviour
         barAlpha = 1f - Mathf.Clamp01(barAlpha);
         canvasGroup.alpha = barAlpha;
         wrenchIcon.alpha = playerInRange ? 0f : 1f;
-        eIcon.alpha = playerInRange ? 1-barAlpha : 0f;
+        eIcon.alpha = playerInRange ? 1 - barAlpha : 0f;
         wrenchIcon.transform.localScale = Vector3.one * (1f + Mathf.Cos(Time.time * 4f) * 0.2f);
 
         float fill = interactionTimer / interactionTime;
@@ -119,15 +120,14 @@ public class PowerBox : MonoBehaviour
 
     private void close()
     {
-        if (door.localRotation.eulerAngles.y > 2f )
+        if (door.localRotation.eulerAngles.y > 2f)
         {
             door.Rotate(new Vector3(0f, -100f, 0f) * Time.deltaTime);
 
             foreach (VisualEffect vfx in cableSparksVFX)
             {
-                vfx.SetBool("Powered", true);    
+                vfx.SetBool("Powered", true);
             }
-
         }
     }
 
@@ -167,45 +167,47 @@ public class PowerBox : MonoBehaviour
         if (!RepairCompleteSFX.IsNull) RuntimeManager.PlayOneShot(RepairCompleteSFX, transform.position);
 
         isActivated = true;
-        
-        foreach(VisualEffect vfx in cableSparksVFX)
+
+        foreach (VisualEffect vfx in cableSparksVFX)
         {
             vfx.SetBool("Powered", true);
         }
-        
+
         repairSparksVFX.SetBool("Sparks", false);
-        
+
         GameManager.Instance.ActivateElevatorBox();  // Notify the GameManager that a box has been activated
     }
 
     // Convert the ElevatorBox world position to screen space for UI elements
     private void PositionAllAboveBox()
     {
-        // Get the world position of the PowerBox's center
-        Vector3 worldPosition = transform.position;
-
-        // Apply an offset above the PowerBox.
-        Vector3 offset = Vector3.up * 2f; // Adjust height (you can change this value)
+        Vector3 worldPosition = transform.position + interactionPoint; // Apply the interaction offset
+        Vector3 offset = Vector3.up * 2f; // Adjust height for icons
         Vector3 iconWorldPosition = worldPosition + offset;
 
-        // Convert the icon's world position to screen space (2D position for UI)
         Vector3 screenPosition = Camera.main.WorldToScreenPoint(iconWorldPosition);
 
-        // Ensure the screen position is valid
         if (screenPosition.z > 0) // This checks if the icon is in front of the camera
         {
-            // Set the icon's position in screen space
             wrenchIcon.transform.position = screenPosition;
             eIcon.transform.position = screenPosition;
 
-            // Set the slider's position in screen space (same as icons)
             sliderRectTransform.position = screenPosition;
         }
         else
         {
-            //handle cases where the icon is behind the camera
             wrenchIcon.alpha = 0f;
             eIcon.alpha = 0f;
         }
     }
+
+    #if UNITY_EDITOR
+    // Display sphere in the editor to visualize the interaction range
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+        Vector3 interactionPosition = transform.position + interactionPoint;
+        Gizmos.DrawWireSphere(interactionPosition, interactionDistance); // Show interaction range
+    }
+    #endif
 }
