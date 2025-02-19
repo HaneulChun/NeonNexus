@@ -58,7 +58,7 @@ public class EnemyMovement : MonoBehaviour
 
         _bigCapsuleCollider.enabled = false;
 
-        _currentFollowPlayerTimer = followPlayerTimer;
+        _currentFollowPlayerTimer = followPlayerTimer / 2;
 
         botMoveSFX = RuntimeManager.CreateInstance(BotMoveSFX);
         botMoveSFX.start();
@@ -81,6 +81,7 @@ public class EnemyMovement : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 //_playerLocation = new Vector3(0f,0f,0f);
+                agent.SetDestination(transform.position);
                 _playerLocation = null;
             }
             return;
@@ -176,6 +177,11 @@ public class EnemyMovement : MonoBehaviour
             return;
         }
 
+        if (_bigCapsuleCollider.enabled == false)
+        {
+            _currentFollowPlayerTimer = followPlayerTimer / 2;
+        }
+
         agent.isStopped = false;
 
         // enemy _move stop after hitting the location
@@ -205,8 +211,6 @@ public class EnemyMovement : MonoBehaviour
             }
             MoveTo(locations[_locationIndex].transform.position);
         }
-
-
     }
 
     private void LookAt(float rotationSpeed, Vector3 lookDirection)
