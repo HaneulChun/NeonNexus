@@ -1181,6 +1181,7 @@ MonoBehaviour:
   cableSparksVFX: []
   uiProgressBar: {fileID: 1187176760650683715}
   canvasGroup: {fileID: 2267893942879398127}
+  interactionPoint: {x: 1, y: 0, z: 0}
   interactionDistance: 1
   interactionTime: 5
   interactionTimer: 0

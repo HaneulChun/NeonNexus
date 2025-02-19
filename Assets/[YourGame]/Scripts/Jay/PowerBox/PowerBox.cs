@@ -1,8 +1,6 @@
 using FMODUnity;
-using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 using UnityEngine.VFX;
 using Slider = UnityEngine.UI.Slider;
 
@@ -57,8 +55,8 @@ public class PowerBox : MonoBehaviour
 
         PositionAllAboveBox();
 
-        // The interaction point is now based on the interactionPoint variable
-        Vector3 interactionPosition = transform.position + interactionPoint;
+        // The interaction point is now transformed to world space using Transform.TransformPoint
+        Vector3 interactionPosition = transform.TransformPoint(interactionPoint);
 
         playerInRange = Vector3.Distance(player.position, interactionPosition) <= interactionDistance;
 
@@ -179,9 +177,11 @@ public class PowerBox : MonoBehaviour
     }
 
     // Convert the ElevatorBox world position to screen space for UI elements
+    // Convert the ElevatorBox world position to screen space for UI elements
     private void PositionAllAboveBox()
     {
-        Vector3 worldPosition = transform.position + interactionPoint; // Apply the interaction offset
+        // Calculate the interaction position in world space
+        Vector3 worldPosition = transform.TransformPoint(interactionPoint); // Transform the local interactionPoint to world space
         Vector3 offset = Vector3.up * 2f; // Adjust height for icons
         Vector3 iconWorldPosition = worldPosition + offset;
 
