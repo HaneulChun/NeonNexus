@@ -13,21 +13,30 @@ public class AutoBake : MonoBehaviour
     private Vector3 lastPosition;
     private bool isPushing = false;
 
+    private float _bakeTimer = 0.1f;
+    private float _currentBakeTimer;
 
     void Start()
     {
         navMeshSurface = GameObject.Find("NavMesh").GetComponent<NavMeshSurface>();
         lastPosition = transform.position;
         boxMoveSFX = RuntimeManager.CreateInstance(BoxMoveSFX);
+
+        _currentBakeTimer = _bakeTimer;
     }
 
     void Update()
     {
         if (transform.position != lastPosition)
         {
+            _currentBakeTimer -= Time.deltaTime;
+            if (_currentBakeTimer <= 0)
+            {
+                _currentBakeTimer = _bakeTimer;
+                navMeshSurface.BuildNavMesh();
+            }
             lastPosition = transform.position;
 
-            navMeshSurface.BuildNavMesh();
             Push();
             boxMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
             isPushing = true;
