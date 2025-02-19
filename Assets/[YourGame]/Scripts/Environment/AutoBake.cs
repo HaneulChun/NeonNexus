@@ -13,7 +13,7 @@ public class AutoBake : MonoBehaviour
     private Vector3 lastPosition;
     private bool isPushing = false;
 
-    private float _bakeTimer = 0.1f;
+    private float _bakeTimer = 0.2f;
     private float _currentBakeTimer;
 
     void Start()
