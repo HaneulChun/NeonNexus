@@ -109,7 +109,6 @@
 		<property name="length">
 			<value>2</value>
 		</property>
-		<property name="name" />
 		<relationship name="audioFile">
 			<destination>{c5ac38f6-c69e-4f4e-92c2-05e5965c0e64}</destination>
 		</relationship>
@@ -121,7 +120,6 @@
 		<property name="length">
 			<value>2</value>
 		</property>
-		<property name="name" />
 		<relationship name="audioFile">
 			<destination>{c5ac38f6-c69e-4f4e-92c2-05e5965c0e64}</destination>
 		</relationship>
@@ -156,6 +154,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{2c374d36-b7b7-4889-beef-3c626d0780eb}">
 		<relationship name="effects">
+			<destination>{3a2e4759-e934-42f4-88c5-36171cd83eba}</destination>
 			<destination>{8f44eae0-69fa-4708-93a3-b090f74e39ce}</destination>
 			<destination>{44a48cb5-0810-4d05-bef0-00a1fd964774}</destination>
 		</relationship>
@@ -170,6 +169,17 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{e23a32dc-6038-4b9d-93ee-1abb1b503532}" />
+	<object class="ThreeEQEffect" id="{3a2e4759-e934-42f4-88c5-36171cd83eba}">
+		<property name="lowGain">
+			<value>-7</value>
+		</property>
+		<property name="midGain">
+			<value>6</value>
+		</property>
+		<property name="highGain">
+			<value>-8.5</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{8f44eae0-69fa-4708-93a3-b090f74e39ce}" />
 	<object class="SpatialiserEffect" id="{44a48cb5-0810-4d05-bef0-00a1fd964774}" />
 	<object class="PitchShifterEffect" id="{b930f75f-77cb-433f-b380-32be53f8da88}">
