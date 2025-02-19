@@ -68,13 +68,12 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (_bigCapsuleCollider == null) return;   
-        
+        if (_bigCapsuleCollider == null) return;
+
         if (_bigCapsuleCollider.enabled == true)
         {
             if (other.CompareTag("Player"))
             {
-                //_playerLocation = new Vector3(0f,0f,0f);
                 agent.SetDestination(transform.position);
                 _playerLocation = null;
             }
@@ -173,7 +172,6 @@ public class EnemyMovement : MonoBehaviour
             if (_playerLocation != null)
             {
                 MoveTo(_playerLocation.Value);
-                LookAt(rotateSpeed, _playerLocation.Value);
             }
             return;
         }

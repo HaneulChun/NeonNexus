@@ -94,6 +94,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnStun()
     {
         if (_stunPickup == false) return;
+        if (Time.timeScale == 0) return;
 
         PlayerLookAt.OnStun();
     }
