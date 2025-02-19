@@ -1,6 +1,7 @@
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using UnityEngine.VFX;
 using Slider = UnityEngine.UI.Slider;
 
@@ -9,10 +10,12 @@ public class PowerBox : MonoBehaviour
 {
     [SerializeField] private CanvasGroup wrenchIcon;
     [SerializeField] private CanvasGroup eIcon;
+    [SerializeField] private Image eIconBG;
+    
     [SerializeField] Transform door;
     [SerializeField] VisualEffect repairSparksVFX;
     [SerializeField] VisualEffect[] cableSparksVFX;
-    [SerializeField] public Slider uiProgressBar; // Reference to the Slider (progress bar)
+    // [SerializeField] public Slider uiProgressBar; // Reference to the Slider (progress bar)
     [SerializeField] public CanvasGroup canvasGroup;
     
     [Header("Interaction Settings")]
@@ -30,7 +33,8 @@ public class PowerBox : MonoBehaviour
     [SerializeField] EventReference RepairCompleteSFX;
 
     private Transform player;
-    private RectTransform sliderRectTransform; // The RectTransform of the slider
+    // private RectTransform sliderRectTransform; // The RectTransform of the slider
+    private RectTransform eIconBGTransform; // The RectTransform of the slider
 
     bool playerInRange;
     private bool _inputSwitch = false;
@@ -38,19 +42,19 @@ public class PowerBox : MonoBehaviour
 
     void Start()
     {
-        sliderRectTransform = uiProgressBar.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
+        eIconBGTransform = eIconBG.GetComponent<RectTransform>(); // Get the RectTransform of the Slider
         player = GameObject.FindWithTag("Player").transform;
 
         foreach (VisualEffect vfx in cableSparksVFX)
         {
             vfx.SetBool("Powered", false);
         }
-
         repairSparksVFX.SetBool("Sparks", true);
     }
 
     void Update()
     {
+        OnInteract();
         if (player == null) return;
 
         PositionAllAboveBox();
@@ -81,20 +85,35 @@ public class PowerBox : MonoBehaviour
         }
 
         float timeSinceUpdate = Mathf.Abs(Time.time - lastUpdateTime);
-        float barAlpha = timeSinceUpdate / showDuration;
-        barAlpha = 1f - Mathf.Clamp01(barAlpha);
-        canvasGroup.alpha = barAlpha;
+        float eIconAlpha = timeSinceUpdate / showDuration;
+        eIconAlpha = 1f - Mathf.Clamp01(eIconAlpha);
+        canvasGroup.alpha = eIconAlpha;
         wrenchIcon.alpha = playerInRange ? 0f : 1f;
-        eIcon.alpha = playerInRange ? 1 - barAlpha : 0f;
+        
+        if (!playerInRange)
+        {
+            eIcon.alpha = 0f;
+            eIconBG.GetComponent<Image>().color = Color.clear;
+        }
+        else
+        {
+            eIcon.alpha = 1f;
+            eIconBG.GetComponent<Image>().color = Color.white;
+        }
+        
         wrenchIcon.transform.localScale = Vector3.one * (1f + Mathf.Cos(Time.time * 4f) * 0.2f);
 
         float fill = interactionTimer / interactionTime;
-        uiProgressBar.value = fill;
+        eIconBG.fillAmount = fill;
 
+        Debug.Log(fill);
+        
         if (isActivated == true)
         {
             wrenchIcon.alpha = 0f;
             eIcon.alpha = 0f;
+            eIconBG.GetComponent<Image>().color = Color.clear;
+            
         }
 
         if (interactionTimer > 0 && !isActivated)
@@ -131,29 +150,34 @@ public class PowerBox : MonoBehaviour
 
     private void OnInteract()
     {
-        _inputSwitch = !_inputSwitch;
-
-        if (isActivated || !playerInRange)
+        if (Input.GetKey(KeyCode.E))
         {
-            return;
-        }
+            _inputSwitch = !_inputSwitch;
 
-        if (_inputSwitch == true)
-        {
-            if (!repairSound.isValid())
+            if (isActivated || !playerInRange)
             {
-                repairSound = RuntimeManager.CreateInstance(RepairSFX);
-                repairSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
-                repairSound.start();
-                _switch = true;
+                return;
+            }
+
+            if (_inputSwitch == true)
+            {
+                if (!repairSound.isValid())
+                {
+                    repairSound = RuntimeManager.CreateInstance(RepairSFX);
+                    repairSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
+                    repairSound.start();
+                    _switch = true;
+                }
+            }
+            else
+            {
+                repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                repairSound.release();
+                _switch = false;
             }
         }
-        else
-        {
-            repairSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            repairSound.release();
-            _switch = false;
-        }
+        else if (Input.GetKeyUp(KeyCode.E))
+        {}
     }
 
     private void ActivateBox()
@@ -190,12 +214,13 @@ public class PowerBox : MonoBehaviour
             wrenchIcon.transform.position = screenPosition;
             eIcon.transform.position = screenPosition;
 
-            sliderRectTransform.position = screenPosition;
+            eIconBG.transform.position = screenPosition;
         }
         else
         {
             wrenchIcon.alpha = 0f;
             eIcon.alpha = 0f;
+            eIconBG.GetComponent<Image>().color = Color.clear;
         }
     }
 
