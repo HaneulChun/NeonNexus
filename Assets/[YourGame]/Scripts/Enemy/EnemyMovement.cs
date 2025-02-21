@@ -156,6 +156,7 @@ public class EnemyMovement : MonoBehaviour
         // check if the enemy is following the player
         if (_bigCapsuleCollider.enabled == true)
         {
+            botFollowPlayerSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
             if (GameObject.FindWithTag("Player").GetComponent<CapsuleCollider>().enabled == false)
             {
                 _currentFollowPlayerTimer = followPlayerTimer / 4;
@@ -251,7 +252,6 @@ public class EnemyMovement : MonoBehaviour
             botFollowPlayerSFX = RuntimeManager.CreateInstance(BotFollowPlayerSFX);
             botFollowPlayerSFX.start();
         }
-        botFollowPlayerSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
     }
 
     public void UnFollowPlayer()

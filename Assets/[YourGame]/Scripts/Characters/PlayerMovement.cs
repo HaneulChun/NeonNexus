@@ -76,7 +76,6 @@ public class PlayerMovement : MonoBehaviour
                 {
                     botMoveSFX.start();
                     isBotMoveSFXPlaying = true;
-                    Debug.Log("start");
                 }
             }
 
@@ -93,7 +92,6 @@ public class PlayerMovement : MonoBehaviour
             if (moveDirection.magnitude <= 0)
             {
                 botMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-                Debug.Log("stop");
                 isBotMoveSFXPlaying = false;
                 return;
             }
