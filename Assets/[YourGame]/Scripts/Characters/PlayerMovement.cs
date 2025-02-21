@@ -16,8 +16,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private int _superSpeedAmount = 2;
 
     [SerializeField] EventReference MovingSFX;
+    private FMOD.Studio.EventInstance botMoveSFX;
 
-    
     private bool _superSpeed = false;
     private Rigidbody _rb;
     private float speedX;
@@ -29,10 +29,15 @@ public class PlayerMovement : MonoBehaviour
     private bool _hidden = false;
     [CanBeNull] public GameObject NeonNexus;
 
+    private bool isBotMoveSFXPlaying = false;
+
     public void Start()
     {
         TMP_Feedback = GameObject.Find("Player/DebugMenu/DebugCanvas/Debug_BG/TMP_All/TMP_Feedback").GetComponent<TextMeshProUGUI>();
         _rb = GetComponent<Rigidbody>();
+
+        botMoveSFX = RuntimeManager.CreateInstance(MovingSFX);
+        botMoveSFX.start();
     }
 
    /// <summary>
@@ -66,6 +71,13 @@ public class PlayerMovement : MonoBehaviour
             if (moveDirection.magnitude > 0)
             {
                 moveDirection.Normalize();
+
+                if (!isBotMoveSFXPlaying)
+                {
+                    botMoveSFX.start();
+                    isBotMoveSFXPlaying = true;
+                    Debug.Log("start");
+                }
             }
 
             moveDirection *= _speed;
@@ -77,6 +89,16 @@ public class PlayerMovement : MonoBehaviour
             }
             //Move Player
             _rb.linearVelocity = moveDirection;
+
+            if (moveDirection.magnitude <= 0)
+            {
+                botMoveSFX.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                Debug.Log("stop");
+                isBotMoveSFXPlaying = false;
+                return;
+            }
+
+            botMoveSFX.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position));
         }
         else
         {
