@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _speed = 20.2f;
     [SerializeField] private PlayerLookAt PlayerLookAt;
     [SerializeField] private int _superSpeedAmount = 2;
+    [SerializeField] private float _deathTimer = 2.0f;
 
     [SerializeField] EventReference MovingSFX;
     private FMOD.Studio.EventInstance botMoveSFX;
@@ -22,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
     private float speedX;
     private float speedY;
-    private bool _canMove = true;
+    [HideInInspector] public bool _canMove = true;
 
     private bool _stunPickup = false;
     private bool _canHide = false;
@@ -189,5 +190,10 @@ public class PlayerMovement : MonoBehaviour
     public void UnFreezePlayer()
     {
         _canMove = true;
+    }
+
+    public float GetDeathTime()
+    {
+        return _deathTimer;
     }
 }
