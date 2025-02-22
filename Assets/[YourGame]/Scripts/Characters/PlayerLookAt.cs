@@ -29,11 +29,15 @@ public class PlayerLookAt : MonoBehaviour
     private float speedX;
     private float speedY;
 
+    private PlayerMovement playerMovement;
+
     public void Start()
     {
         _stunGun_Img = GameObject.Find("stunGun_Img").GetComponent<Image>();
         _stunGun_num =  GameObject.Find("stunGun_num").GetComponent<TextMeshProUGUI>();
-        
+
+        playerMovement = GetComponentInParent<PlayerMovement>();
+
         _rb = GetComponent<Rigidbody>();
 
         _stunOnCoolDown = _stunCoolDown;
@@ -43,6 +47,7 @@ public class PlayerLookAt : MonoBehaviour
 
     private void Update()
     {
+        if (playerMovement._canMove == false) return;
         //This matches the cooldown to the image color and adds the number in cooldown above it.
         _stunGun_Img.fillAmount = 1- (_stunOnCoolDown / _stunCoolDown);
         _stunGun_num.text = (Mathf.Round(_stunOnCoolDown * 100) / 100).ToString();
@@ -81,6 +86,8 @@ public class PlayerLookAt : MonoBehaviour
 
     public void OnStun()
     {
+        if (playerMovement._canMove == false) return;
+
         if (_stunUsed == false)
         {
             if (!AttackSFX.IsNull) RuntimeManager.PlayOneShot(AttackSFX, transform.position);

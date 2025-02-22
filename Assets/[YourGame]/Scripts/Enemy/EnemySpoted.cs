@@ -1,9 +1,10 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemySpoted : MonoBehaviour
 {
     [SerializeField] // Where the player will spawn
-    private Transform PlayerRespawn; 
+    private Transform PlayerRespawn;
 
     //private void OnTriggerEnter(Collider other)
     //{
@@ -15,7 +16,18 @@ public class EnemySpoted : MonoBehaviour
 
     public void RespawnPlayer()
     {
+        StartCoroutine(Respawn());
+    }
+
+    private IEnumerator Respawn()
+    {
         GameObject player = GameObject.FindWithTag("Player");
+        PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
+        playerMovement._canMove = false;
+
+        yield return new WaitForSeconds(playerMovement.GetDeathTime());
+
+        playerMovement._canMove = true;
         player.transform.root.position = PlayerRespawn.transform.position;
         GameManager.Instance.PlayerRespawn();
     }
