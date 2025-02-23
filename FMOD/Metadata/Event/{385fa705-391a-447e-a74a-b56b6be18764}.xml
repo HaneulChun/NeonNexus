@@ -167,9 +167,6 @@
 		<property name="attackTime">
 			<value>0.100000001</value>
 		</property>
-		<property name="gain">
-			<value>-13</value>
-		</property>
 	</object>
 	<object class="MixerBusFader" id="{fa45334f-ee3f-40ce-9ad3-b489cac020a4}" />
 </objects>
