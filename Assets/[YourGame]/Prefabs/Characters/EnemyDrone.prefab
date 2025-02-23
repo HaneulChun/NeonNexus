@@ -385,11 +385,11 @@ MonoBehaviour:
     Path: event:/SFX/BotFollowPlayer
   BotMoveSFX:
     Guid:
-      Data1: 711290198
-      Data2: 1137979618
-      Data3: -1550282865
-      Data4: 533358990
-    Path: event:/SFX/BotMoving
+      Data1: 1933015929
+      Data2: 1290226810
+      Data3: -445497695
+      Data4: -1962269272
+    Path: event:/SFX/DroneMoving
   enemyStunedVFX: {fileID: 0}
   _bigCapsuleCollider: {fileID: 0}
 --- !u!54 &2410388527556108036
