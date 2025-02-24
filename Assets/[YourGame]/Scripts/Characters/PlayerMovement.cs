@@ -27,7 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
     [HideInInspector] public bool _canMove = true;
 
-    private GameObject stunGun_Img_All;
+    public GameObject stunGun_Img_All;
     
     private bool _stunPickup = false;
     private bool _canHide = false;
