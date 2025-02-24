@@ -90,10 +90,7 @@
 	<object class="MixerBusPanner" id="{406f23fd-9c61-4573-a4ff-3ede3195bc55}" />
 	<object class="SingleSound" id="{97a7acbd-4331-41f4-a69f-5715f4ba9f19}">
 		<property name="length">
-			<value>5.5</value>
-		</property>
-		<property name="timelockedOffset">
-			<value>0.15625</value>
+			<value>5.65625</value>
 		</property>
 		<relationship name="fadeOutCurve">
 			<destination>{d3abd63e-b3b0-438f-bb26-ecba68445fe3}</destination>
@@ -142,7 +139,7 @@
 	<object class="SpatialiserEffect" id="{fc0d217e-b7c5-42b5-8fd3-3ccf86e32cb4}" />
 	<object class="AutomationPoint" id="{51ed9858-56f6-4d5d-b8fa-0aa8af49ee01}">
 		<property name="position">
-			<value>4.5</value>
+			<value>4.65625</value>
 		</property>
 		<property name="value">
 			<value>1</value>
@@ -153,7 +150,7 @@
 	</object>
 	<object class="AutomationPoint" id="{adb49981-5f5c-4a68-b82f-1121a3752499}">
 		<property name="position">
-			<value>5.5</value>
+			<value>5.65625</value>
 		</property>
 		<property name="value">
 			<value>0</value>
