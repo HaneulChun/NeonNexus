@@ -6800,11 +6800,11 @@ MonoBehaviour:
   _deathTimer: 2
   MovingSFX:
     Guid:
-      Data1: 711290198
-      Data2: 1137979618
-      Data3: -1550282865
-      Data4: 533358990
-    Path: event:/SFX/BotMoving
+      Data1: -805941809
+      Data2: 1269079456
+      Data3: -555037770
+      Data4: 1094309496
+    Path: event:/SFX/PlayerMoving
   _canMove: 1
   NeonNexus: {fileID: 0}
 --- !u!54 &1754587152128180322
