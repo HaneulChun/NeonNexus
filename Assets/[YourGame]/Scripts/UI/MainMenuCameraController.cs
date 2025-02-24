@@ -16,20 +16,16 @@ public class MainMenuCameraController : MonoBehaviour
         brain = Camera.main.GetComponent<CinemachineBrain>();
     }
 
-    public void OnJump()
+    public void OnAnyKey()
     {
-        Debug.Log("Any key pressed! Moving forward.");
         SwitchCamera(cameraB);
     }
 
     void SwitchCamera(CinemachineCamera newCamera)
     {
-        // Set the priority of the new camera higher than the current one
         cameraA.Priority = 0;
         cameraB.Priority = 0;
 
-        newCamera.Priority = 10;  // Set this camera's priority to a higher value
-
-        // Cinemachine will handle the blend automatically based on the set blend configuration
+        newCamera.Priority = 10; 
     }
 }

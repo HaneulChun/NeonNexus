@@ -1,10 +1,13 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 public class MainMenuScreen : MonoBehaviour
 {
+    [SerializeField] private GameObject[] enable;
+
     public void NextLevel()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
@@ -27,6 +30,15 @@ public class MainMenuScreen : MonoBehaviour
     public void MainMenu()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void Enable()
+    {
+        for (int i = 0; i < enable.Length; i++)
+        {
+            enable[i].SetActive(true);
+            Debug.Log("hi");
+        }
     }
 }
 
