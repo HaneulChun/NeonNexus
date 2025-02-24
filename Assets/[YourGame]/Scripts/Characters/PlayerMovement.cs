@@ -29,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
     private float speedY;
     [HideInInspector] public bool _canMove = true;
 
-    public GameObject stunGun_Img_All;
+    private GameObject stunGun_Img_All;
     
     private bool _stunPickup = false;
     private bool _canHide = false;
