@@ -3,6 +3,7 @@ using UnityEngine;
 using FMODUnity;
 using JetBrains.Annotations;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -25,6 +26,8 @@ public class PlayerMovement : MonoBehaviour
     private float speedY;
     [HideInInspector] public bool _canMove = true;
 
+    public GameObject stunGun_Img_All;
+    
     private bool _stunPickup = false;
     private bool _canHide = false;
     private bool _hidden = false;
@@ -39,6 +42,17 @@ public class PlayerMovement : MonoBehaviour
 
         botMoveSFX = RuntimeManager.CreateInstance(MovingSFX);
         botMoveSFX.start();
+
+        if (_stunPickup == false)
+        {
+            stunGun_Img_All = GameObject.Find("stunGun_Img_All");
+            CanvasGroup canvasGroup = stunGun_Img_All.GetComponent<CanvasGroup>();
+
+            if (canvasGroup != null)
+            {
+                canvasGroup.alpha = 0;
+            }
+        }
     }
 
    /// <summary>
@@ -62,6 +76,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        
+        if (_stunPickup == true)
+        {
+            stunGun_Img_All = GameObject.Find("stunGun_Img_All");
+            CanvasGroup canvasGroup = stunGun_Img_All.GetComponent<CanvasGroup>();
+
+            if (canvasGroup != null)
+            {
+                canvasGroup.alpha = 1; // Set the alpha to 0 (fully transparent)
+            }
+        }
+        
         if (_canMove)
         {
             float moveX = Input.GetAxisRaw("Horizontal");
@@ -196,4 +222,7 @@ public class PlayerMovement : MonoBehaviour
     {
         return _deathTimer;
     }
+    
+    
+    
 }
