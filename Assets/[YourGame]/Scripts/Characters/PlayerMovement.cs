@@ -25,8 +25,6 @@ public class PlayerMovement : MonoBehaviour
 
     private bool _superSpeed = false;
     private Rigidbody _rb;
-    private float speedX;
-    private float speedY;
     [HideInInspector] public bool _canMove = true;
 
     private GameObject stunGun_Img_All;
