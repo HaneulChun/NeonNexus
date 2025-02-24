@@ -12578,6 +12578,56 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorOpenSFX.Path
+      value: event:/SFX/ElevatorOpen
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorClsoeSFX.Path
+      value: event:/SFX/ElevatorClose
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorOpenSFX.Guid.Data1
+      value: 1814129414
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorOpenSFX.Guid.Data2
+      value: 1282264856
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorOpenSFX.Guid.Data3
+      value: -1771085675
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorOpenSFX.Guid.Data4
+      value: 1040391915
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorClsoeSFX.Guid.Data1
+      value: 1529865346
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorClsoeSFX.Guid.Data2
+      value: 1254843236
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorClsoeSFX.Guid.Data3
+      value: -1425495658
+      objectReference: {fileID: 0}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
+      propertyPath: _DoorClsoeSFX.Guid.Data4
+      value: -1091301252
+      objectReference: {fileID: 0}
     - target: {fileID: 7169654554464547264, guid: 2703fced13750d54ca0db4c7f68d8974,
         type: 3}
       propertyPath: m_Name
