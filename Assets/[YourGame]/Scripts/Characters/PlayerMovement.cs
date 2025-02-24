@@ -27,7 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody _rb;
     [HideInInspector] public bool _canMove = true;
 
-    public GameObject stunGun_Img_All;
+    private GameObject stunGun_Img_All;
     
     private bool _stunPickup = false;
     private bool _canHide = false;
@@ -41,6 +41,7 @@ public class PlayerMovement : MonoBehaviour
     public void Start()
     {
         TMP_Feedback = GameObject.Find("Player/DebugMenu/DebugCanvas/Debug_BG/TMP_All/TMP_Feedback").GetComponent<TextMeshProUGUI>();
+        // stunGun_Img_All = GameObject.Find("Player/UI/UI_Canvas/stunGun_All/stunGun_Img_All").GetComponent<CanvasGroup>();
         _rb = GetComponent<Rigidbody>();
 
         botMoveSFX = RuntimeManager.CreateInstance(MovingSFX);
