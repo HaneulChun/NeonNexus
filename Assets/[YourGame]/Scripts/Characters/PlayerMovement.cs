@@ -7,6 +7,7 @@ using Unity.VisualScripting;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.ProBuilder.Shapes;
 
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerMovement : MonoBehaviour
@@ -19,6 +20,8 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] EventReference MovingSFX;
     private FMOD.Studio.EventInstance botMoveSFX;
+
+    [SerializeField] private DoorAnimate doorAnimate;
 
     private bool _superSpeed = false;
     private Rigidbody _rb;
@@ -34,6 +37,8 @@ public class PlayerMovement : MonoBehaviour
     [CanBeNull] public GameObject NeonNexus;
 
     private bool isBotMoveSFXPlaying = false;
+    private bool doorOpening = true;
+    private bool doorClosing = false;
 
     public void Start()
     {
@@ -53,9 +58,32 @@ public class PlayerMovement : MonoBehaviour
                 canvasGroup.alpha = 0;
             }
         }
+
+        _canMove = false;
     }
 
-   /// <summary>
+    private void Update()
+    {
+        if (doorOpening == true)
+        {
+            if (doorAnimate._animator.GetCurrentAnimatorStateInfo(0).IsName("open") && doorAnimate._animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.9f)
+            {
+                _canMove = true;
+                doorOpening = false;    
+            }
+        }
+
+        if (doorClosing == true)
+        {
+            if (doorAnimate._animator.GetCurrentAnimatorStateInfo(0).IsName("close") && doorAnimate._animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.99f)
+            {
+                int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+                SceneManager.LoadScene(currentSceneIndex + 1);
+            }
+        }
+    }
+
+    /// <summary>
     /// Called in inspector by "
     /// </summary>
     public void SwapSuperSpeed()
@@ -184,9 +212,11 @@ public class PlayerMovement : MonoBehaviour
         // go to the next level
         if (other.CompareTag("FinishLIne"))
         {
-            int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-            SceneManager.LoadScene(currentSceneIndex + 1);
+            doorAnimate.CloseDoor();
+            _canMove = false;
+            doorClosing = true;
         }
+
 
         if (other.CompareTag("StunPickup"))
         {
