@@ -23,12 +23,12 @@ public class EnemySpoted : MonoBehaviour
     {
         GameObject player = GameObject.FindWithTag("Player");
         PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
-        playerMovement._canMove = false;
+        playerMovement.PlayerStun();
         player.layer = LayerMask.NameToLayer("DeadPlayer");
 
         yield return new WaitForSeconds(playerMovement.GetDeathTime());
 
-        playerMovement._canMove = true;
+        playerMovement.PlayerUnSun();
         player.transform.root.position = PlayerRespawn.transform.position;
         GameManager.Instance.PlayerRespawn();
         player.layer = LayerMask.NameToLayer("Character");

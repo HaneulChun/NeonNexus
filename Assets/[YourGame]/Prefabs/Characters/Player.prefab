@@ -6812,6 +6812,7 @@ MonoBehaviour:
   PlayerLookAt: {fileID: 8464419928424186802}
   _superSpeedAmount: 2
   _deathTimer: 2
+  _rokoSparksVFX: {fileID: 3851440516637955562}
   MovingSFX:
     Guid:
       Data1: -805941809

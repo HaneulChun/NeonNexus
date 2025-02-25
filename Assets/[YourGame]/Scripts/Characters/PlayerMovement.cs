@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.ProBuilder.Shapes;
+using UnityEngine.VFX;
 
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerMovement : MonoBehaviour
@@ -17,6 +18,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private PlayerLookAt PlayerLookAt;
     [SerializeField] private int _superSpeedAmount = 2;
     [SerializeField] private float _deathTimer = 2.0f;
+    [SerializeField] VisualEffect _rokoSparksVFX;
+
 
     [SerializeField] EventReference MovingSFX;
     private FMOD.Studio.EventInstance botMoveSFX;
@@ -253,6 +256,15 @@ public class PlayerMovement : MonoBehaviour
         return _deathTimer;
     }
     
+    public void PlayerStun()
+    {
+        _canMove = false;
+        _rokoSparksVFX.SetBool("Sparks", true);
+    }
     
-    
+    public void PlayerUnSun()
+    {
+        _canMove = true;
+        _rokoSparksVFX.SetBool("Sparks", false);
+    }
 }
