@@ -25,7 +25,7 @@ public class AutoBake : MonoBehaviour
         _currentBakeTimer = _bakeTimer;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (transform.position != lastPosition)
         {
