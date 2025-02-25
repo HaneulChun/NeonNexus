@@ -63,7 +63,7 @@ public class EnemyMovement : MonoBehaviour
 
         ExclamationMarkUI = GetComponentInChildren<ExclamationMarkUI>();
 
-        if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", false);
+        if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Sparks", false);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -144,7 +144,7 @@ public class EnemyMovement : MonoBehaviour
             if (_stunedTime <= 0f)
             {
                 _stuned = false;
-                if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", false);
+                if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Sparks", false);
                 if (!BotStartUpSFX.IsNull) RuntimeManager.PlayOneShot(BotStartUpSFX, transform.position);
                 botMoveSFX.start();
             }
@@ -267,7 +267,8 @@ public class EnemyMovement : MonoBehaviour
 
     public void Stun(float timer)
     {
-        if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Name", true);
+        if (enemyStunedVFX != null) enemyStunedVFX.SetBool("Sparks", true);
+
         UnFollowPlayer();
         _stuned = true;
         _bigCapsuleCollider.enabled = false;
