@@ -1,3 +1,4 @@
+using System.Collections;
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,8 +13,7 @@ public class DoorAnimate : MonoBehaviour
     void Start()
     {
         _animator = GetComponent<Animator>();
-        if (!_DoorOpenSFX.IsNull) RuntimeManager.PlayOneShot(_DoorOpenSFX, transform.position);
-        _ui[0].enabled = false;
+        StartCoroutine(OpenDoor());
     }
 
     public void CloseDoor()
@@ -22,5 +22,12 @@ public class DoorAnimate : MonoBehaviour
         if (!_DoorClsoeSFX.IsNull) RuntimeManager.PlayOneShot(_DoorClsoeSFX, transform.position);
         _ui[0].enabled = false;
 
+    }
+
+    IEnumerator OpenDoor()
+    {
+        yield return new WaitForSeconds(0.1f);
+        if (!_DoorOpenSFX.IsNull) RuntimeManager.PlayOneShot(_DoorOpenSFX, transform.position);
+        _ui[0].enabled = false;
     }
 }
