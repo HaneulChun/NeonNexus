@@ -10,6 +10,11 @@ public class DoorAnimate : MonoBehaviour
     [SerializeField] private EventReference _DoorClsoeSFX;
     [HideInInspector] public Animator _animator;
 
+    private void Awake()
+    {
+        _ui[0].enabled = false;
+    }
+
     void Start()
     {
         _animator = GetComponent<Animator>();
@@ -28,6 +33,5 @@ public class DoorAnimate : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
         if (!_DoorOpenSFX.IsNull) RuntimeManager.PlayOneShot(_DoorOpenSFX, transform.position);
-        _ui[0].enabled = false;
     }
 }
