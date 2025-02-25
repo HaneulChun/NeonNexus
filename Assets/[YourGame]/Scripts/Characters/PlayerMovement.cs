@@ -72,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 _canMove = true;
                 doorOpening = false;
-                doorAnimate._ui.SetActive(true);
+                doorAnimate._ui[0].enabled = true;
             }
         }
 
