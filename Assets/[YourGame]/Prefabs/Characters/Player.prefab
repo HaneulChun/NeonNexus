@@ -8618,7 +8618,6 @@ MonoBehaviour:
     Path: event:/SFX/Stun
   _stunGun_Img: {fileID: 0}
   _stunGun_num: {fileID: 0}
-  stunVFX: {fileID: 0}
 --- !u!1 &6398755236533046428
 GameObject:
   m_ObjectHideFlags: 0
@@ -12439,7 +12438,7 @@ PrefabInstance:
         type: 3}
       propertyPath: _ui
       value: 
-      objectReference: {fileID: 4243809601851352187}
+      objectReference: {fileID: 0}
     - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
         type: 3}
       propertyPath: _DoorOpenSFX.Path
