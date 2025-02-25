@@ -8607,6 +8607,7 @@ MonoBehaviour:
     m_Bits: 192
   _stun: {fileID: 2116143856168111148, guid: 7ca8205101fa86a4a8007af4b917e081, type: 3}
   _stunWidth: 0.5
+  _stunLength: 2
   _stunDuration: 4
   _stunCoolDown: 2
   AttackSFX:
