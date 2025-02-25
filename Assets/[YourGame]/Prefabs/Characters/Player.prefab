@@ -12710,6 +12710,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
         type: 3}
+      propertyPath: _ui
+      value: 
+      objectReference: {fileID: 4243809601851352187}
+    - target: {fileID: 7019560760671149654, guid: 2703fced13750d54ca0db4c7f68d8974,
+        type: 3}
       propertyPath: _DoorOpenSFX.Path
       value: event:/SFX/ElevatorOpen
       objectReference: {fileID: 0}

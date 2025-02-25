@@ -68,7 +68,8 @@ public class PlayerMovement : MonoBehaviour
             if (doorAnimate._animator.GetCurrentAnimatorStateInfo(0).IsName("open") && doorAnimate._animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.9f)
             {
                 _canMove = true;
-                doorOpening = false;    
+                doorOpening = false;
+                doorAnimate._ui.SetActive(true);
             }
         }
 
