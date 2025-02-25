@@ -15,6 +15,7 @@ public class MainMenuScreen : MonoBehaviour
     }
     public void Replay()
     {
+        GameManager.respawnCount = 0;
         SceneManager.LoadScene("Level-1");
     }
 
