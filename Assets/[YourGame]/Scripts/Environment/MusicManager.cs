@@ -60,12 +60,10 @@ public class AudioManager : MonoBehaviour
     public void Music()
     {
         musicEventInstance.setParameterByName("PhaseFade", 0);
-        Debug.Log("Basic");
     }
 
     public void ChaseMusic()
     {
         musicEventInstance.setParameterByName("PhaseFade", 1);
-        Debug.Log("Intence");
     }
 }
