@@ -69,7 +69,6 @@ public class DoorAnimate : MonoBehaviour
         {
             if (_animator.GetCurrentAnimatorStateInfo(0).IsName("open") && _animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.9f)
             {
-                Debug.Log("move");
                 playerMovement._canMove = true;
                 doorOpening = false;
                 _ui[0].enabled = true;
