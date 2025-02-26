@@ -5,7 +5,7 @@
 			<value>ElevatorClose</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{5f0e255a-8f4f-42ca-9226-c7d4dbd1b513}</destination>
@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{81888578-d5fe-4959-b0de-beae82ce48a9}">
+		<property name="volume">
+			<value>2.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{726644e9-8e87-4e88-8efc-4fa5e77b1421}</destination>
 		</relationship>
@@ -125,7 +128,11 @@
 			<destination>{97e4ce68-3b65-4f29-8cc5-b37dac23ba0d}</destination>
 		</relationship>
 	</object>
-	<object class="MixerBusPanner" id="{0b0e1e1c-3cb8-4633-8245-278a7d36c7d7}" />
+	<object class="MixerBusPanner" id="{0b0e1e1c-3cb8-4633-8245-278a7d36c7d7}">
+		<property name="overridingOutputFormat">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{30799316-42ed-40cd-945d-f81d51d4f464}" />
 	<object class="FadeCurve" id="{4c76f41e-deca-44b0-bcaf-208cd9735e67}">
 		<relationship name="startPoint">
@@ -150,7 +157,11 @@
 	</object>
 	<object class="MixerBusPanner" id="{b806e896-2c7a-478c-8020-157589118f92}" />
 	<object class="MixerBusFader" id="{7fc294d9-8805-40f2-bf02-990b99db373c}" />
-	<object class="SpatialiserEffect" id="{97e4ce68-3b65-4f29-8cc5-b37dac23ba0d}" />
+	<object class="SpatialiserEffect" id="{97e4ce68-3b65-4f29-8cc5-b37dac23ba0d}">
+		<property name="panBlend">
+			<value>0</value>
+		</property>
+	</object>
 	<object class="AutomationPoint" id="{1f3123c1-f3ce-4bf3-8038-428785acb67d}">
 		<property name="position">
 			<value>0</value>
