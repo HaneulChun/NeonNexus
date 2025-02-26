@@ -30,6 +30,7 @@ public class MainMenuScreen : MonoBehaviour
 
     public void MainMenu()
     {
+        GameManager.respawnCount = 0;
         SceneManager.LoadScene("MainMenu");
     }
 

@@ -81,6 +81,7 @@ public class PauseManager : MonoBehaviour
     {
         if (isMainMenuConfirmed)
         {
+            GameManager.respawnCount = 0;
             Time.timeScale = 1f;  // Ensure the game is unpaused before switching scenes
             SceneManager.LoadScene(0);  // Replace "MainMenu" with your main menu scene name
         }
