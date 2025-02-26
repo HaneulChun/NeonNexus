@@ -242,7 +242,6 @@ public class PlayerMovement : MonoBehaviour
     
     public void PlayerUnSun()
     {
-        _canMove = true;
         _rokoSparksVFX.SetBool("Sparks", false);
     }
 }
