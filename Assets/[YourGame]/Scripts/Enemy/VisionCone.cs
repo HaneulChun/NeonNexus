@@ -38,6 +38,9 @@ public class VisionCone : MonoBehaviour
 
     private bool _playerInvincible = false;
 
+    private GameObject _musicObject;
+    private AudioManager audioManager;
+
     public void SwapRespawn()
     {
         noRespawn = !noRespawn;
@@ -62,6 +65,9 @@ public class VisionCone : MonoBehaviour
 
         detectionManager = FindFirstObjectByType<DetectionManager>();
         _smallCapsuleCollider = GetComponent<CapsuleCollider>();
+
+        _musicObject = GameObject.Find("Music");
+        audioManager = _musicObject.GetComponent<AudioManager>();
     }
 
     void Update()
@@ -105,6 +111,7 @@ public class VisionCone : MonoBehaviour
                 if (detectionManager.sliderAmount > followPlayerAt)
                 {
                     enemyMovement.FollowPlayer();
+                    audioManager.ChaseMusic();
                 }
 
                 // Trigger respawn only when the slider is full
@@ -122,6 +129,7 @@ public class VisionCone : MonoBehaviour
             if (detectionManager.sliderAmount <= 0)
             {
                 enemyMovement.UnFollowPlayer();
+                audioManager.Music();
             }
 
             if (enemyMovement._bigCapsuleCollider == null) return;
