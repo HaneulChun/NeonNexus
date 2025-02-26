@@ -19,6 +19,7 @@ public class VideoPlayerScript : MonoBehaviour
 
             // play video
             gameObject.SetActive(true);
+            video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
 
             // freze player
             playerMovement = other.GetComponent<PlayerMovement>();
