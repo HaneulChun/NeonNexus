@@ -48,8 +48,7 @@ public class DoorAnimate : MonoBehaviour
     public void OpenDoor()
     {
         playerMovement._canMove = false;
-        _ui[0].enabled = false;
-        doorOpening = true;
+        _ui[0].enabled = false;;
         StartCoroutine(Open());
     }
 
@@ -57,6 +56,7 @@ public class DoorAnimate : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
         _animator.SetBool("isOpen", true);
+        doorOpening = true;
         if (!_DoorOpenSFX.IsNull) RuntimeManager.PlayOneShot(_DoorOpenSFX, transform.position);
 
         yield return new WaitForSeconds(0.1f);
@@ -69,6 +69,7 @@ public class DoorAnimate : MonoBehaviour
         {
             if (_animator.GetCurrentAnimatorStateInfo(0).IsName("open") && _animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.9f)
             {
+                Debug.Log("move");
                 playerMovement._canMove = true;
                 doorOpening = false;
                 _ui[0].enabled = true;
