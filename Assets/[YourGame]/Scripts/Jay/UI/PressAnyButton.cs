@@ -16,7 +16,7 @@ public class PressAnyButton : MonoBehaviour
     void Update()
     {
         // Check for any key press, ignoring mouse clicks
-        if (isFlashing && Input.anyKeyDown && !Input.GetMouseButtonDown(0))
+        if (isFlashing && Input.anyKeyDown && Input.GetMouseButtonDown(0))
         {
             // Stop flashing and make the text disappear
             pressAnyKey.text = "";
