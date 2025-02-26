@@ -19,8 +19,6 @@ public class AudioManager : MonoBehaviour
         musicEventInstance = FMODUnity.RuntimeManager.CreateInstance(gameMusic);
         //musicEventInstance = currentEventInstance;
         musicEventInstance.start();
-        
-
     }
 
     private void OnTriggerEnter(Collider other)
@@ -41,15 +39,13 @@ public class AudioManager : MonoBehaviour
     }
 
 
-   public void PlayMusic()
-   {
+    public void PlayMusic()
+    {
        if (musicEventInstance.isValid())
        {
           musicEventInstance.start();
        }
-   }
-
-
+    }
 
     public void StopMusic()
     {
@@ -59,5 +55,17 @@ public class AudioManager : MonoBehaviour
             
             musicEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
+    }
+
+    public void Music()
+    {
+        musicEventInstance.setParameterByName("PhaseFade", 0);
+        Debug.Log("Basic");
+    }
+
+    public void ChaseMusic()
+    {
+        musicEventInstance.setParameterByName("PhaseFade", 1);
+        Debug.Log("Intence");
     }
 }
