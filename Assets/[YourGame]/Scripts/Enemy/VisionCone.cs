@@ -111,7 +111,10 @@ public class VisionCone : MonoBehaviour
                 if (detectionManager.sliderAmount > followPlayerAt)
                 {
                     enemyMovement.FollowPlayer();
-                    audioManager.ChaseMusic();
+                    if (audioManager != null)
+                    {
+                        audioManager.ChaseMusic();
+                    }
                 }
 
                 // Trigger respawn only when the slider is full
