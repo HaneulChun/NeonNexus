@@ -38,8 +38,6 @@ public class PlayerMovement : MonoBehaviour
     [CanBeNull] public GameObject NeonNexus;
 
     private bool isBotMoveSFXPlaying = false;
-    private bool doorOpening = true;
-    private bool doorClosing = false;
 
     public void Start()
     {
@@ -62,28 +60,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         _canMove = false;
-    }
-
-    private void Update()
-    {
-        if (doorOpening == true)
-        {
-            if (doorAnimate._animator.GetCurrentAnimatorStateInfo(0).IsName("open") && doorAnimate._animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.9f)
-            {
-                _canMove = true;
-                doorOpening = false;
-                doorAnimate._ui[0].enabled = true;
-            }
-        }
-
-        if (doorClosing == true)
-        {
-            if (doorAnimate._animator.GetCurrentAnimatorStateInfo(0).IsName("close") && doorAnimate._animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.99f)
-            {
-                int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-                SceneManager.LoadScene(currentSceneIndex + 1);
-            }
-        }
     }
 
     /// <summary>
@@ -216,8 +192,8 @@ public class PlayerMovement : MonoBehaviour
         if (other.CompareTag("FinishLIne"))
         {
             doorAnimate.CloseDoor();
+            doorAnimate.NextStage();
             _canMove = false;
-            doorClosing = true;
         }
 
 
@@ -253,6 +229,7 @@ public class PlayerMovement : MonoBehaviour
 
     public float GetDeathTime()
     {
+        doorAnimate.CloseDoor();
         return _deathTimer;
     }
     
