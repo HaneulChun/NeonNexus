@@ -44,9 +44,9 @@ Light:
   serializedVersion: 11
   m_Type: 5
   m_Color: {r: 0, g: 0.9413085, b: 1, a: 1}
-  m_Intensity: 127.382
-  m_Range: 5
-  m_SpotAngle: 75
+  m_Intensity: 324000
+  m_Range: 2.2
+  m_SpotAngle: 68
   m_InnerSpotAngle: 6
   m_CookieSize: 10
   m_Shadows:
@@ -58,18 +58,18 @@ Light:
     m_NormalBias: 0.4
     m_NearPlane: 0.2
     m_CullingMatrixOverride:
-      e00: 0.28330988
+      e00: 0.74128044
       e01: 0
       e02: 0
       e03: 0
       e10: 0
-      e11: 1.3032254
+      e11: 1.4825609
       e12: 0
       e13: 0
       e20: 0
       e21: 0
-      e22: 1.04
-      e23: -0.204
+      e22: 1.0909091
+      e23: -0.20909092
       e30: 0
       e31: 0
       e32: 1
@@ -85,15 +85,15 @@ Light:
   m_RenderingLayerMask: 1
   m_Lightmapping: 4
   m_LightShadowCasterMode: 2
-  m_AreaSize: {x: 4.6, y: 0}
-  m_BounceIntensity: 1
+  m_AreaSize: {x: 2, y: 0}
+  m_BounceIntensity: 28
   m_ColorTemperature: 1500
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 5}
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 2.2}
   m_UseBoundingSphereOverride: 1
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 1.28
+  m_ShadowRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 2
   m_LuxAtDistance: 180
@@ -128,8 +128,8 @@ MonoBehaviour:
   m_NonLightmappedOnly: 0
   m_ShapeWidth: 2
   m_ShapeHeight: 2.01
-  m_AspectRatio: 4.6
-  m_ShapeRadius: 1.28
+  m_AspectRatio: 2
+  m_ShapeRadius: 0
   m_SoftnessScale: 1
   m_UseCustomSpotLightShadowCone: 0
   m_CustomSpotLightShadowCone: 6
