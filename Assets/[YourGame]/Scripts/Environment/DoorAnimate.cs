@@ -40,6 +40,7 @@ public class DoorAnimate : MonoBehaviour
     public void CloseDoor()
     {
         _animator.SetTrigger("isClosed");
+        playerMovement._canMove = false;
         if (!_DoorClsoeSFX.IsNull) RuntimeManager.PlayOneShot(_DoorClsoeSFX, transform.position);
         _ui[0].enabled = false;
         doorClosing = true;
