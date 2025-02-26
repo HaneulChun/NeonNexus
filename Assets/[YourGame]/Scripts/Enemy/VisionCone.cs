@@ -129,7 +129,10 @@ public class VisionCone : MonoBehaviour
             if (detectionManager.sliderAmount <= 0)
             {
                 enemyMovement.UnFollowPlayer();
-                audioManager.Music();
+                if (audioManager != null)
+                {
+                    audioManager.Music();
+                }
             }
 
             if (enemyMovement._bigCapsuleCollider == null) return;
