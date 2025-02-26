@@ -194,6 +194,7 @@ public class PlayerMovement : MonoBehaviour
             doorAnimate.CloseDoor();
             doorAnimate.NextStage();
             _canMove = false;
+            gameObject.layer = LayerMask.NameToLayer("DeadPlayer");
         }
 
 
