@@ -3,7 +3,14 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - FinishLIne
+  - Enemy
+  - ElevatorBox
+  - StunPickup
+  - EnemySpeedBoost
+  - EnemyNormalSpeed
+  - Closet
   layers:
   - Default
   - TransparentFX
@@ -11,11 +18,11 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - Cover
+  - Ground
   - Character
   - FPSForeground
-  - 
+  - DeadPlayer
   - 
   - 
   - 

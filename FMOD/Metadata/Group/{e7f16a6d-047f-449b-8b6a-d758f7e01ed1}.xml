@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="MixerGroup" id="{e7f16a6d-047f-449b-8b6a-d758f7e01ed1}">
 		<property name="name">
-			<value>Music</value>
+			<value>MusicVolume</value>
 		</property>
 		<relationship name="automators">
 			<destination>{23b8356a-f659-4b10-8a55-d46a7223dfa9}</destination>
@@ -14,7 +14,7 @@
 			<destination>{ea7ce33b-7497-4430-862a-551ec43ab6b6}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{fd354eed-d229-4a55-a0ab-8ed4aa1f6b44}</destination>
+			<destination>{5297cfe6-f755-46bf-8135-37a68dc0456d}</destination>
 		</relationship>
 	</object>
 	<object class="Automator" id="{23b8356a-f659-4b10-8a55-d46a7223dfa9}">
