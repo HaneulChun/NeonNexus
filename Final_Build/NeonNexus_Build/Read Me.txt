@@ -1,0 +1,53 @@
+We are Team Future 8 presenting our game Neon Nexus
+
+Game:Neon Nexus
+
+Team: Future 8
+=================
+Artist - Jackson
+Level Desiger - Ian
+Programmer - Jason
+Programmer - Haneul
+P.M. - Chris 
+=================
+
+Controls
+=================
+Movement - W,A,S,D
+Repair Power Boxes - E
+Aim - Player Faces Mouse
+Stun - M1/LeftClick
+=================
+Bugs (Final)
+NO BUGS ;)
+the game is perfect
+=================
+Bugs (Beta)
+=================
+Enemy can pin the player in corners forcing death
+overlaping vission cones will increas detection bar twice as fast
+Powerbox auido/ double tap repair tech
+pushing moveble crate auido not responding
+crates can still, with great effort, be knocked out of assigned zones 
+tutroial video not implemented yet, code is in just recording and editing left
+=================
+Bugs (Alpha)
+=================
+Enemies collide with each other                  (now drones and cameras dont)
+elevator doors dont open on level 2 or level 3   (elevator doors all working)
+Sound buggs sounds playing outside of cooldown    (stun sound bugs fixed now bound to cooldown)
+stun gun doesnt stay on player between levels      ("fixed" (player spawns ontop of the pickup now))
+super speed debug doesnt work on level 3             (fixed)
+Enemy chase script doesnt work                       (super fixed AI is completly revamped)
+power box counter doesnt display on level 2 or 3      (box counter stilll displaying)
+
+==================
+Bugs(prototype)
+=================
+Cameras, moveable boxes can be pushed all the way into the the camera allowing them to see through the boxes  (super fixed)	
+Basic bot/Stun, the stun doesnt remove the vision cone of the enemies                                          (fixed)
+Moveable boxes, sometimes you can get a Moveable box outside of the box area                                    (way less likely)   
+respawn, Currently when caught it is an instant respawn but we will have a detection meter                       (way fixed)
+=================
+
+ 
